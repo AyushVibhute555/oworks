@@ -9,7 +9,7 @@ import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
-import HorizontalFeatureReveal from "@/components/ui/horizontal-feature-reveal";
+import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
 
 // Import the separated chatbot logic
 import { chatbotSettings, chatbotFlow } from "@/lib/chatbot";
@@ -35,58 +35,46 @@ const fadeUpVariant = {
   show: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
 };
 
-// ─── Data: Section 3 (Horizontal Scroll) ─────────────────────────────
-const ownerProblemItems = [
+// ─── Data: Section 3 (Vertical Flowing Stacking Cards) ───────────────
+const ownerProblemItems: ProjectData[] = [
   {
     number: "01",
-    no: "1",
-    imgClass: "img-1",
     title: "A clear voice for your hospital.",
     image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
       "Your hospital needs a clear voice, but you need fewer things to chase.",
       "We bring your core priorities into focus, creating a unified message that resonates with patients and staff.",
     ],
-    triggers: {
-      img: { start: "-10% top", end: "10% top" },
-      no: { start: "-1% top", end: "5% top" },
-      title: { start: "-1% top", end: "5% top" },
-      content: { start: "-1% top", end: "5% top" },
-    },
+    link: "/contact",
+    linkText: "Discuss your hospital's voice",
+    color: "#FFFFFF",
+    textColor: "#1A1A1A",
   },
   {
     number: "02",
-    no: "2",
-    imgClass: "img-2",
     title: "Production around your team.",
     image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
       "Different vendors. Last-minute content. Repeated corrections.",
       "We replace the chaos by bringing people and production into one plan, scheduling around your clinical team's availability.",
     ],
-    triggers: {
-      img: { start: "-5% top", end: "35% top" },
-      no: { start: "18% top", end: "23% top" },
-      title: { start: "18% top", end: "23% top" },
-      content: { start: "18% top", end: "23% top" },
-    },
+    link: "/contact",
+    linkText: "Streamline your team's production",
+    color: "#F6F3EC",
+    textColor: "#1A1A1A",
   },
   {
     number: "03",
-    no: "3",
-    imgClass: "img-3",
     title: "Clear scope and approvals.",
     image: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
       "We provide a dedicated coordinator who keeps the work moving.",
       "Every deliverable comes with a clear scope and a streamlined approval process, ensuring nothing gets lost in translation.",
     ],
-    triggers: {
-      img: { start: "25% top", end: "65% top" },
-      no: { start: "45% top", end: "50% top" },
-      title: { start: "45% top", end: "50% top" },
-      content: { start: "45% top", end: "50% top" },
-    },
+    link: "/contact",
+    linkText: "See how our process works",
+    color: "#1A1A1A",
+    textColor: "#F5F2EB",
   },
 ];
 
@@ -327,9 +315,9 @@ export default function Index() {
                 </motion.div>
               </section>
 
-              {/* ─── Section 3: The Owner Problem (Horizontal Scroll) ─── */}
+              {/* ─── Section 3: The Owner Problem (Vertical Flowing Stacking Cards) ─── */}
               <section className="w-full bg-cream-dark border-b border-divider relative overflow-x-clip">
-                <div className="container-editorial mx-auto pt-24 md:pt-32 relative z-20 pb-12">
+                <div className="container-editorial mx-auto pt-24 md:pt-32 relative z-20 pb-6">
                   <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -344,10 +332,9 @@ export default function Index() {
                   </motion.div>
                 </div>
 
-                <HorizontalFeatureReveal
-                  properties={ownerProblemItems}
-                  bgColor="transparent"
-                  cardGap={10}
+                <StackingCards
+                  projects={ownerProblemItems}
+                  className="pb-24 md:pb-32"
                 />
               </section>
 

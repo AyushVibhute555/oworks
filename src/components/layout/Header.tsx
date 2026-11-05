@@ -56,7 +56,7 @@ export function Header() {
             "flex items-center justify-between relative transition-all duration-500 ease-out",
             isScrolled
               ? "w-[95%] md:w-[85%] max-w-6xl rounded-full bg-white/80 dark:bg-neutral-950/80 backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] py-3 px-6 md:px-8"
-              : "w-full max-w-[1600px] mx-auto bg-gradient-to-b from-black/30 to-transparent border-b border-transparent py-6 md:py-8 px-6 md:px-12 lg:px-20 xl:px-24"
+              : "w-full max-w-[1600px] mx-auto bg-transparent border-b border-transparent py-6 md:py-8 px-6 md:px-12 lg:px-20 xl:px-24"
           )}
         >
           {/* Logo */}
