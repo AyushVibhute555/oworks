@@ -17,12 +17,10 @@ import FilmDetail from "./pages/FilmDetail";
 import Contact from "./pages/Contact";
 import Insights from "./pages/Insights";
 import Careers from "./pages/Careers";
+import Industries from "./pages/Industries";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
-
-// Note: Removing obsolete imports like Industries and Blog based on handoff. 
-// They will be handled by Work/Insights or separate flows.
 
 const queryClient = new QueryClient();
 
@@ -43,11 +41,13 @@ const App = () => (
           <Route path="/work" element={<Work />} />
           <Route path="/work/:slug" element={<WorkDetail />} />
           
+          <Route path="/healthcare" element={<Partnerships />} />
           <Route path="/partnerships" element={<Partnerships />} />
           
           <Route path="/films" element={<Films />} />
           <Route path="/films/:slug" element={<FilmDetail />} />
           
+          <Route path="/industries" element={<Industries />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/privacy" element={<Privacy />} />

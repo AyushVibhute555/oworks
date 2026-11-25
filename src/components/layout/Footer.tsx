@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
 
 const navLinks = [
-  { name: "Home", path: "/" },
   { name: "Work", path: "/work" },
-  { name: "Services", path: "/services" },
-  { name: "Partnerships", path: "/partnerships" },
+  { name: "Healthcare", path: "/partnerships" },
+  { name: "Capabilities", path: "/services" },
   { name: "About", path: "/about" },
-  { name: "Discuss your priorities", path: "/contact" },
+  { name: "Industries", path: "/industries" },
+  { name: "Careers", path: "/careers" },
+  { name: "Insights", path: "/insights" },
+  { name: "Contact", path: "/contact" },
+];
+
+const legalLinks = [
+  { name: "Privacy notice", path: "/privacy" },
+  { name: "Terms of service", path: "/terms" },
 ];
 
 const socialLinks = [
-  { name: "Facebook", url: "#" },
-  { name: "Instagram", url: "#" },
-  { name: "LinkedIn", url: "#" },
-];
-
-const companyLinks = [
-  { name: "Insights", path: "/insights" },
-  { name: "Careers", path: "/careers" },
-  { name: "Privacy Notice", path: "/privacy" },
-  { name: "Terms of Service", path: "/terms" },
+  { name: "LinkedIn", url: "https://linkedin.com" },
+  { name: "Instagram", url: "https://instagram.com" },
+  { name: "YouTube", url: "https://youtube.com" },
 ];
 
 export function Footer() {
@@ -29,59 +29,54 @@ export function Footer() {
     <footer className="bg-cream-dark border-t border-divider">
       <div className="container-editorial py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          {/* Logo & Tagline */}
-          <div className="md:col-span-4">
+          {/* Company & Description */}
+          <div className="md:col-span-5">
             <Link
               to="/"
-              className="transition-opacity duration-300 hover:opacity-70 inline-block"
+              className="transition-opacity duration-300 hover:opacity-70 inline-block mb-4"
             >
               <img src="/Oworks_Black.png" alt="Oworks" className="h-8 md:h-10 w-auto object-contain" />
             </Link>
-            <div className="mt-4 text-sm text-ink-muted max-w-xs space-y-2">
-              <p>985, 13th Cross, 21st Main Rd, above Heart Care Clinic, Siddanna Layout, Banashankari 2nd Stage, Bengaluru, Karnataka 560070</p>
-              <p><a href="mailto:connect@oworks.in" className="hover:text-ink transition-colors">connect@oworks.in</a></p>
-              <p><a href="tel:+917892039090" className="hover:text-ink transition-colors">+91 789 203 9090</a></p>
+            <p className="text-base text-ink-light font-serif mb-4">
+              Oworks Marketing Tech Pvt Ltd
+            </p>
+            <p className="text-sm text-ink-muted max-w-sm leading-relaxed mb-6">
+              Healthcare communication, brand, films, digital and experience. Based in Bengaluru.
+            </p>
+            <div className="text-xs text-ink-muted space-y-1.5">
+              <p>985, 13th Cross, 21st Main Rd, Banashankari 2nd Stage, Bengaluru, Karnataka 560070</p>
+              <p>
+                <a href="mailto:connect@oworks.in" className="hover:text-ink transition-colors underline underline-offset-2">
+                  connect@oworks.in
+                </a>
+                {" · "}
+                <a href="tel:+917892039090" className="hover:text-ink transition-colors">
+                  +91 789 203 9090
+                </a>
+              </p>
             </div>
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-3 md:col-start-6">
-            <h4 className="eyebrow mb-4">Navigation</h4>
-            <ul className="space-y-3">
+          <div className="md:col-span-4 md:col-start-7">
+            <h4 className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Navigation</h4>
+            <div className="grid grid-cols-2 gap-y-3 gap-x-6">
               {navLinks.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-ink-light transition-colors duration-300 hover:text-ink"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className="text-sm text-ink-light transition-colors duration-300 hover:text-ink"
+                >
+                  {link.name}
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Company */}
+          {/* Connect & Legal */}
           <div className="md:col-span-2">
-            <h4 className="eyebrow mb-4">Company</h4>
-            <ul className="space-y-3">
-              {companyLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-ink-light transition-colors duration-300 hover:text-ink"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div className="md:col-span-2">
-            <h4 className="eyebrow mb-4">Connect</h4>
-            <ul className="space-y-3">
+            <h4 className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Connect</h4>
+            <ul className="space-y-3 mb-6">
               {socialLinks.map((link) => (
                 <li key={link.name}>
                   <a
@@ -95,20 +90,33 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+
+            <h4 className="eyebrow mb-3 text-xs uppercase tracking-wider text-ink-muted">Legal</h4>
+            <ul className="space-y-2">
+              {legalLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-xs text-ink-muted transition-colors duration-300 hover:text-ink"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-divider flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p className="text-xs text-ink-muted">
-            © {currentYear} oworks marketing tech. All rights reserved.
+            © {currentYear} Oworks Marketing Tech Pvt Ltd. All rights reserved.
           </p>
           <p className="text-xs text-ink-muted">
-            Bengaluru, Karnataka
+            Bengaluru | Karnataka
           </p>
         </div>
       </div>
     </footer>
   );
 }
-

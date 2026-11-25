@@ -71,7 +71,7 @@
 Declared in `src/index.css` and extended in `tailwind.config.ts`:
 - **Colors**:
   - `--background`: `45 20% 98%` (`#FAF8F5`)
-  - `--foreground` / `--ink`: `0 0% 10%` (`#1A1A1A`)
+  - `--foreground` / `--ink`: `0 0% 10%` (`#231F20`)
   - `--ink-light`: `0 0% 29%` (`#4A4A4A`)
   - `--ink-muted`: `0 0% 48%` (`#7A7A7A`)
   - `--cream`: `45 20% 98%` (`#FAF8F5`)

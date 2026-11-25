@@ -70,18 +70,18 @@ export const Card = ({
     paragraphs && paragraphs.length > 0
       ? paragraphs
       : description
-      ? [description]
-      : [];
+        ? [description]
+        : [];
 
   const isDark =
     textColor === '#F5F2EB' ||
     textColor === '#FFFFFF' ||
-    color === '#1A1A1A' ||
+    color === '#231F20' ||
     color === '#000000' ||
     color === '#111827' ||
     color === '#13006c';
 
-  const effectiveTextColor = textColor || (isDark ? '#F5F2EB' : '#1A1A1A');
+  const effectiveTextColor = textColor || (isDark ? '#F5F2EB' : '#231F20');
   const subtextColor = isDark
     ? 'rgba(245, 242, 235, 0.75)'
     : 'rgba(26, 26, 26, 0.75)';

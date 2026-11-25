@@ -12,13 +12,16 @@ export default function Services() {
         <div className="container-editorial text-center">
           <div className="max-w-4xl mx-auto">
             <ScrollReveal>
+              <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                Connected Capabilities
+              </span>
               <h1 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1] mb-8">
-                Healthcare communication, brought together.
+                Connected capabilities. Clear communication.
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="text-xl md:text-2xl text-ink-light leading-relaxed">
-                Your brand, films, website and physical touchpoints should work towards the same goal. We begin with your priorities, then build the right mix of support around them.
+                Start with the priority that matters to your organisation. We bring planning and execution together across five capabilities.
               </p>
             </ScrollReveal>
           </div>
@@ -28,31 +31,33 @@ export default function Services() {
       {/* Services List */}
       <section className="py-20 md:py-32 bg-white border-t border-divider">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {services.map((service, index) => (
               <ScrollReveal key={service.slug} delay={index * 100}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="group block h-full p-10 bg-cream-dark border border-divider hover:bg-ink transition-colors duration-500"
+                  className="group flex flex-col h-full p-8 md:p-10 bg-cream-dark border border-divider hover:bg-ink transition-colors duration-500"
                 >
                   <div className="flex flex-col h-full">
                     <div className="mb-auto">
-                      <p className="eyebrow mb-6 text-ink-light group-hover:text-cream/70 transition-colors">Capability 0{index + 1}</p>
-                      <h2 className="font-serif text-3xl md:text-4xl text-ink mb-6 group-hover:text-cream transition-colors duration-500">
+                      <p className="eyebrow mb-4 text-ink-light group-hover:text-cream/70 transition-colors">
+                        Capability 0{index + 1}
+                      </p>
+                      <h2 className="font-serif text-2xl md:text-3xl text-ink mb-4 group-hover:text-cream transition-colors duration-500">
                         {service.name}
                       </h2>
-                      <p className="text-lg text-ink-light leading-relaxed group-hover:text-cream/90 transition-colors duration-500">
+                      <p className="text-base md:text-lg text-ink-light leading-relaxed group-hover:text-cream/90 transition-colors duration-500">
                         {service.intro}
                       </p>
                     </div>
                     
-                    <div className="mt-12 flex items-center justify-between border-t border-divider group-hover:border-cream/20 pt-6 transition-colors duration-500">
+                    <div className="mt-10 flex items-center justify-between border-t border-divider group-hover:border-cream/20 pt-6 transition-colors duration-500">
                       <span className="text-sm uppercase tracking-widest font-medium text-ink group-hover:text-cream transition-colors">
-                        View scope
+                        Explore capability
                       </span>
-                      <div className="w-12 h-12 rounded-full border border-ink flex items-center justify-center group-hover:border-cream group-hover:bg-cream transition-all duration-500">
+                      <div className="w-10 h-10 rounded-full border border-ink flex items-center justify-center group-hover:border-cream group-hover:bg-cream transition-all duration-500">
                         <ArrowRight
-                          size={20}
+                          size={18}
                           strokeWidth={1.5}
                           className="text-ink group-hover:text-ink transition-colors"
                         />
@@ -66,30 +71,18 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Additional Projects Info */}
-      <section className="py-20 bg-cream-dark border-t border-divider">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center">
-              <h3 className="font-serif text-3xl text-ink mb-6">Additional projects</h3>
-              <p className="text-xl text-ink-light leading-relaxed">
-                Launch communication, professional events, podcast production and PR can be scoped around your brief, with the appropriate specialists.
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
       {/* Closing CTA */}
-      <section className="bg-ink py-24 md:py-32 text-center">
+      <section className="bg-ink py-24 md:py-32 text-center text-cream">
         <div className="container-editorial">
           <ScrollReveal>
-            <h2 className="font-serif text-4xl md:text-5xl text-cream mb-6">Start with your priority.</h2>
-            <p className="text-xl text-cream-dark opacity-80 max-w-2xl mx-auto mb-12">
-              We will define the scope and the people needed to deliver it.
+            <h2 className="font-serif text-4xl md:text-5xl text-cream mb-6">
+              What needs to become clearer?
+            </h2>
+            <p className="text-xl text-cream-dark opacity-80 max-w-2xl mx-auto mb-12 leading-relaxed">
+              Tell us about the organisation, project or story you are building.
             </p>
             <Link to="/contact" className="btn-primary bg-white text-ink hover:bg-cream inline-flex px-12 py-5 text-lg">
-              Discuss your priorities
+              Start a project
             </Link>
           </ScrollReveal>
         </div>
@@ -97,4 +90,3 @@ export default function Services() {
     </Layout>
   );
 }
-

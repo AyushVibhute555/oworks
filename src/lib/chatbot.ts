@@ -52,7 +52,7 @@ If a user is ready to start, wants to compare scopes, or has a custom requiremen
 
 export const chatbotSettings = {
     general: {
-        primaryColor: "#1A1A1A",
+        primaryColor: "#231F20",
         secondaryColor: "#FFFFFF",
         fontFamily: "inherit",
         showFooter: false,

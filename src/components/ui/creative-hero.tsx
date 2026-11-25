@@ -53,10 +53,6 @@ export default function CreativeHero() {
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           className="flex flex-col items-center gap-2 text-white/50"
         >
-          <span className="text-[10px] tracking-[0.15em] uppercase font-medium">
-            Scroll
-          </span>
-          <ArrowDown className="w-3.5 h-3.5" />
         </motion.div>
       </motion.div>
     </section>

@@ -1,173 +1,359 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
+import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
+
+const enquiryOptions = [
+  "Healthcare communication partnership",
+  "Brand or launch project",
+  "Documentary or institutional film",
+  "Website or digital system",
+  "Interiors, signage or experience",
+  "Other collaboration"
+];
 
 export default function Contact() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
-  const defaultReason = searchParams.get("reason") || "";
+  const typeParam = searchParams.get("type") || searchParams.get("reason") || "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [priority, setPriority] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    organisation: "",
+    enquiryType: "",
+    description: "",
+    phone: "",
+    location: "",
+    role: "",
+    desiredTiming: "",
+    indicativeInvestment: "",
+    referral: "",
+  });
 
   useEffect(() => {
-    if (defaultReason) {
-      if (defaultReason.toLowerCase().includes("monthly") || defaultReason.toLowerCase().includes("partner")) {
-        setPriority("Monthly partnership");
-      } else if (defaultReason.toLowerCase().includes("brand")) {
-        setPriority("Brand project");
-      } else if (defaultReason.toLowerCase().includes("film") || defaultReason.toLowerCase().includes("video")) {
-        setPriority("Video project");
-      } else if (defaultReason.toLowerCase().includes("web")) {
-        setPriority("Website project");
-      } else {
-        setPriority("General enquiry");
+    if (typeParam) {
+      const lower = typeParam.toLowerCase();
+      if (lower.includes("health")) {
+        setFormData((prev) => ({ ...prev, enquiryType: "Healthcare communication partnership" }));
+      } else if (lower.includes("brand") || lower.includes("launch")) {
+        setFormData((prev) => ({ ...prev, enquiryType: "Brand or launch project" }));
+      } else if (lower.includes("film") || lower.includes("video") || lower.includes("doc")) {
+        setFormData((prev) => ({ ...prev, enquiryType: "Documentary or institutional film" }));
+      } else if (lower.includes("web") || lower.includes("digital")) {
+        setFormData((prev) => ({ ...prev, enquiryType: "Website or digital system" }));
+      } else if (lower.includes("space") || lower.includes("sign") || lower.includes("experience")) {
+        setFormData((prev) => ({ ...prev, enquiryType: "Interiors, signage or experience" }));
       }
     }
-  }, [defaultReason]);
+  }, [typeParam]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
-    }, 1500);
+    }, 1200);
   };
 
   return (
     <Layout>
       {/* Header */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark">
+      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
           <div className="max-w-4xl">
             <ScrollReveal>
+              <span className="eyebrow block mb-6 text-ink-light uppercase tracking-widest">
+                Start a Conversation
+              </span>
               <h1 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1] mb-8">
-                Discuss your priorities.
+                Tell us what needs to become clearer.
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl">
-                Tell us what your hospital needs next. We review every brief and aim to reply within two working days.
+                Share a little about your organisation, the problem you are trying to solve and why it matters now. We will get back to you to discuss the next step.
               </p>
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* Main Content Sections */}
+      {/* Main Content */}
       <section className="py-20 md:py-32 bg-white">
         <div className="container-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
             
-            {/* Form */}
-            <div className="lg:col-span-7">
+            {/* Form Column */}
+            <div className="lg:col-span-8">
               <ScrollReveal>
                 <div className="bg-cream-dark p-8 md:p-12 border border-divider">
                   {isSuccess ? (
                     <div className="text-center py-16">
-                      <div className="w-16 h-16 bg-cream rounded-full flex items-center justify-center mx-auto mb-6 border border-divider">
-                        <svg className="w-8 h-8 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                      <h3 className="font-serif text-3xl text-ink mb-4">Brief Submitted</h3>
-                      <p className="text-lg text-ink-light mb-8">We will review your requirements and respond within two working days.</p>
-                      <Button onClick={() => setIsSuccess(false)} variant="outline" className="px-8 border-ink text-ink hover:bg-ink hover:text-white transition-colors">
-                        Submit another brief
+                      <CheckCircle2 className="w-16 h-16 text-ink mx-auto mb-6" strokeWidth={1.5} />
+                      <h3 className="font-serif text-3xl md:text-4xl text-ink mb-4">
+                        Thank you for contacting Oworks.
+                      </h3>
+                      <p className="text-xl text-ink-light mb-8 max-w-lg mx-auto">
+                        Your enquiry has been received. Our team will review your details and reach out to discuss the next step.
+                      </p>
+                      <Button
+                        onClick={() => {
+                          setIsSuccess(false);
+                          setFormData({
+                            name: "",
+                            email: "",
+                            organisation: "",
+                            enquiryType: "",
+                            description: "",
+                            phone: "",
+                            location: "",
+                            role: "",
+                            desiredTiming: "",
+                            indicativeInvestment: "",
+                            referral: "",
+                          });
+                        }}
+                        variant="outline"
+                        className="px-8 border-ink text-ink hover:bg-ink hover:text-white transition-colors"
+                      >
+                        Send another enquiry
                       </Button>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-8">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="space-y-2">
-                          <label htmlFor="name" className="text-sm font-medium text-ink uppercase tracking-wider">Name <span className="text-red-500">*</span></label>
-                          <input type="text" id="name" required className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30" placeholder="Dr. John Doe" />
+                      {/* Required Fields Section */}
+                      <div className="space-y-6">
+                        <p className="eyebrow text-xs uppercase tracking-wider text-ink-muted">
+                          Required Information
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                              Your Name <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              name="name"
+                              value={formData.name}
+                              onChange={handleChange}
+                              required
+                              placeholder="Your full name"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                              Email Address <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleChange}
+                              required
+                              placeholder="name@organisation.com"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
                         </div>
-                        <div className="space-y-2">
-                          <label htmlFor="hospital" className="text-sm font-medium text-ink uppercase tracking-wider">Hospital / Organisation <span className="text-red-500">*</span></label>
-                          <input type="text" id="hospital" required className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30" placeholder="City General Hospital" />
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                              Organisation / Hospital <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              name="organisation"
+                              value={formData.organisation}
+                              onChange={handleChange}
+                              required
+                              placeholder="Name of organisation"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                              Enquiry Type <span className="text-red-500">*</span>
+                            </label>
+                            <select
+                              name="enquiryType"
+                              value={formData.enquiryType}
+                              onChange={handleChange}
+                              required
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors text-ink"
+                            >
+                              <option value="">Select an enquiry type</option>
+                              {enquiryOptions.map((opt) => (
+                                <option key={opt} value={opt}>{opt}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                            Short Project Description <span className="text-red-500">*</span>
+                          </label>
+                          <textarea
+                            name="description"
+                            value={formData.description}
+                            onChange={handleChange}
+                            rows={4}
+                            required
+                            placeholder="Tell us about the organisation, the problem you are solving, and why it matters now..."
+                            className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30 resize-none"
+                          />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="space-y-2">
-                          <label htmlFor="email" className="text-sm font-medium text-ink uppercase tracking-wider">Email <span className="text-red-500">*</span></label>
-                          <input type="email" id="email" required className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30" placeholder="john@hospital.com" />
+                      {/* Optional Details Accordion / Section */}
+                      <div className="pt-6 border-t border-divider space-y-6">
+                        <p className="eyebrow text-xs uppercase tracking-wider text-ink-muted">
+                          Additional Context (Optional)
+                        </p>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Phone</label>
+                            <input
+                              type="tel"
+                              name="phone"
+                              value={formData.phone}
+                              onChange={handleChange}
+                              placeholder="+91..."
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Location</label>
+                            <input
+                              type="text"
+                              name="location"
+                              value={formData.location}
+                              onChange={handleChange}
+                              placeholder="City / Region"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Your Role</label>
+                            <input
+                              type="text"
+                              name="role"
+                              value={formData.role}
+                              onChange={handleChange}
+                              placeholder="Leadership / Medical / Marketing"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
                         </div>
-                        <div className="space-y-2">
-                          <label htmlFor="phone" className="text-sm font-medium text-ink uppercase tracking-wider">Phone <span className="text-red-500">*</span></label>
-                          <input type="tel" id="phone" required className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30" placeholder="+91 XXXXX XXXXX" />
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Desired Timing</label>
+                            <input
+                              type="text"
+                              name="desiredTiming"
+                              value={formData.desiredTiming}
+                              onChange={handleChange}
+                              placeholder="Immediate / Next quarter"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Indicative Investment</label>
+                            <input
+                              type="text"
+                              name="indicativeInvestment"
+                              value={formData.indicativeInvestment}
+                              onChange={handleChange}
+                              placeholder="Budget or scale"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">How you heard of Oworks</label>
+                            <input
+                              type="text"
+                              name="referral"
+                              value={formData.referral}
+                              onChange={handleChange}
+                              placeholder="Referral / Work seen"
+                              className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      <div className="space-y-2">
-                        <label htmlFor="priority" className="text-sm font-medium text-ink uppercase tracking-wider">What is the priority right now? <span className="text-red-500">*</span></label>
-                        <select 
-                          id="priority" 
-                          required 
-                          className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors appearance-none"
-                          value={priority}
-                          onChange={(e) => setPriority(e.target.value)}
+                      <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <Button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="w-full sm:w-auto px-12 py-6 text-base bg-ink text-white hover:bg-ink-light transition-colors"
                         >
-                          <option value="" disabled>Select a priority</option>
-                          <option value="Monthly partnership">Monthly partnership</option>
-                          <option value="Brand project">Brand project</option>
-                          <option value="Video project">Video project</option>
-                          <option value="Website project">Website project</option>
-                          <option value="General enquiry">General enquiry</option>
-                        </select>
+                          {isSubmitting ? "Sending..." : "Send enquiry"}
+                        </Button>
+                        <p className="text-xs text-ink-muted">
+                          Your information is handled according to our{" "}
+                          <Link to="/privacy" className="underline hover:text-ink">
+                            Privacy Notice
+                          </Link>.
+                        </p>
                       </div>
-
-                      <div className="space-y-2">
-                        <label htmlFor="message" className="text-sm font-medium text-ink uppercase tracking-wider">Brief description <span className="text-red-500">*</span></label>
-                        <textarea id="message" required rows={4} className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-ink/30" placeholder="Tell us a little about what you are looking to achieve..."></textarea>
-                      </div>
-
-                      <Button type="submit" disabled={isSubmitting} className="w-full py-6 text-lg">
-                        {isSubmitting ? "Submitting..." : "Submit Brief"}
-                      </Button>
                     </form>
                   )}
                 </div>
               </ScrollReveal>
             </div>
 
-            {/* Contact Details */}
-            <div className="lg:col-span-5 space-y-16">
+            {/* Contact Details Column */}
+            <div className="lg:col-span-4 space-y-12">
               <ScrollReveal delay={100}>
                 <div>
-                  <h3 className="font-serif text-3xl text-ink mb-6">Direct contact</h3>
-                  <div className="space-y-6 text-lg text-ink-light">
-                    <div>
-                      <p className="text-sm uppercase tracking-widest text-ink-muted mb-1">Email</p>
-                      <a href="mailto:connect@oworks.in" className="text-ink hover:opacity-70 transition-opacity">connect@oworks.in</a>
+                  <h3 className="font-serif text-2xl text-ink mb-6">Oworks Studio</h3>
+                  <div className="space-y-6 text-ink-light text-base leading-relaxed">
+                    <div className="flex items-start gap-4">
+                      <MapPin className="w-5 h-5 text-ink shrink-0 mt-1" strokeWidth={1.5} />
+                      <p>
+                        Oworks Marketing Tech Pvt Ltd<br />
+                        985, 13th Cross, 21st Main Rd, above Heart Care Clinic, Siddanna Layout, Banashankari 2nd Stage,<br />
+                        Bengaluru, Karnataka 560070
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                      <Mail className="w-5 h-5 text-ink shrink-0" strokeWidth={1.5} />
+                      <a href="mailto:connect@oworks.in" className="hover:text-ink transition-colors">
+                        connect@oworks.in
+                      </a>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                      <Phone className="w-5 h-5 text-ink shrink-0" strokeWidth={1.5} />
+                      <a href="tel:+917892039090" className="hover:text-ink transition-colors">
+                        +91 789 203 9090
+                      </a>
                     </div>
                   </div>
                 </div>
-              </ScrollReveal>
 
-              <ScrollReveal delay={200}>
-                <div>
-                  <h3 className="font-serif text-3xl text-ink mb-6">Locations</h3>
-                  <div className="space-y-8 text-lg text-ink-light">
-                    <div>
-                      <p className="text-sm uppercase tracking-widest text-ink-muted mb-2">Bengaluru Base</p>
-                      <p className="leading-relaxed max-w-sm">
-                        985, 13th Cross, 21st Main Rd, above Heart Care Clinic, Siddanna Layout, Banashankari 2nd Stage,<br />Bengaluru, Karnataka 560070
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm uppercase tracking-widest text-ink-muted mb-2">Kalaburagi Base</p>
-                      <p className="leading-relaxed max-w-sm">
-                        (Production circuit and remote brand briefs)
-                      </p>
-                    </div>
-                  </div>
+                <div className="pt-10 border-t border-divider mt-10">
+                  <h4 className="font-serif text-xl text-ink mb-4">Response Commitments</h4>
+                  <p className="text-sm text-ink-muted leading-relaxed mb-4">
+                    We review all enquiries thoroughly. For hospital and institutional briefs, we prepare an initial response or call within two working days.
+                  </p>
                 </div>
               </ScrollReveal>
             </div>
@@ -175,8 +361,6 @@ export default function Contact() {
           </div>
         </div>
       </section>
-
     </Layout>
   );
 }
-

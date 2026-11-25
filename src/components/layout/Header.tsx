@@ -8,10 +8,10 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "Work", path: "/work" },
-  { name: "Services", path: "/services" },
-  { name: "Partnerships", path: "/partnerships" },
+  { name: "Healthcare", path: "/healthcare" },
+  { name: "Capabilities", path: "/services" },
   { name: "About", path: "/about" },
-  { name: "Discuss your priorities", path: "/contact" },
+  { name: "Contact", path: "/contact" },
 ];
 
 export function Header() {
@@ -64,16 +64,16 @@ export function Header() {
             to="/"
             className="transition-opacity duration-500 relative z-20 hover:opacity-80"
           >
-            <img 
-              src={isScrolled ? "/Oworks_Black.png" : "/Oworks_White.png"} 
-              alt="Oworks" 
+            <img
+              src={isScrolled ? "/Oworks_Black_Logo.png" : "/Oworks_Black_Logo.png"}
+              alt="Oworks"
               className="h-8 md:h-10 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop Navigation - Absolutely Centered */}
           <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full justify-center pointer-events-none z-10">
-            <motion.div 
+            <motion.div
               layout
               className="pointer-events-auto"
             >

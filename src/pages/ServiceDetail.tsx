@@ -64,7 +64,7 @@ export default function ServiceDetail() {
               )}
 
               {/* Process Section (Fallback for older schema, if sections not present but process is) */}
-              {!service.sections && service.process && (
+              {service.process && (
                 <ScrollReveal>
                   <div className="mb-20">
                     <h2 className="font-serif text-3xl md:text-4xl text-ink mb-10">

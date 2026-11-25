@@ -10,147 +10,167 @@ export interface Service {
   faq?: { question: string; answer: string }[];
   actionLabel?: string;
   relatedLink?: { label: string; url: string };
-  // Keep process for backward compatibility if needed, but prefer sections
   processHeading?: string;
   process?: string | string[] | { title: string; text: string }[];
 }
 
 export const services: Service[] = [
   {
-    slug: "healthcare-branding",
-    category: "Core Capability",
-    name: "Brand and marketing",
-    heading: "A clear position for your healthcare brand.",
-    intro: "Your hospital may offer excellent care and still be difficult to distinguish. We help you explain who you serve, what you stand for and why your expertise matters.",
+    slug: "healthcare-communication-partnerships",
+    category: "Managed Monthly Function",
+    name: "Healthcare Communication Partnerships",
+    heading: "Your hospital communication function, managed month after month.",
+    intro: "We work as an extended communication team for hospitals that need reliable planning, coordination, field production and consistent execution.",
     sections: [
       {
-        heading: "Begin with the hospital, not the logo.",
-        body: "We speak with leadership, understand your services and review how the brand appears today. That becomes a positioning and message brief for identity, launch communication and everyday content."
+        heading: "What the partnership can include",
+        body: "Monthly strategy and calendars; Meta posters, carousels, reels and motion graphics; doctor-led educational scripts; photography and video shoots; Kannada, Hindi and English adaptation; service and facility information; events and camps; publishing coordination; reporting and approval records. Website, brochure, signage and internal communication support can be included within an agreed scope."
       },
       {
-        heading: "A system your team can use.",
-        body: "We create agreed application masters and a clear guide, so future materials can stay consistent. Production and rollout are scoped around your priorities."
+        heading: "Factual accuracy & patient dignity",
+        body: "We define the purpose, verify medical and institutional facts with the hospital team, review claims and privacy considerations, obtain named approval and preserve the approved version. Our creative review does not replace medical or legal advice."
       }
+    ],
+    processHeading: "How the month works",
+    process: [
+      { title: "Agree priorities", text: "Align with leadership on clinical goals and messaging focus." },
+      { title: "Plan the calendar", text: "Define topics, doctor participation and multi-channel schedule." },
+      { title: "Verify facts", text: "Confirm medical accuracy, patient dignity and privacy considerations." },
+      { title: "Produce content", text: "On-site shoots, reels, design, motion and regional translation." },
+      { title: "Obtain approval", text: "Publish only with documented, named approval records." },
+      { title: "Review & improve", text: "Monthly review, reporting and performance refinement." }
     ],
     scopeList: [
-      "Positioning and messaging",
-      "Visual identity",
-      "Brand guidelines",
-      "Launch communication",
-      "Campaign creative",
-      "Patient-information design"
+      "Monthly strategy and calendars",
+      "Meta creatives, reels and motion graphics",
+      "Doctor-led educational scripts",
+      "Photography and video shoots",
+      "Kannada, Hindi and English adaptation",
+      "Service and facility information",
+      "Events, health days and camps",
+      "Publishing coordination and reporting"
     ],
-    projectLine: "Brand Foundation starts at ₹1,00,000 plus applicable taxes. See the defined scope or discuss a larger programme.",
-    faq: [
-      {
-        question: "Can you refresh an existing identity?",
-        answer: "Yes. We first review what should be retained and what needs to change."
-      },
-      {
-        question: "Can this include a launch?",
-        answer: "Launch communication is available as a separate project."
-      }
-    ],
-    actionLabel: "Discuss your brand",
-    relatedLink: { label: "Explore our Video Production services", url: "/services/healthcare-video-production" }
+    projectLine: "Plan the communication around your hospital's priorities. Defined monthly scopes tailored to your clinical structure.",
+    actionLabel: "Discuss a monthly partnership",
+    relatedLink: { label: "Explore Brand and Launch Systems", url: "/services/brand-and-launch-systems" }
   },
   {
-    slug: "healthcare-video-production",
-    category: "Core Capability",
-    name: "Films and video",
-    heading: "Healthcare stories, carefully made.",
-    intro: "Patients, professionals and partners need to understand the people and practice behind a healthcare brand. We plan, shoot and edit films that make that expertise clear.",
+    slug: "brand-and-launch-systems",
+    category: "Identity & Launch",
+    name: "Brand and Launch Systems",
+    heading: "Give the organisation a position it can grow into.",
+    intro: "We help new and evolving organisations define what they stand for, how they should be understood and how their identity should work across important touchpoints.",
     sections: [
       {
-        heading: "Make filming easier for your team.",
-        body: "We agree the purpose, prepare the questions and schedule the shoot around available clinicians. Our production team handles filming and editing; your authorised reviewers confirm the clinical facts."
+        heading: "What we build",
+        body: "Research; positioning; naming; brand architecture; messaging; visual identity; launch communication; guidelines and templates."
+      },
+      {
+        heading: "Connected across touchpoints",
+        body: "For healthcare launches, we connect the identity across departments, doctor profiles, patient information, websites, signage, uniforms, forms and community communication."
       }
-    ],
-    processHeading: "Our production process",
-    process: [
-      { title: "Briefing", text: "Who should watch, and what should they understand?" },
-      { title: "Prepare", text: "Research, outline, clinician review and a realistic shoot plan." },
-      { title: "Produce", text: "Filming, edit, sound, captions and agreed versions." },
-      { title: "Approve", text: "Clinical facts, permissions and final delivery checked before release." }
     ],
     scopeList: [
-      "Doctor education films",
-      "Hospital and process films",
-      "Documentary projects",
-      "Editing and motion graphics",
-      "Podcast production"
+      "Brand research and positioning",
+      "Naming and brand architecture",
+      "Messaging and tone of voice",
+      "Visual identity systems",
+      "Brand guidelines and templates",
+      "Launch campaigns and rollouts",
+      "Departmental & collateral design"
     ],
-    projectLine: "Hospital Story Film starts at ₹1,50,000 plus applicable taxes. Monthly video production is available within our partnership plans.",
-    faq: [
+    projectLine: "Comprehensive positioning, identity and rollout scoped around your organisation's milestones.",
+    actionLabel: "Discuss a brand or launch",
+    relatedLink: { label: "Explore Films and Documentaries", url: "/services/films-and-documentaries" }
+  },
+  {
+    slug: "films-and-documentaries",
+    category: "Film & Video",
+    name: "Films and Documentaries",
+    heading: "Stories worth staying with.",
+    intro: "Oworks creates research-led documentary and institutional films for organisations, founders, communities and ideas. We manage discovery, narrative development, production, post-production and delivery.",
+    sections: [
       {
-        question: "Can you work with our footage?",
-        answer: "Yes. We review the material, rights, audio quality and delivery requirements before quoting."
-      },
-      {
-        question: "Can we use one film on several channels?",
-        answer: "Yes. We agree the formats and cutdowns in the scope."
-      },
-      {
-        question: "Who checks medical information?",
-        answer: "Your authorised clinical reviewer, with Oworks managing the editorial checks and approval record."
+        heading: "What we make",
+        body: "Institutional documentaries; founder and legacy films; healthcare and public-interest stories; corporate and industrial films; technology stories; CSR and social-impact documentaries; architecture films; culture and employer films."
       }
     ],
-    actionLabel: "Discuss your film",
+    processHeading: "Our documentary process",
+    process: [
+      { title: "Discover", text: "Discover the subject, historical context and audience." },
+      { title: "Develop", text: "Develop the narrative arc and visual approach." },
+      { title: "Plan & film", text: "Plan and film interviews, people and working environments." },
+      { title: "Shape", text: "Shape the edit, sound design, colour grading and motion." },
+      { title: "Deliver", text: "Deliver the main film and agreed version cutdowns." }
+    ],
+    scopeList: [
+      "Institutional documentaries",
+      "Founder and legacy films",
+      "Healthcare and public-interest stories",
+      "Corporate and industrial films",
+      "Technology and innovation stories",
+      "CSR and social-impact documentaries",
+      "Architecture and environment films"
+    ],
+    projectLine: "Films planned with research, attention and cinematic craft. Load full films on demand.",
+    actionLabel: "Commission a film",
     relatedLink: { label: "Watch our selected films", url: "/films" }
   },
   {
-    slug: "healthcare-websites",
-    category: "Core Capability",
-    name: "Websites and digital",
-    heading: "A healthcare website people can understand.",
-    intro: "When services are hard to find and information is inconsistent, people lose confidence. We turn your hospital's priorities into clear content, simple navigation and a useful next step.",
+    slug: "digital-and-content-systems",
+    category: "Web & Platforms",
+    name: "Digital and Content Systems",
+    heading: "Make important information easier to find and understand.",
+    intro: "We design websites and content systems for organisations whose expertise, services and stories are difficult to navigate.",
     sections: [
       {
-        heading: "Start with what people need to know.",
-        body: "We organise services, clinician profiles, location information and contact routes before design begins. We build around mobile use and give your team a manageable content system."
+        heading: "What we build",
+        body: "Websites; healthcare service architecture; content and asset systems; campaign and launch pages; search visibility foundations; analytics and ongoing improvement."
       },
       {
-        heading: "A clear build. A clear handover.",
-        body: "Page count, integrations, approvals and support are agreed upfront. Your organisation retains ownership of its domain and accounts, with access documented for the right people."
+        heading: "Healthcare accessibility first",
+        body: "For healthcare websites, we prioritise clear services, verified doctor credentials, facility details, timings, appointment and emergency access, contact information and useful patient guidance."
       }
     ],
     scopeList: [
-      "Website strategy and content",
-      "Design and development",
-      "Service-page structure",
-      "Forms and contact routes",
-      "Basic search setup",
+      "Website design and development",
+      "Healthcare service architecture",
+      "Verified doctor credential profiles",
+      "Content and asset management systems",
+      "Search visibility foundations",
+      "Appointment and emergency access routes",
       "Analytics setup and handover"
     ],
-    projectLine: "Healthcare Website starts at ₹1,00,000 plus applicable taxes for the defined scope. Ongoing search, maintenance and campaign support are quoted separately.",
-    actionLabel: "Plan your website",
-    relatedLink: { label: "Explore our Brand Experience services", url: "/services/healthcare-brand-experience" }
+    projectLine: "Performance-focused digital platforms engineered for clarity and patient accessibility.",
+    actionLabel: "Discuss a digital project",
+    relatedLink: { label: "Explore Spaces Signage and Experience", url: "/services/spaces-signage-and-experience" }
   },
   {
-    slug: "healthcare-brand-experience",
-    category: "Core Capability",
-    name: "Spaces and essentials",
-    heading: "Let your healthcare brand work beyond the screen.",
-    intro: "Confusing signs, mismatched materials and repeated vendor briefs create avoidable work. We help bring your physical brand touchpoints into a consistent plan.",
+    slug: "spaces-signage-and-experience",
+    category: "Spatial & Signage",
+    name: "Spaces Signage and Experience",
+    heading: "The brand becomes real when people enter the space.",
+    intro: "Oworks connects identity, communication, signage and physical planning so the organisation feels coherent beyond the screen.",
     sections: [
       {
-        heading: "Clear information. Consistent materials.",
-        body: "We review how people encounter your brand, then coordinate design, specifications and specialist production—from signage and stationery to approved staff essentials."
+        heading: "What we work on",
+        body: "Experience planning; healthcare and commercial interiors; signage and wayfinding; environmental graphics; departmental identity; reception and waiting-area information; uniforms, badges and operational materials."
       },
       {
-        heading: "The right specialists, under an agreed scope.",
-        body: "Technical interiors, engineering and installation are delivered by appropriately qualified partners. Oworks coordinates the brand brief, agreed applications and project communication. Materials, samples, quantities, costs and responsibilities are confirmed before production."
+        heading: "Specialist architectural execution",
+        body: "Spatial design and execution are developed with the appropriate architectural, engineering and implementation expertise for each project."
       }
     ],
     scopeList: [
-      "Wayfinding and signage",
-      "Interior brand applications",
-      "Patient-information and printed materials",
-      "Staff uniforms, badges and merchandise",
-      "Production coordination"
+      "Signage and wayfinding systems",
+      "Healthcare and commercial interior planning",
+      "Departmental identity and zoning",
+      "Environmental graphics and wall murals",
+      "Reception and waiting-area patient info",
+      "Uniforms, badges and operational collateral"
     ],
-    projectLine: "Experience and Wayfinding Review starts at ₹50,000 plus applicable taxes. Production and technical design are quoted separately.",
-    actionLabel: "Discuss your touchpoints",
+    projectLine: "Wayfinding and physical experience connecting brand identity directly to user navigation.",
+    actionLabel: "Discuss a space or signage project",
     relatedLink: { label: "Discuss your priorities", url: "/contact" }
   }
 ];

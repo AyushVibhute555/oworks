@@ -39,66 +39,81 @@ const fadeUpVariant = {
 const ownerProblemItems: ProjectData[] = [
   {
     number: "01",
-    title: "A clear voice for your hospital.",
+    title: "Content planning & doctor-led education.",
     image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
-      "Your hospital needs a clear voice, but you need fewer things to chase.",
-      "We bring your core priorities into focus, creating a unified message that resonates with patients and staff.",
+      "We work closely with hospitals to plan, script and produce doctor-led education that makes clinical expertise clear.",
+      "Meta creatives, reels, motion graphics and patient guidance crafted with dignity and factual accuracy.",
     ],
-    link: "/contact",
-    linkText: "Discuss your hospital's voice",
+    link: "/partnerships",
+    linkText: "Explore healthcare communication",
     color: "#FFFFFF",
-    textColor: "#1A1A1A",
+    textColor: "#231F20",
   },
   {
     number: "02",
-    title: "Production around your team.",
+    title: "Regional communication & on-site production.",
     image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
-      "Different vendors. Last-minute content. Repeated corrections.",
-      "We replace the chaos by bringing people and production into one plan, scheduling around your clinical team's availability.",
+      "Kannada, Hindi and English adaptation designed for genuine regional reach and patient connection.",
+      "On-site photography and video shoots carefully coordinated around your clinical team's availability.",
     ],
-    link: "/contact",
-    linkText: "Streamline your team's production",
-    color: "#F6F3EC",
-    textColor: "#1A1A1A",
+    link: "/partnerships",
+    linkText: "See field production scope",
+    color: "#FFFFFF",
+    textColor: "#231F20",
   },
   {
     number: "03",
-    title: "Clear scope and approvals.",
+    title: "Documented approvals & patient dignity.",
     image: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=1200",
     paragraphs: [
-      "We provide a dedicated coordinator who keeps the work moving.",
-      "Every deliverable comes with a clear scope and a streamlined approval process, ensuring nothing gets lost in translation.",
+      "Every communication item is verified with your medical team, respecting patient privacy and claims governance.",
+      "A dedicated coordinator keeps deliverables on schedule with clear records, monthly reviews and transparent reporting.",
     ],
     link: "/contact",
-    linkText: "See how our process works",
-    color: "#1A1A1A",
-    textColor: "#F5F2EB",
+    linkText: "Discuss your hospital",
+    color: "#FFFFFF",
+    textColor: "#231F20",
   },
 ];
 
-// ─── Data: Section 5 (Sticky Services) ───────────────────────────────
+// ─── Data: Section 5 (Capabilities Overview) ─────────────────────────
 const serviceItems = [
   {
-    heading: "Brand and marketing",
-    paragraph: "Make your position clear. Bring your identity, campaigns and everyday communication into one direction.",
+    heading: "Healthcare Communication Partnerships",
+    paragraph: "A managed monthly communication function for hospitals that need continuity, responsiveness and responsible execution.",
+    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
+    href: "/services/healthcare-communication-partnerships",
+    linkText: "Explore capability",
+  },
+  {
+    heading: "Brand and Launch Systems",
+    paragraph: "Positioning, identity and launch communication for new and evolving organisations.",
     image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800",
+    href: "/services/brand-and-launch-systems",
+    linkText: "Explore capability",
   },
   {
-    heading: "Films and video",
-    paragraph: "Explain expertise through doctor education, hospital stories and carefully planned production.",
+    heading: "Films and Documentaries",
+    paragraph: "Research-led films for organisations, founders, communities and ideas.",
     image: "https://images.unsplash.com/photo-1601506521937-0121a7ef2ed7?auto=format&fit=crop&q=80&w=800",
+    href: "/services/films-and-documentaries",
+    linkText: "Explore capability",
   },
   {
-    heading: "Websites and digital",
-    paragraph: "Help people understand your services and take the next step through a clear website and coordinated digital presence.",
+    heading: "Digital and Content Systems",
+    paragraph: "Websites and content systems that make services, expertise and access easier to understand.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+    href: "/services/digital-and-content-systems",
+    linkText: "Explore capability",
   },
   {
-    heading: "Spaces and essentials",
-    paragraph: "Carry your brand into signage, print and staff essentials, with specialist partners for production and technical delivery.",
+    heading: "Spaces Signage and Experience",
+    paragraph: "Wayfinding, environmental branding, patient information and interiors that carry the brand into the physical world.",
     image: "https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?auto=format&fit=crop&q=80&w=800",
+    href: "/services/spaces-signage-and-experience",
+    linkText: "Explore capability",
   },
 ];
 
@@ -121,9 +136,9 @@ export default function Index() {
         .rcb-chat-toggle,
         .rcb-chat-button,
         #chatbot-toggle-btn {
-          background: #1A1A1A !important;
+          background: #231F20 !important;
           background-image: none !important;
-          background-color: #1A1A1A !important;
+          background-color: #231F20 !important;
           color: #F5F2EB !important;
           border: none !important;
           box-shadow: 0 10px 30px -5px rgba(26,26,26,0.5) !important;
@@ -151,30 +166,30 @@ export default function Index() {
           background-color: #F5F2EB !important;
         }
         .rcb-chat-header {
-          background-color: #1A1A1A !important;
+          background-color: #231F20 !important;
           color: #F5F2EB !important;
           border-radius: 16px 16px 0 0 !important;
         }
         .rcb-bot-message {
           background-color: #FFFFFF !important;
-          color: #1A1A1A !important;
+          color: #231F20 !important;
           border: 1px solid rgba(26, 26, 26, 0.06) !important;
           border-radius: 12px !important;
         }
         .rcb-user-message {
-          background-color: #1A1A1A !important;
+          background-color: #231F20 !important;
           color: #FFFFFF !important;
           border-radius: 12px !important;
         }
         .rcb-chat-input {
           background-color: #FFFFFF !important;
-          color: #1A1A1A !important;
+          color: #231F20 !important;
         }
 
         /* Fix the tooltip */
         .rcb-tooltip {
           background-color: #FFFFFF !important;
-          color: #1A1A1A !important;
+          color: #231F20 !important;
           border: 1px solid rgba(26, 26, 26, 0.1) !important;
           box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
           font-weight: 500 !important;
@@ -211,27 +226,27 @@ export default function Index() {
                           variants={maskRevealVariant}
                           className="eyebrow block text-ink-light/80 tracking-widest uppercase origin-left"
                         >
-                          Healthcare branding, marketing and experience
+                          Healthcare first communication and experience
                         </motion.span>
                       </div>
 
                       <h1 className="font-serif text-5xl md:text-7xl lg:text-[6.5rem] text-ink leading-[1] tracking-tight">
                         <div className="overflow-hidden pb-2">
                           <motion.div variants={maskRevealVariant} className="origin-left">
-                            Your healthcare
+                            Healthcare
                           </motion.div>
                         </div>
                         <div className="overflow-hidden pb-2">
                           <motion.div variants={maskRevealVariant} className="origin-left">
-                            brand, in{" "}
+                            communication,
+                          </motion.div>
+                        </div>
+                        <div className="overflow-hidden pb-2">
+                          <motion.div variants={maskRevealVariant} className="origin-left">
+                            beyond the{" "}
                             <span className="italic text-ink-light/70 font-light">
-                              capable
+                              feed.
                             </span>
-                          </motion.div>
-                        </div>
-                        <div className="overflow-hidden pb-2">
-                          <motion.div variants={maskRevealVariant} className="origin-left">
-                            hands.
                           </motion.div>
                         </div>
                       </h1>
@@ -240,11 +255,19 @@ export default function Index() {
                     <div className="lg:col-span-4 flex flex-col justify-end lg:pb-4">
                       <motion.p
                         variants={fadeUpVariant}
-                        className="text-xl md:text-2xl text-ink-light leading-relaxed mb-10"
+                        className="text-xl md:text-2xl text-ink-light leading-relaxed mb-6"
                       >
-                        We bring brand strategy, video storytelling and marketing
-                        into one accountable partnership—so you can focus on
-                        patients, staff and your hospital.
+                        Oworks works alongside hospitals to plan, create and
+                        manage clear, responsible communication across monthly
+                        content, films, digital platforms, brand systems,
+                        signage and physical experiences.
+                      </motion.p>
+                      <motion.p
+                        variants={fadeUpVariant}
+                        className="text-lg text-ink-muted leading-relaxed mb-10"
+                      >
+                        We also work with selected organisations in technology,
+                        education, industry and the built environment.
                       </motion.p>
 
                       <motion.div
@@ -257,16 +280,16 @@ export default function Index() {
                         className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-start xl:items-center"
                       >
                         <Link
-                          to="/contact"
+                          to="/work"
                           className="btn-primary group relative overflow-hidden shrink-0"
                         >
-                          <span className="relative z-10">Discuss priorities</span>
+                          <span className="relative z-10">Explore our healthcare work</span>
                         </Link>
                         <Link
-                          to="/work"
+                          to="/contact"
                           className="text-ink hover:text-ink-light transition-all duration-300 font-medium flex items-center gap-2 group"
                         >
-                          See our work
+                          Start a conversation
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </motion.div>
@@ -275,15 +298,14 @@ export default function Index() {
                         variants={fadeUpVariant}
                         className="text-xs text-ink-muted mt-12 uppercase tracking-widest font-medium"
                       >
-                        Based in Bengaluru. <br />
-                        Working across Kalyan Karnataka.
+                        Bengaluru | Healthcare work across Karnataka | Strategy to execution
                       </motion.p>
                     </div>
                   </motion.div>
                 </div>
               </section>
 
-              {/* ─── Section 2: Confidence & Client Logos ─────────────── */}
+              {/* ─── Section 2: Introduction & Confidence ────────────── */}
               <section className="w-full py-24 md:py-32 bg-white border-b border-divider overflow-hidden">
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -292,15 +314,14 @@ export default function Index() {
                   transition={{ duration: 0.8 }}
                   className="container-editorial mx-auto text-center max-w-4xl"
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif text-ink mb-6">
-                    Over five years of focused healthcare work.
+                  <h2 className="text-3xl md:text-5xl font-serif text-ink mb-6">
+                    Important work deserves to be understood.
                   </h2>
-                  <p className="text-xl text-ink-light mb-4">
-                    Brand identities, hospital launches, doctor education and
-                    everyday communication.
+                  <p className="text-xl md:text-2xl text-ink-light mb-6 leading-relaxed">
+                    We help organisations make their expertise clear. From ongoing communication to films, websites and physical spaces, we connect the ways people encounter your organisation.
                   </p>
                   <p className="text-ink-muted font-medium tracking-wide text-sm uppercase">
-                    For hospitals, specialist practices and healthcare businesses.
+                    Bengaluru | Healthcare work across Karnataka | Strategy to execution
                   </p>
                 </motion.div>
 
@@ -315,7 +336,7 @@ export default function Index() {
                 </motion.div>
               </section>
 
-              {/* ─── Section 3: The Owner Problem (Vertical Flowing Stacking Cards) ─── */}
+              {/* ─── Section 3: Healthcare Partnership (Vertical Flowing Stacking Cards) ─── */}
               <section className="w-full bg-cream-dark border-b border-divider relative overflow-x-clip">
                 <div className="container-editorial mx-auto pt-24 md:pt-32 relative z-20 pb-6">
                   <motion.div
@@ -325,10 +346,22 @@ export default function Index() {
                     transition={{ duration: 0.8 }}
                     className="max-w-4xl"
                   >
+                    <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                      Healthcare Partnership
+                    </span>
                     <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif text-ink mb-6 leading-[1.1]">
-                      Your hospital needs a clear voice. You need fewer things to
-                      chase.
+                      Communication that works month after month.
                     </h2>
+                    <p className="text-xl md:text-2xl text-ink-light max-w-3xl leading-relaxed mb-6">
+                      We work closely with hospitals on content planning, doctor-led education, regional-language communication, on-site shoots, design, motion and reporting. Factual accuracy, patient dignity and documented approvals guide the work.
+                    </p>
+                    <Link
+                      to="/partnerships"
+                      className="inline-flex items-center gap-2 text-ink font-medium text-lg hover:text-ink-light transition-colors group mb-8"
+                    >
+                      <span>Explore healthcare communication</span>
+                      <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" />
+                    </Link>
                   </motion.div>
                 </div>
 
@@ -354,15 +387,14 @@ export default function Index() {
                           variants={maskRevealVariant}
                           className="text-4xl md:text-5xl lg:text-7xl font-serif text-ink origin-left"
                         >
-                          Healthcare work with a purpose.
+                          Work built close to the organisation.
                         </motion.h2>
                       </div>
                       <motion.p
                         variants={fadeUpVariant}
                         className="text-xl md:text-2xl text-ink-light leading-relaxed"
                       >
-                        See how we turn a hospital's priorities into identities,
-                        films and communication people can understand.
+                        Explore selected healthcare communication, brand, film, digital and experience projects.
                       </motion.p>
                     </div>
                     <motion.div variants={fadeUpVariant}>
@@ -370,7 +402,7 @@ export default function Index() {
                         to="/work"
                         className="btn-outline shrink-0 hover:bg-ink hover:text-white transition-colors duration-300"
                       >
-                        Explore our work
+                        Explore all work
                       </Link>
                     </motion.div>
                   </motion.div>
@@ -428,7 +460,7 @@ export default function Index() {
                 </div>
               </section>
 
-              {/* ─── Section 5: Services (Sticky Scroll) ──────────────── */}
+              {/* ─── Section 5: Capabilities (Sticky Scroll) ──────────────── */}
               <section className="w-full bg-cream-dark border-t border-divider relative overflow-x-clip">
                 <div className="container-editorial mx-auto pt-24 md:pt-32 relative z-10">
                   <motion.div
@@ -438,9 +470,15 @@ export default function Index() {
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl"
                   >
+                    <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                      Capabilities Overview
+                    </span>
                     <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif text-ink mb-6">
-                      The right support, around one clear strategy.
+                      Connected capabilities. Clear communication.
                     </h2>
+                    <p className="text-xl md:text-2xl text-ink-light leading-relaxed">
+                      Start with the priority that matters to your organisation. We bring planning and execution together across five capabilities.
+                    </p>
                   </motion.div>
                 </div>
 
@@ -450,7 +488,7 @@ export default function Index() {
                   className="container-editorial mx-auto"
                   contentEnterYPercent={8}
                   contentExitYPercent={-8}
-                  contentClassName="[&_h3]:text-3xl [&_h3]:md:text-5xl [&_h3]:mb-6 [&_p]:text-xl [&_p]:text-ink-light [&_p]:leading-relaxed [&_p]:max-w-md"
+                  contentClassName="[&_h3]:text-3xl [&_h3]:md:text-4xl [&_h3]:mb-6 [&_p]:text-xl [&_p]:text-ink-light [&_p]:leading-relaxed [&_p]:max-w-md"
                 />
 
                 <div className="container-editorial mx-auto pb-24 md:pb-32 pt-16 relative z-10">
@@ -464,13 +502,13 @@ export default function Index() {
                       to="/services"
                       className="btn-outline px-10 py-4 text-lg"
                     >
-                      Explore all services
+                      Explore all capabilities
                     </Link>
                   </motion.div>
                 </div>
               </section>
 
-              {/* ─── Section 6: Video Strength ────────────────────────── */}
+              {/* ─── Section 6: Films and Documentaries ───────────────────── */}
               <section className="w-full py-24 md:py-32 bg-ink text-cream relative overflow-hidden">
                 <div className="container-editorial mx-auto relative z-10">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -484,16 +522,13 @@ export default function Index() {
                         variants={fadeUpVariant}
                         className="text-4xl md:text-5xl lg:text-7xl font-serif mb-8 leading-tight"
                       >
-                        Real expertise deserves a well-told story.
+                        Some stories need time, attention and truth.
                       </motion.h2>
                       <motion.p
                         variants={fadeUpVariant}
                         className="text-xl md:text-2xl text-cream-dark opacity-80 leading-relaxed mb-12"
                       >
-                        We plan the questions, prepare the shoot and shape the
-                        edit. Your authorised clinical team reviews the facts. The
-                        result is clear, thoughtful video made for the audience you
-                        need to reach.
+                        Institutional documentaries, founder stories, healthcare films and industrial stories, from research and scripting to final delivery.
                       </motion.p>
                       <motion.div
                         variants={fadeUpVariant}
@@ -503,13 +538,13 @@ export default function Index() {
                           to="/films"
                           className="btn-primary bg-white text-ink hover:bg-cream"
                         >
-                          Watch selected films
+                          Explore films and documentaries
                         </Link>
                         <Link
                           to="/contact"
                           className="btn-outline border-cream text-cream hover:bg-cream/10"
                         >
-                          Discuss a film
+                          Commission a film
                         </Link>
                       </motion.div>
                     </motion.div>
@@ -535,8 +570,8 @@ export default function Index() {
                           />
                         </div>
                         <div className="absolute bottom-6 left-6 right-6 flex justify-between text-sm uppercase tracking-widest text-white/90">
-                          <span>Hospital Process</span>
-                          <span>02:15</span>
+                          <span>Institutional Film</span>
+                          <span>Research & Production</span>
                         </div>
                       </div>
                     </motion.div>
@@ -544,7 +579,7 @@ export default function Index() {
                 </div>
               </section>
 
-              {/* ─── Section 7: Partnerships ──────────────────────────── */}
+              {/* ─── Section 7: Ongoing Healthcare Partnerships ─────────── */}
               <section className="w-full py-24 md:py-32 bg-cream overflow-hidden">
                 <div className="container-editorial mx-auto">
                   <motion.div
@@ -558,13 +593,11 @@ export default function Index() {
                         variants={maskRevealVariant}
                         className="text-4xl md:text-5xl lg:text-6xl font-serif text-ink origin-left"
                       >
-                        Know how the partnership starts.
+                        How the monthly partnership works.
                       </motion.h2>
                     </div>
                     <p className="text-xl md:text-2xl text-ink-light leading-relaxed">
-                      Choose a focused monthly plan or a defined project. We agree
-                      the priorities, production allowance and review process
-                      before work begins.
+                      We work as an extended communication team for hospitals that need reliable planning, coordination, field production and consistent execution.
                     </p>
                   </motion.div>
 
@@ -573,53 +606,21 @@ export default function Index() {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"
                   >
                     {[
-                      { name: "Focus", price: "₹60,000", period: "/month" },
-                      {
-                        name: "Healthcare Partner",
-                        price: "₹85,000",
-                        period: "/month",
-                        recommended: true,
-                      },
-                      {
-                        name: "Campaign Partner",
-                        price: "₹1,20,000",
-                        period: "/month",
-                      },
-                    ].map((plan, i) => (
+                      { step: "01", title: "Agree priorities", desc: "Align with leadership on clinical priorities, specialties and focus topics." },
+                      { step: "02", title: "Plan the calendar", desc: "Build the monthly schedule around doctor availability and patient interests." },
+                      { step: "03", title: "Verify facts", desc: "Confirm medical facts, privacy considerations and clinical approvals." },
+                      { step: "04", title: "Produce content", desc: "On-site video shoots, motion graphics, posters, reels and regional language adaptation." },
+                      { step: "05", title: "Approve and publish", desc: "Obtain documented sign-off before releasing content to public channels." },
+                      { step: "06", title: "Review and improve", desc: "Review delivery, evaluate response data and refine the plan for next month." },
+                    ].map((phase, i) => (
                       <motion.div variants={fadeUpVariant} key={i}>
-                        <div
-                          className={`h-full flex flex-col p-10 border transition-all duration-500 ${plan.recommended
-                            ? "border-ink bg-white shadow-2xl relative scale-100 lg:scale-105 z-10"
-                            : "border-divider bg-transparent hover:bg-white/50"
-                            }`}
-                        >
-                          {plan.recommended && (
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-ink text-white text-xs px-4 py-1.5 uppercase tracking-widest font-bold">
-                              Recommended
-                            </div>
-                          )}
-                          <h3 className="font-serif text-2xl md:text-3xl text-ink mb-4">
-                            {plan.name}
-                          </h3>
-                          <div className="mb-10 flex-grow">
-                            <span className="text-4xl font-serif text-ink">
-                              {plan.price}
-                            </span>
-                            <span className="text-ink-light">{plan.period}</span>
-                          </div>
-                          <Link
-                            to="/partnerships"
-                            className={
-                              plan.recommended
-                                ? "btn-primary w-full text-center block py-4 mt-auto"
-                                : "btn-outline w-full text-center block py-4 mt-auto"
-                            }
-                          >
-                            Compare scope
-                          </Link>
+                        <div className="h-full flex flex-col p-8 bg-white border border-divider">
+                          <span className="font-serif text-3xl text-ink/20 italic mb-4">{phase.step}</span>
+                          <h4 className="font-serif text-2xl text-ink mb-3">{phase.title}</h4>
+                          <p className="text-base text-ink-light leading-relaxed">{phase.desc}</p>
                         </div>
                       </motion.div>
                     ))}
@@ -629,21 +630,16 @@ export default function Index() {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    className="text-center max-w-4xl mx-auto"
+                    className="text-center max-w-3xl mx-auto"
                   >
-                    <p className="text-sm text-ink-muted leading-relaxed mb-8">
-                      Prices exclude applicable taxes. The listed filming
-                      allowance applies to Bengaluru or a scheduled Kalaburagi
-                      production circuit, at one location. Other travel is quoted
-                      before booking. Advertising spend, website builds, printing,
-                      interiors, events, PR, long-form films and extra versions
-                      are quoted separately.
+                    <p className="text-base text-ink-muted leading-relaxed mb-8">
+                      Plan the communication around your hospital's priorities. Factual accuracy, patient dignity and documented approvals guide the work.
                     </p>
                     <Link
                       to="/partnerships"
                       className="text-ink font-medium hover:text-ink-light transition-colors inline-flex items-center gap-2 text-lg group"
                     >
-                      Compare partnerships{" "}
+                      Discuss a monthly partnership{" "}
                       <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </motion.div>
@@ -742,17 +738,16 @@ export default function Index() {
                           <div className="absolute inset-0 bg-ink w-0 group-hover:w-full transition-all duration-700 ease-out z-0" />
                           <div className="relative z-10">
                             <h3 className="text-3xl md:text-4xl font-serif text-ink group-hover:text-cream transition-colors duration-500 mb-6 leading-tight">
-                              What does your healthcare brand need next?
+                              What needs to become clearer?
                             </h3>
                             <p className="text-lg md:text-xl text-ink-light group-hover:text-cream/80 transition-colors duration-500 leading-relaxed mb-10">
-                              Tell us the priority. We will help you define a
-                              clear next step.
+                              Tell us about the organisation, project or story you are building.
                             </p>
                             <Link
                               to="/contact"
                               className="btn-primary w-full py-5 text-center text-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 bg-ink text-white group-hover:bg-white group-hover:text-ink transition-all duration-300 block border border-transparent"
                             >
-                              Discuss your priorities
+                              Start a project
                             </Link>
                           </div>
                         </div>

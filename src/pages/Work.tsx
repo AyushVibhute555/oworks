@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES } from "@/data/work";
@@ -8,18 +8,30 @@ import { CASE_STUDIES } from "@/data/work";
 export default function Work() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
 
-  const categories = ["All", "Hospital Launches", "Specialty Communication", "Digital & Identity"];
+  const categories = ["All", "Healthcare", "Communication", "Brand", "Film", "Digital", "Experience"];
 
   const filteredStudies = CASE_STUDIES.filter((study) => {
     if (selectedFilter === "All") return true;
-    if (selectedFilter === "Hospital Launches") {
-      return study.category.toLowerCase().includes("launch") || study.category.toLowerCase().includes("institutional");
+    const filterLower = selectedFilter.toLowerCase();
+    const catLower = study.category.toLowerCase();
+    const titleLower = study.title.toLowerCase();
+    const scopeLower = (study.scope || []).join(" ").toLowerCase();
+
+    if (filterLower === "healthcare") return true; // All existing projects in portfolio are healthcare
+    if (filterLower === "communication") {
+      return catLower.includes("communication") || scopeLower.includes("communication") || titleLower.includes("communication");
     }
-    if (selectedFilter === "Specialty Communication") {
-      return study.category.toLowerCase().includes("specialty") || study.category.toLowerCase().includes("patient") || study.category.toLowerCase().includes("sensitive");
+    if (filterLower === "brand") {
+      return catLower.includes("brand") || catLower.includes("launch") || catLower.includes("identity") || scopeLower.includes("identity");
     }
-    if (selectedFilter === "Digital & Identity") {
-      return study.category.toLowerCase().includes("digital") || study.category.toLowerCase().includes("identity") || study.category.toLowerCase().includes("strategy");
+    if (filterLower === "film") {
+      return catLower.includes("film") || catLower.includes("video") || scopeLower.includes("film") || scopeLower.includes("video");
+    }
+    if (filterLower === "digital") {
+      return catLower.includes("digital") || scopeLower.includes("website") || scopeLower.includes("digital");
+    }
+    if (filterLower === "experience") {
+      return catLower.includes("experience") || scopeLower.includes("wayfinding") || scopeLower.includes("signage");
     }
     return true;
   });
@@ -31,14 +43,16 @@ export default function Work() {
         <div className="container-editorial">
           <div className="max-w-4xl">
             <ScrollReveal>
-              <span className="eyebrow block mb-6">Our Healthcare Portfolio</span>
+              <span className="eyebrow block mb-6 text-ink-light uppercase tracking-widest">
+                Portfolio
+              </span>
               <h1 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1] mb-8">
-                Selected work.
+                Selected work. Connected outcomes.
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl mb-12">
-                See how we build brands, films, wayfinding and communication systems for 11 premier hospitals and specialist practices.
+                Explore projects across ongoing healthcare communication, brand systems, films, digital platforms, signage and physical experience.
               </p>
 
               {/* Category Filter Pills */}
@@ -100,39 +114,39 @@ export default function Work() {
                     <h3 className="font-serif text-2xl md:text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors line-clamp-1">
                       {study.client}
                     </h3>
-
-                    <p className="text-base text-ink-light leading-relaxed line-clamp-2 mb-6 flex-grow">
-                      {study.title}
+                    
+                    <p className="text-ink-light line-clamp-2 leading-relaxed mb-6 flex-grow">
+                      {study.description}
                     </p>
 
-                    <div className="pt-4 border-t border-divider flex items-center justify-between text-sm font-medium text-ink group-hover:text-ink-light transition-colors mt-auto">
+                    <div className="inline-flex items-center gap-2 text-sm font-medium text-ink group-hover:text-ink-light pt-4 border-t border-divider">
                       <span>View case study</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Bottom Callout */}
-          <div className="mt-28 p-12 md:p-16 bg-cream border border-divider flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <span className="eyebrow block mb-3">Custom Hospital Partnerships</span>
-              <h3 className="font-serif text-3xl md:text-4xl text-ink mb-4">
-                Have a hospital project or launch in mind?
-              </h3>
-              <p className="text-lg text-ink-light leading-relaxed">
-                We work closely with clinical owners and leadership teams across Karnataka and Telangana to plan, design, and produce accountable healthcare communication.
-              </p>
-            </div>
-            <Link to="/contact" className="btn-primary shrink-0 whitespace-nowrap">
-              Discuss your priorities
+      {/* Closing CTA */}
+      <section className="bg-cream-dark py-24 md:py-32 text-center border-t border-divider">
+        <div className="container-editorial">
+          <ScrollReveal>
+            <h2 className="font-serif text-4xl md:text-5xl text-ink mb-6">
+              What needs to become clearer?
+            </h2>
+            <p className="text-xl text-ink-light max-w-2xl mx-auto mb-12 leading-relaxed">
+              Tell us about the organisation, project or story you are building.
+            </p>
+            <Link to="/contact" className="btn-primary inline-flex px-12 py-5 text-lg">
+              Start a project
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </Layout>
   );
 }
-

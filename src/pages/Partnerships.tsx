@@ -1,282 +1,245 @@
 import { Link } from "react-router-dom";
-import { Check, ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, ShieldCheck, FileCheck, Users, Stethoscope, Video, Globe, Compass, Sparkles } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { CASE_STUDIES } from "@/data/work";
 
-const plans = [
+const capabilities = [
   {
-    name: "Focus",
-    price: "₹60,000",
-    period: "/month",
-    bestFor: "One specialty or a focused communication programme",
-    summary: "Keep one clear priority visible.",
-    action: "Explore Focus",
-    recommended: false,
-    features: [
-      "Monthly plan",
-      "One four-hour shoot",
-      "Four short videos",
-      "Four designed posts",
-      "Instagram and Facebook scheduling",
-      "Monthly summary"
-    ]
+    icon: Stethoscope,
+    title: "Ongoing hospital communication",
+    desc: "Monthly planning, Meta creatives, reels, doctor education, motion graphics, regional-language adaptation, shoots, publishing coordination and reporting."
   },
   {
-    name: "Healthcare Partner",
-    price: "₹85,000",
-    period: "/month",
-    bestFor: "An ongoing hospital communication programme",
-    summary: "Bring your hospital's communication into one plan.",
-    action: "Discuss this partnership",
-    recommended: true,
-    features: [
-      "Monthly plan",
-      "One four-hour shoot",
-      "Eight short videos",
-      "Four designed posts",
-      "Instagram and Facebook scheduling",
-      "One monthly review and report"
-    ]
+    icon: Sparkles,
+    title: "Hospital brand and launch",
+    desc: "Research, positioning, naming, visual identity, service communication and launch materials across digital and physical touchpoints."
   },
   {
-    name: "Campaign Partner",
-    price: "₹1,20,000",
-    period: "/month",
-    bestFor: "A hospital with an agreed campaign priority and more production needs",
-    summary: "Build a focused campaign with a stronger content programme.",
-    action: "Plan your campaign",
-    recommended: false,
-    features: [
-      "Monthly plan",
-      "One four-hour shoot",
-      "Twelve short videos",
-      "Six designed posts",
-      "One quarterly campaign message and rollout plan",
-      "Scheduling",
-      "Monthly review and report"
-    ]
+    icon: Video,
+    title: "Healthcare films",
+    desc: "Institutional films, facility stories, service explainers, public-health education and team stories."
+  },
+  {
+    icon: Globe,
+    title: "Websites and patient information",
+    desc: "Service pages, doctor credentials, facility details, appointment access, emergency information and patient guides."
+  },
+  {
+    icon: Compass,
+    title: "Signage and experience",
+    desc: "Wayfinding, departmental identity, environmental graphics, patient information and healthcare interiors with appropriate specialists."
   }
 ];
 
-const faqs = [
+const reviewSteps = [
   {
-    q: "Will the plan be tailored to our hospital?",
-    a: "Yes. The production allowance is defined, while the positioning, audience, topics and calendar are built around your priorities."
+    step: "01",
+    title: "Define purpose",
+    desc: "Define the communication objective, intended audience and core message."
   },
   {
-    q: "How much time will our doctors need to give?",
-    a: "We prepare topics and group filming into agreed sessions. Your clinical reviewers still need to confirm medical facts. The required time is agreed during planning."
+    step: "02",
+    title: "Verify medical facts",
+    desc: "Verify medical and institutional facts with the authorised hospital team."
   },
   {
-    q: "Do the monthly plans include ads or SEO?",
-    a: "They include the listed communication and production scope. Ad management, media spend and ongoing SEO require a separate brief and budget."
+    step: "03",
+    title: "Review claims & privacy",
+    desc: "Review patient privacy considerations, dignity and claims compliance."
   },
   {
-    q: "Can you coordinate print, uniforms, interiors and events?",
-    a: "Yes, where the project scope and specialist delivery are agreed. These purchases and technical services are quoted separately from monthly communication."
-  },
-  {
-    q: "Do you guarantee patient numbers or media coverage?",
-    a: "We agree measurable communication goals and report available evidence. Patient numbers depend on factors including clinical demand, capacity and enquiry handling; earned media decisions remain with publishers."
-  },
-  {
-    q: "Can we start with a project?",
-    a: "Yes. A review, film or brand project can be the first step before an ongoing partnership."
-  },
-  {
-    q: "Who owns the accounts and work?",
-    a: "Your organisation retains its domain and platform accounts. Usage rights, artwork, footage, source files and handover are set out in the agreement."
-  },
-  {
-    q: "Do you work internationally?",
-    a: "We welcome remote brand and editing briefs. Local filming, language review, data handling and market-specific requirements are agreed before work starts."
+    step: "04",
+    title: "Named approval",
+    desc: "Obtain documented sign-off and preserve the approved version for records."
   }
 ];
 
 export default function Partnerships() {
+  const healthcareProjects = CASE_STUDIES.slice(0, 3);
+
   return (
     <Layout>
-      {/* Header Section */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark">
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
           <div className="max-w-4xl">
             <ScrollReveal>
+              <span className="eyebrow block mb-6 text-ink-light uppercase tracking-widest">
+                Healthcare Practice
+              </span>
               <h1 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1] mb-8">
-                A clear scope. A team that stays with it.
+                Clear communication is part of the care experience.
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>
-              <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl">
-                Choose a monthly programme, a focused project or a review before you begin. We tailor the priorities to your healthcare organisation and agree the work before production starts.
+              <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl mb-10">
+                Oworks helps hospitals communicate services, expertise and public-health information across monthly content, films, websites, brand systems, signage and physical environments.
               </p>
+              <Link
+                to="/contact?type=healthcare"
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                <span>Discuss your hospital</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* Pricing Cards Section */}
-      <section className="py-20 md:py-32 bg-white">
+      {/* Introduction */}
+      <section className="py-20 md:py-32 bg-white border-b border-divider">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16 items-stretch">
-            {plans.map((plan, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className={`h-full flex flex-col p-8 md:p-10 border transition-all duration-500 ${plan.recommended ? 'border-ink shadow-2xl relative z-10 scale-100 lg:scale-105 bg-white' : 'border-divider bg-transparent hover:bg-cream-dark'}`}>
-                  {plan.recommended && (
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-ink text-white text-xs px-4 py-1.5 uppercase tracking-widest font-bold">
-                      Recommended for ongoing communication
-                    </div>
-                  )}
-                  
-                  <div className="mb-8">
-                    <h3 className="font-serif text-3xl text-ink mb-4">{plan.name}</h3>
-                    <p className="text-ink-light min-h-[48px]">{plan.summary}</p>
-                  </div>
-                  
-                  <div className="mb-10 pb-8 border-b border-divider">
-                    <div className="flex items-baseline mb-2">
-                      <span className="text-4xl font-serif text-ink">{plan.price}</span>
-                      <span className="text-ink-muted ml-2">{plan.period}</span>
-                    </div>
-                    <p className="text-sm text-ink-light">Best for: {plan.bestFor}</p>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
+            <div className="lg:col-span-5">
+              <ScrollReveal>
+                <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                  Our Approach
+                </span>
+                <h2 className="text-3xl md:text-5xl font-serif text-ink leading-tight mb-6">
+                  A connected approach to hospital communication.
+                </h2>
+              </ScrollReveal>
+            </div>
+            <div className="lg:col-span-7">
+              <ScrollReveal delay={100}>
+                <p className="text-xl md:text-2xl text-ink-light leading-relaxed mb-8">
+                  Hospital communication needs accurate information, clinical involvement, regional understanding and consistent execution.
+                </p>
+                <p className="text-lg text-ink-muted leading-relaxed">
+                  We work with leadership and clinical teams to keep communication useful, clear and accountable across digital and physical touchpoints.
+                </p>
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  <div className="flex-grow mb-10">
-                    <p className="eyebrow mb-6">Included each month</p>
-                    <ul className="space-y-4">
-                      {plan.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-ink-light">
-                          <Check className="w-5 h-5 text-ink shrink-0 mt-0.5" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+      {/* What We Help With */}
+      <section className="py-20 md:py-32 bg-cream-dark border-b border-divider">
+        <div className="container-editorial">
+          <ScrollReveal>
+            <div className="max-w-3xl mb-16">
+              <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                Capabilities
+              </span>
+              <h2 className="text-4xl md:text-5xl font-serif text-ink mb-6">
+                What we help with
+              </h2>
+              <p className="text-xl text-ink-light leading-relaxed">
+                Comprehensive communication disciplines designed specifically for healthcare institutions.
+              </p>
+            </div>
+          </ScrollReveal>
 
-                  <Link 
-                    to={`/contact?reason=${encodeURIComponent(plan.name)}`} 
-                    className={`mt-auto w-full py-4 text-center font-medium transition-colors ${
-                      plan.recommended 
-                        ? 'bg-ink text-white hover:bg-ink-light' 
-                        : 'border border-ink text-ink hover:bg-ink hover:text-white'
-                    }`}
-                  >
-                    {plan.action}
-                  </Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {capabilities.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <div className="h-full flex flex-col p-8 md:p-10 bg-white border border-divider shadow-sm hover:border-ink transition-colors">
+                  <item.icon className="w-8 h-8 text-ink mb-6" strokeWidth={1.5} />
+                  <h3 className="font-serif text-2xl text-ink mb-4">{item.title}</h3>
+                  <p className="text-base text-ink-light leading-relaxed">{item.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
           </div>
-
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto text-center p-8 bg-cream-dark border border-divider">
-              <p className="text-sm text-ink-muted leading-relaxed">
-                <strong>Prices exclude applicable taxes.</strong> The listed filming allowance applies to Bengaluru or a scheduled Kalaburagi production circuit, at one location. Other travel is quoted before booking. Advertising spend, website builds, printing, interiors, events, PR, long-form films and extra versions are quoted separately.
-              </p>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
-      {/* Projects and Review Section */}
-      <section className="py-20 md:py-32 bg-cream-dark border-y border-divider">
+      {/* How We Review Communication */}
+      <section className="py-20 md:py-32 bg-white border-b border-divider">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-            
-            {/* Clarity Review */}
-            <div>
-              <ScrollReveal>
-                <div className="bg-white p-10 md:p-12 border border-ink/10 h-full shadow-sm">
-                  <span className="eyebrow block mb-4 text-ink-light">Low-risk first step</span>
-                  <h2 className="text-3xl font-serif text-ink mb-4">Unsure where to begin?</h2>
-                  <div className="mb-6 pb-6 border-b border-divider">
-                    <span className="text-3xl font-serif text-ink">₹25,000</span>
-                    <span className="text-ink-muted ml-2">Clarity Review</span>
-                  </div>
-                  <p className="text-xl text-ink-light leading-relaxed mb-8">
-                    "Know what to fix before you spend more. We review your positioning, public communication and priority touchpoints, then give you a focused 90-day action plan."
-                  </p>
-                  <div className="space-y-3 text-ink-muted text-sm mb-10 bg-cream p-6 border border-divider">
-                    <p><strong>Fixed scope:</strong> one leadership interview; desk review of one website and up to three public channels; a positioning summary; five priorities; a 90-day plan; one presentation.</p>
-                    <p><strong>Timeline:</strong> Target ten working days after access and inputs.</p>
-                    <p><strong>Excludes:</strong> an on-site audit, ad-account forensic analysis and implementation.</p>
-                  </div>
-                  <Link to="/contact?reason=Clarity Review" className="btn-primary w-full text-center">
-                    Start with a Clarity Review
-                  </Link>
+          <div className="max-w-3xl mb-16">
+            <ScrollReveal>
+              <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                Governance & Safety
+              </span>
+              <h2 className="text-4xl md:text-5xl font-serif text-ink mb-6">
+                How we review communication
+              </h2>
+              <p className="text-xl text-ink-light leading-relaxed">
+                We define the purpose, verify medical and institutional facts with the hospital team, review claims and privacy considerations, obtain named approval and preserve the approved version.
+              </p>
+              <p className="text-sm text-ink-muted mt-4 italic">
+                Our creative review does not replace medical or legal advice.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {reviewSteps.map((rev, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="p-8 bg-cream border border-divider h-full flex flex-col">
+                  <span className="font-serif text-3xl text-ink/30 italic mb-4">{rev.step}</span>
+                  <h4 className="font-serif text-xl text-ink mb-3">{rev.title}</h4>
+                  <p className="text-sm text-ink-light leading-relaxed">{rev.desc}</p>
                 </div>
               </ScrollReveal>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Projects */}
-            <div className="flex flex-col justify-center">
-              <ScrollReveal delay={100}>
-                <h2 className="text-3xl md:text-4xl font-serif text-ink mb-6">Need one important thing done well?</h2>
-                <p className="text-xl text-ink-light leading-relaxed mb-10">
-                  Brand foundations, websites, story films and launch communication are available as defined projects. See the starting scopes or bring us your brief.
-                </p>
-                <ul className="space-y-6 mb-12">
-                  {[
-                    { name: "Brand Foundation", price: "Starts at ₹1,00,000" },
-                    { name: "Healthcare Website", price: "Starts at ₹1,00,000" },
-                    { name: "Hospital Story Film", price: "Starts at ₹1,50,000" },
-                    { name: "Launch Communication", price: "Starts at ₹2,50,000" },
-                    { name: "Experience & Wayfinding", price: "Starts at ₹50,000" }
-                  ].map((proj, idx) => (
-                    <li key={idx} className="flex items-center justify-between border-b border-divider pb-4">
-                      <span className="font-medium text-ink text-lg">{proj.name}</span>
-                      <span className="text-ink-light">{proj.price}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/services" className="text-ink font-medium hover:text-ink-light transition-colors inline-flex items-center gap-2">
-                  Explore full project scopes <ArrowRight className="w-5 h-5" />
+      {/* Selected Healthcare Work */}
+      <section className="py-20 md:py-32 bg-cream-dark border-b border-divider">
+        <div className="container-editorial">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <ScrollReveal>
+              <div>
+                <span className="eyebrow block mb-4 text-ink-light uppercase tracking-widest">
+                  Case Studies
+                </span>
+                <h2 className="text-4xl md:text-5xl font-serif text-ink">
+                  Selected healthcare work
+                </h2>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={100}>
+              <Link to="/work?filter=Healthcare" className="btn-outline">
+                View all healthcare work
+              </Link>
+            </ScrollReveal>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {healthcareProjects.map((work, i) => (
+              <ScrollReveal key={i} delay={i * 120}>
+                <Link to={`/work/${work.slug}`} className="group block">
+                  <div className="aspect-[4/3] bg-cream mb-6 overflow-hidden border border-divider">
+                    <img
+                      src={work.cardImage}
+                      alt={work.client}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <p className="text-xs uppercase tracking-widest text-ink-muted mb-2">{work.category}</p>
+                  <h3 className="font-serif text-2xl text-ink mb-2 group-hover:text-ink-light transition-colors">
+                    {work.client}
+                  </h3>
+                  <p className="text-ink-light text-base">{work.title}</p>
                 </Link>
               </ScrollReveal>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-20 md:py-32 bg-white">
-        <div className="container-editorial">
-          <div className="max-w-3xl mx-auto">
-            <ScrollReveal>
-              <h2 className="text-3xl md:text-4xl font-serif text-ink mb-12 text-center">Frequently asked questions</h2>
-            </ScrollReveal>
-            
-            <div className="space-y-4">
-              {faqs.map((faq, idx) => (
-                <ScrollReveal key={idx} delay={idx * 50}>
-                  <details className="group border border-divider bg-cream-dark [&_summary::-webkit-details-marker]:hidden rounded-sm">
-                    <summary className="flex items-center justify-between cursor-pointer p-6 font-serif text-xl text-ink">
-                      {faq.q}
-                      <span className="relative ml-4 shrink-0 w-6 h-6 flex items-center justify-center">
-                        <Plus className="w-5 h-5 transition-transform duration-300 group-open:rotate-45 text-ink-light" />
-                      </span>
-                    </summary>
-                    <div className="p-6 pt-0 text-ink-light leading-relaxed border-t border-divider/50 mt-2">
-                      {faq.a}
-                    </div>
-                  </details>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 md:py-32 bg-ink text-center">
+      {/* Closing CTA */}
+      <section className="py-24 md:py-32 bg-ink text-cream text-center">
         <div className="container-editorial">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-serif text-cream mb-6">Let us put the right scope around your priority.</h2>
-            <p className="text-xl text-cream-dark opacity-80 mb-12 max-w-2xl mx-auto">
-              Tell us what needs to happen next. We will tailor the timeline and allowance to fit your hospital.
+            <h2 className="font-serif text-4xl md:text-6xl text-cream mb-6">
+              Build a communication system your hospital can stand behind.
+            </h2>
+            <p className="text-xl text-cream-dark opacity-80 max-w-2xl mx-auto mb-12 leading-relaxed">
+              Plan the priorities, establish clinical review and build responsible communication across every patient touchpoint.
             </p>
-            <Link to="/contact" className="btn-primary bg-white text-ink hover:bg-cream inline-flex px-12 py-5 text-lg">
-              Discuss your partnership
+            <Link
+              to="/contact?type=healthcare"
+              className="btn-primary bg-white text-ink hover:bg-cream inline-flex px-12 py-5 text-lg"
+            >
+              Discuss a healthcare partnership
             </Link>
           </ScrollReveal>
         </div>
