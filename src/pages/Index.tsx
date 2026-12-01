@@ -3,16 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactLenis } from "lenis/react";
-import ChatBot from "react-chatbotify";
 
 import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
-
-// Import the separated chatbot logic
-import { chatbotSettings, chatbotFlow } from "@/lib/chatbot";
 
 // ─── Animation Variants ──────────────────────────────────────────────
 const staggerContainer = {
@@ -130,69 +126,6 @@ export default function Index() {
         }
         * {
           scrollbar-width: thin;
-        }
-
-        /* Force the chatbot button to be solid ink */
-        .rcb-chat-toggle,
-        .rcb-chat-button,
-        #chatbot-toggle-btn {
-          background: #231F20 !important;
-          background-image: none !important;
-          background-color: #231F20 !important;
-          color: #F5F2EB !important;
-          border: none !important;
-          box-shadow: 0 10px 30px -5px rgba(26,26,26,0.5) !important;
-        }
-        .rcb-chat-toggle:hover,
-        .rcb-chat-button:hover,
-        #chatbot-toggle-btn:hover {
-          background: #000000 !important;
-          background-image: none !important;
-          transform: scale(1.06) translateY(-3px) !important;
-        }
-        .rcb-chat-toggle svg,
-        .rcb-chat-button svg,
-        .rcb-chat-toggle span,
-        .rcb-chat-button span {
-          color: #F5F2EB !important;
-          fill: #F5F2EB !important;
-        }
-
-        /* Premium Chat Window Overrides */
-        .rcb-chat-window {
-          border-radius: 16px !important;
-          box-shadow: 0 25px 50px -12px rgba(0,0,0,0.2), 0 0 20px rgba(0,0,0,0.05) !important;
-          border: 1px solid rgba(26,26,26,0.05) !important;
-          background-color: #F5F2EB !important;
-        }
-        .rcb-chat-header {
-          background-color: #231F20 !important;
-          color: #F5F2EB !important;
-          border-radius: 16px 16px 0 0 !important;
-        }
-        .rcb-bot-message {
-          background-color: #FFFFFF !important;
-          color: #231F20 !important;
-          border: 1px solid rgba(26, 26, 26, 0.06) !important;
-          border-radius: 12px !important;
-        }
-        .rcb-user-message {
-          background-color: #231F20 !important;
-          color: #FFFFFF !important;
-          border-radius: 12px !important;
-        }
-        .rcb-chat-input {
-          background-color: #FFFFFF !important;
-          color: #231F20 !important;
-        }
-
-        /* Fix the tooltip */
-        .rcb-tooltip {
-          background-color: #FFFFFF !important;
-          color: #231F20 !important;
-          border: 1px solid rgba(26, 26, 26, 0.1) !important;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
-          font-weight: 500 !important;
         }
       `}</style>
 
@@ -759,12 +692,6 @@ export default function Index() {
             </div>
           </Layout>
         </ReactLenis>
-
-        {/* ─── Chatbot (outside Lenis to avoid scroll-hijack) ──────── */}
-        <ChatBot
-          settings={chatbotSettings}
-          flow={chatbotFlow}
-        />
       </div>
     </>
   );

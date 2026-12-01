@@ -1,4 +1,6 @@
 import Groq from "groq-sdk";
+import type { Styles } from "react-chatbotify";
+import chatbotGif from "@/assets/chatbot_header.gif";
 
 // Initialize Groq. 
 // dangerouslyAllowBrowser is required when running directly in a React frontend.
@@ -66,7 +68,45 @@ export const chatbotSettings = {
         text: "Ask me anything",
     },
     chatButton: {
-        icon: "✦",
+        icon: chatbotGif,
+    },
+};
+
+export const chatbotStyles: Styles = {
+    chatButtonStyle: {
+        width: 64,
+        height: 64,
+        backgroundColor: "#FFFFFF",
+        backgroundImage: "none",
+        borderRadius: "50%",
+        border: "1px solid rgba(35, 31, 32, 0.12)",
+        boxShadow: "0 10px 28px -4px rgba(26, 26, 26, 0.22)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 0,
+    },
+    chatButtonHoveredStyle: {
+        backgroundColor: "#FFFFFF",
+        backgroundImage: "none",
+        transform: "scale(1.06) translateY(-2px)",
+        boxShadow: "0 14px 32px -4px rgba(26, 26, 26, 0.28)",
+    },
+    chatIconStyle: {
+        width: "76%",
+        height: "76%",
+        backgroundColor: "#FFFFFF",
+        backgroundSize: "contain",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        borderRadius: "50%",
+        margin: "auto",
+    },
+    tooltipStyle: {
+        backgroundColor: "#FFFFFF",
+        color: "#231F20",
+        border: "1px solid rgba(26, 26, 26, 0.1)",
+        boxShadow: "0 6px 20px rgba(0, 0, 0, 0.1)",
     },
 };
 

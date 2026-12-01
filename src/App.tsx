@@ -3,7 +3,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ChatBot from "react-chatbotify";
 import { ScrollToTop } from "./components/shared/ScrollToTop";
+import { chatbotSettings, chatbotStyles, chatbotFlow } from "@/lib/chatbot";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -57,6 +59,11 @@ const App = () => (
           
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <ChatBot
+          settings={chatbotSettings}
+          styles={chatbotStyles}
+          flow={chatbotFlow}
+        />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
