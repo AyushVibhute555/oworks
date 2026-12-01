@@ -1,12 +1,36 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
+import { z } from "zod";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
 
 // Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
-const ENQUIRY_ENDPOINT = import.meta.env.VITE_ENQUIRY_ENDPOINT as string;
+const RAW_ENQUIRY_ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined)?.trim() || "";
+const ENQUIRY_ENDPOINT = (() => {
+  if (!RAW_ENQUIRY_ENDPOINT) return "";
+  try {
+    const parsed = new URL(RAW_ENQUIRY_ENDPOINT);
+    return parsed.protocol === "https:" ? parsed.toString() : "";
+  } catch {
+    return "";
+  }
+})();
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name.").max(120, "Name is too long."),
+  email: z.string().trim().email("Please enter a valid email address.").max(254, "Email is too long."),
+  organisation: z.string().trim().min(1, "Please enter your organisation name.").max(160, "Organisation name is too long."),
+  enquiryType: z.string().trim().min(1, "Please select an enquiry type.").max(100),
+  description: z.string().trim().min(1, "Please provide a brief description.").max(3000, "Description is too long."),
+  phone: z.string().trim().max(40),
+  location: z.string().trim().max(120),
+  role: z.string().trim().max(120),
+  desiredTiming: z.string().trim().max(120),
+  indicativeInvestment: z.string().trim().max(120),
+  referral: z.string().trim().max(160),
+});
 
 const enquiryOptions = [
   "Healthcare communication partnership",
@@ -68,6 +92,18 @@ export default function Contact() {
     e.preventDefault();
     if (isSubmitting) return;
 
+    // Short-circuit silently when honeypot is populated so bots do not hit webhook quota
+    if (honeypot.trim()) {
+      setIsSuccess(true);
+      return;
+    }
+
+    const parsed = contactSchema.safeParse(formData);
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || "Please check your enquiry details.");
+      return;
+    }
+
     if (!ENQUIRY_ENDPOINT) {
       setError("The enquiry form is not configured yet. Please email us at connect@oworks.in.");
       return;
@@ -82,19 +118,20 @@ export default function Contact() {
         // text/plain avoids a CORS preflight request, which Apps Script cannot answer
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          ...formData,
-          website: honeypot, // spam trap: must stay empty
-          pageUrl: window.location.href,
+          ...parsed.data,
+          website: "", // spam trap verified empty
+          pageUrl: window.location.origin + window.location.pathname,
         }),
       });
 
+      if (!res.ok) throw new Error("Submission request failed");
       const result = await res.json();
-      if (!result.ok) throw new Error(result.error || "Submission failed");
+      if (!result.ok) throw new Error("Submission rejected");
 
-      setReference(result.reference || "");
+      setReference(typeof result.reference === "string" ? result.reference : "");
       setIsSuccess(true);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      console.error("Enquiry submission failed.");
       setError("We could not send your enquiry. Please try again, or email us at connect@oworks.in.");
     } finally {
       setIsSubmitting(false);
@@ -197,6 +234,7 @@ export default function Contact() {
                               value={formData.name}
                               onChange={handleChange}
                               required
+                              maxLength={120}
                               placeholder="Your full name"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -211,6 +249,7 @@ export default function Contact() {
                               value={formData.email}
                               onChange={handleChange}
                               required
+                              maxLength={254}
                               placeholder="name@organisation.com"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -228,6 +267,7 @@ export default function Contact() {
                               value={formData.organisation}
                               onChange={handleChange}
                               required
+                              maxLength={160}
                               placeholder="Name of organisation"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -261,6 +301,7 @@ export default function Contact() {
                             onChange={handleChange}
                             rows={4}
                             required
+                            maxLength={3000}
                             placeholder="Tell us about the organisation, the problem you are solving, and why it matters now..."
                             className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30 resize-none"
                           />
@@ -281,6 +322,7 @@ export default function Contact() {
                               name="phone"
                               value={formData.phone}
                               onChange={handleChange}
+                              maxLength={40}
                               placeholder="+91..."
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -292,6 +334,7 @@ export default function Contact() {
                               name="location"
                               value={formData.location}
                               onChange={handleChange}
+                              maxLength={120}
                               placeholder="City / Region"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -303,6 +346,7 @@ export default function Contact() {
                               name="role"
                               value={formData.role}
                               onChange={handleChange}
+                              maxLength={120}
                               placeholder="Leadership / Medical / Marketing"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -317,6 +361,7 @@ export default function Contact() {
                               name="desiredTiming"
                               value={formData.desiredTiming}
                               onChange={handleChange}
+                              maxLength={120}
                               placeholder="Immediate / Next quarter"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -328,6 +373,7 @@ export default function Contact() {
                               name="indicativeInvestment"
                               value={formData.indicativeInvestment}
                               onChange={handleChange}
+                              maxLength={120}
                               placeholder="Budget or scale"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />
@@ -339,6 +385,7 @@ export default function Contact() {
                               name="referral"
                               value={formData.referral}
                               onChange={handleChange}
+                              maxLength={160}
                               placeholder="Referral / Work seen"
                               className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                             />

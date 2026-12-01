@@ -8,9 +8,22 @@ import { Button } from "@/components/ui/button";
 export default function Careers() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [portfolioUrl, setPortfolioUrl] = useState("");
+  const [urlError, setUrlError] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setUrlError("");
+    try {
+      const parsed = new URL(portfolioUrl.trim());
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        setUrlError("Please enter a valid http:// or https:// URL.");
+        return;
+      }
+    } catch {
+      setUrlError("Please enter a valid http:// or https:// URL.");
+      return;
+    }
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
@@ -75,7 +88,15 @@ export default function Careers() {
                       <p className="text-lg text-ink-light mb-8 max-w-md mx-auto">
                         Thank you for sharing your work. Our team reviews all submissions and will be in touch if there is an aligned opportunity.
                       </p>
-                      <Button onClick={() => setIsSuccess(false)} variant="outline" className="border-ink text-ink">
+                      <Button
+                        onClick={() => {
+                          setIsSuccess(false);
+                          setPortfolioUrl("");
+                          setUrlError("");
+                        }}
+                        variant="outline"
+                        className="border-ink text-ink"
+                      >
                         Submit another note
                       </Button>
                     </div>
@@ -88,6 +109,7 @@ export default function Careers() {
                         <input
                           type="text"
                           required
+                          maxLength={120}
                           placeholder="Your name"
                           className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                         />
@@ -100,6 +122,7 @@ export default function Careers() {
                         <input
                           type="email"
                           required
+                          maxLength={254}
                           placeholder="name@example.com"
                           className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                         />
@@ -129,9 +152,17 @@ export default function Careers() {
                         <input
                           type="url"
                           required
+                          maxLength={500}
+                          value={portfolioUrl}
+                          onChange={(e) => setPortfolioUrl(e.target.value)}
                           placeholder="https://yourportfolio.com"
                           className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30"
                         />
+                        {urlError && (
+                          <p role="alert" className="text-xs text-red-600 mt-1">
+                            {urlError}
+                          </p>
+                        )}
                       </div>
 
                       <div>
@@ -141,6 +172,7 @@ export default function Careers() {
                         <textarea
                           rows={4}
                           required
+                          maxLength={2000}
                           placeholder="Tell us about the problems you like solving and what you are proud of..."
                           className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors placeholder:text-ink/30 resize-none"
                         />

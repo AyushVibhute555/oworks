@@ -1,0 +1,2745 @@
+{
+  "generatedAt": "2026-12-01T10:12:11.107Z",
+  "baselineCommit": "a5792e1",
+  "project": {
+    "name": "vite_react_shadcn_ts",
+    "framework": "React 18.3.1 + TypeScript 5.8.3 + Vite 5.4.19 SPA",
+    "packageManager": "npm (11.13.0)",
+    "runtime": "Node.js 22 (v22.17.0)",
+    "buildCommand": "npm run build",
+    "buildOutputDirectory": "dist",
+    "deploymentTarget": "Hostinger static hosting"
+  },
+  "auditSummary": {
+    "npmAuditPackageCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 6,
+      "high": 17,
+      "critical": 1,
+      "total": 24
+    },
+    "npmAuditDependencyCounts": {
+      "prod": 262,
+      "dev": 223,
+      "optional": 103,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 486
+    },
+    "totalLeafAdvisoryRecords": 70,
+    "noteOnCount": "npm audit --json reported 24 vulnerable package entries comprising 70 leaf advisory objects (or 78 when adding inherited parent edges such as react-router-dom, @tailwindcss/typography, and vite->esbuild).",
+    "applicationFindingsCount": 6
+  },
+  "dependencyAdvisories": [
+    {
+      "vulnerabilityId": "GHSA-p498-v437-472g",
+      "npmAuditSourceId": 1158499,
+      "title": "humanfs: Recursive copy follows symlinked files and copies data from outside the source tree",
+      "packageName": "@humanfs/node",
+      "installedVersionBefore": "0.16.6",
+      "vulnerableVersionRange": "<0.16.8",
+      "fixedVersion": "0.16.8 (via package.json override)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "ESLint filesystem utility on local/CI dev lint runs only; never deployed or bundled.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@humanfs/node",
+          "installedVersion": "0.16.6",
+          "requiredBy": [
+            "node_modules/eslint (^0.16.6)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned @humanfs/node@^0.16.6 -> 0.16.8 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2w69-qvjg-hvjx",
+      "npmAuditSourceId": 1112052,
+      "title": "React Router vulnerable to XSS via Open Redirects",
+      "packageName": "@remix-run/router",
+      "installedVersionBefore": "1.23.0",
+      "vulnerableVersionRange": "<=1.23.1",
+      "fixedVersion": "1.23.4 (resolved via react-router-dom@^6.30.6)",
+      "severity": "high",
+      "cwe": [
+        "CWE-79"
+      ],
+      "cvssScore": 8,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Present in production browser bundle under react-router-dom 6.30.1, though app only defines static/catalog client routes and never constructs external redirects from query params.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@remix-run/router",
+          "installedVersion": "1.23.0",
+          "requiredBy": [
+            "node_modules/react-router (1.23.0)",
+            "node_modules/react-router-dom (1.23.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct dependency react-router-dom from ^6.30.1 to ^6.30.6, updating @remix-run/router to 1.23.4.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2j2x-hqr9-3h42",
+      "npmAuditSourceId": 1136293,
+      "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+      "packageName": "@remix-run/router",
+      "installedVersionBefore": "1.23.0",
+      "vulnerableVersionRange": ">=1.3.0 <1.23.3",
+      "fixedVersion": "1.23.4 (resolved via react-router-dom@^6.30.6)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-601"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Present in production browser bundle under react-router-dom 6.30.1, though app only defines static/catalog client routes and never constructs external redirects from query params.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@remix-run/router",
+          "installedVersion": "1.23.0",
+          "requiredBy": [
+            "node_modules/react-router (1.23.0)",
+            "node_modules/react-router-dom (1.23.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct dependency react-router-dom from ^6.30.1 to ^6.30.6, updating @remix-run/router to 1.23.4.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2g4f-4pwh-qvx6",
+      "npmAuditSourceId": 1113714,
+      "title": "ajv has ReDoS when using `$data` option",
+      "packageName": "ajv",
+      "installedVersionBefore": "6.12.6",
+      "vulnerableVersionRange": "<6.14.0",
+      "fixedVersion": "6.15.0 (resolved via eslint@^9.39.5)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400",
+        "CWE-1333"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev ESLint schema validation only; never runs in browser or production builds.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/ajv",
+          "installedVersion": "6.12.6",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^6.12.4)",
+            "node_modules/eslint (^6.12.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Updated automatically from 6.12.6 to 6.15.0 via eslint@^9.39.5 upgrade.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-f886-m6hf-6m8v",
+      "npmAuditSourceId": 1115540,
+      "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.13",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400"
+      ],
+      "cvssScore": 6.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-f886-m6hf-6m8v",
+      "npmAuditSourceId": 1115541,
+      "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.0.3",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400"
+      ],
+      "cvssScore": 6.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3jxr-9vmj-r5cp",
+      "npmAuditSourceId": 1123896,
+      "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.2",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3jxr-9vmj-r5cp",
+      "npmAuditSourceId": 1123897,
+      "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.16",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-mh99-v99m-4gvg",
+      "npmAuditSourceId": 1130588,
+      "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.17",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-mh99-v99m-4gvg",
+      "npmAuditSourceId": 1130589,
+      "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.3",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-rgw5-rvv9-x895",
+      "npmAuditSourceId": 1130736,
+      "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.4",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-rgw5-rvv9-x895",
+      "npmAuditSourceId": 1130737,
+      "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.18",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-q2hr-2g5m-vwhr",
+      "npmAuditSourceId": 1240100,
+      "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.21",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-q2hr-2g5m-vwhr",
+      "npmAuditSourceId": 1240101,
+      "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.7",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-qhr7-859c-m2p7",
+      "npmAuditSourceId": 1240104,
+      "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.20",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-674"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-qhr7-859c-m2p7",
+      "npmAuditSourceId": 1240105,
+      "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.6",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-674"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-6j4f-fj2g-mc7p",
+      "npmAuditSourceId": 1240108,
+      "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "1.1.12",
+      "vulnerableVersionRange": "<1.1.19",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-674"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-6j4f-fj2g-mc7p",
+      "npmAuditSourceId": 1240109,
+      "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+      "packageName": "brace-expansion",
+      "installedVersionBefore": "2.0.2",
+      "vulnerableVersionRange": ">=2.0.0 <2.1.5",
+      "fixedVersion": "1.1.22 (via minimatch@3.1.5) and 5.1.2 (via minimatch@11.0.10)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-674"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Transitive helper under minimatch during build/lint file matching only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/brace-expansion",
+          "installedVersion": "1.1.12",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/brace-expansion",
+          "installedVersion": "2.0.2",
+          "requiredBy": [
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch (^2.0.1)",
+            "node_modules/glob/node_modules/minimatch (^2.0.1)",
+            "node_modules/minimatch (^1.1.7)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved cleanly via parent upgrades (eslint@9.39.5, typescript-eslint@8.74.0, glob@14.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-c83g-rgw3-j3cx",
+      "npmAuditSourceId": 1153171,
+      "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+      "packageName": "browserslist",
+      "installedVersionBefore": "4.25.1",
+      "vulnerableVersionRange": "<=4.28.6",
+      "fixedVersion": "4.29.6 (via package.json override)",
+      "severity": "high",
+      "cwe": [
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time CSS Autoprefixer lookup only; zero browser/runtime reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/browserslist",
+          "installedVersion": "4.25.1",
+          "requiredBy": [
+            "node_modules/autoprefixer (^4.24.4)",
+            "node_modules/update-browserslist-db (>= 4.21.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned browserslist@^4.24.4 -> 4.29.6 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-73wf-gq98-2v4g",
+      "npmAuditSourceId": 1153172,
+      "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+      "packageName": "browserslist",
+      "installedVersionBefore": "4.25.1",
+      "vulnerableVersionRange": "<=4.28.6",
+      "fixedVersion": "4.29.6 (via package.json override)",
+      "severity": "high",
+      "cwe": [
+        "CWE-248",
+        "CWE-1321"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time CSS Autoprefixer lookup only; zero browser/runtime reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/browserslist",
+          "installedVersion": "4.25.1",
+          "requiredBy": [
+            "node_modules/autoprefixer (^4.24.4)",
+            "node_modules/update-browserslist-db (>= 4.21.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned browserslist@^4.24.4 -> 4.29.6 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-ghv9-86vm-4v8m",
+      "npmAuditSourceId": 1250823,
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "packageName": "cross-spawn",
+      "installedVersionBefore": "7.0.6",
+      "vulnerableVersionRange": ">=7.0.0 <7.1.0",
+      "fixedVersion": "7.1.2 (via package.json override >=7.1.0)",
+      "severity": "critical",
+      "cwe": [
+        "CWE-78"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Not reachable in browser runtime. Build-time ESLint / PostCSS CLI tooling on developer/CI machines only; Windows batch-spawning attack vector does not exist in static Hostinger runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/cross-spawn",
+          "installedVersion": "7.0.6",
+          "requiredBy": [
+            "node_modules/eslint (^7.0.6)",
+            "node_modules/foreground-child (^7.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned cross-spawn@^7.0.6 -> 7.1.2 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-67mh-4wv8-2f99",
+      "npmAuditSourceId": 1102341,
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "packageName": "esbuild",
+      "installedVersionBefore": "0.21.5 (nested 0.25.0 not affected by <=0.24.2)",
+      "vulnerableVersionRange": "<=0.24.2",
+      "fixedVersion": "0.25.12 (resolved automatically via vite@6.4.6 parent upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-346"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server CORS advisory affects local vite dev server on developer machines only; production dist/ is static JS/CSS.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/esbuild",
+          "installedVersion": "0.21.5",
+          "requiredBy": [
+            "node_modules/lovable-tagger (^0.25.0)",
+            "node_modules/vite (^0.21.3)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/lovable-tagger/node_modules/esbuild",
+          "installedVersion": "0.25.0",
+          "requiredBy": [
+            "node_modules/lovable-tagger (^0.25.0)",
+            "node_modules/vite (^0.21.3)"
+          ]
+        }
+      ],
+      "recommendedFix": "Eliminated nested esbuild@0.21.5 by upgrading parent vite to ^6.4.6, unifying esbuild on 0.25.12.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-25h7-pfq9-p65f",
+      "npmAuditSourceId": 1114526,
+      "title": "flatted vulnerable to unbounded recursion DoS in parse() revive phase",
+      "packageName": "flatted",
+      "installedVersionBefore": "3.3.1",
+      "vulnerableVersionRange": "<3.4.0",
+      "fixedVersion": "3.5.0 (via package.json override >=3.4.2)",
+      "severity": "high",
+      "cwe": [
+        "CWE-674"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Not reachable in production runtime. Used only by ESLint's flat-cache on local/CI dev lint runs.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/flatted",
+          "installedVersion": "3.3.1",
+          "requiredBy": [
+            "node_modules/flat-cache (^3.2.9)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned flatted@^3.2.9 -> 3.5.0 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-rf6f-7fwh-wjgh",
+      "npmAuditSourceId": 1241196,
+      "title": "Prototype Pollution via parse() in NodeJS flatted",
+      "packageName": "flatted",
+      "installedVersionBefore": "3.3.1",
+      "vulnerableVersionRange": "<=3.4.1",
+      "fixedVersion": "3.5.0 (via package.json override >=3.4.2)",
+      "severity": "high",
+      "cwe": [
+        "CWE-915",
+        "CWE-1321"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Not reachable in production runtime. Used only by ESLint's flat-cache on local/CI dev lint runs.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/flatted",
+          "installedVersion": "3.3.1",
+          "requiredBy": [
+            "node_modules/flat-cache (^3.2.9)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned flatted@^3.2.9 -> 3.5.0 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-5j98-mcp5-4vw2",
+      "npmAuditSourceId": 1109842,
+      "title": "glob CLI: Command injection via -c/--cmd executes matches with shell:true",
+      "packageName": "glob",
+      "installedVersionBefore": "10.4.5",
+      "vulnerableVersionRange": ">=10.2.0 <10.5.0",
+      "fixedVersion": "14.0.7 (via package.json override)",
+      "severity": "high",
+      "cwe": [
+        "CWE-78"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of sucrase -> tailwindcss config parsing at build time; not shipped to browser runtime and -c/--cmd CLI is never used.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/glob",
+          "installedVersion": "10.4.5",
+          "requiredBy": [
+            "node_modules/sucrase (^10.3.10)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned glob@^10.3.10 -> 14.0.7 via npm overrides after confirming Tailwind content scanning & build compatibility.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3g3m-2fjr-6pw4",
+      "npmAuditSourceId": 1250742,
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "packageName": "glob",
+      "installedVersionBefore": "10.4.5",
+      "vulnerableVersionRange": ">=9.0.0 <13.0.7",
+      "fixedVersion": "14.0.7 (via package.json override)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of sucrase -> tailwindcss config parsing at build time; not shipped to browser runtime and -c/--cmd CLI is never used.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/glob",
+          "installedVersion": "10.4.5",
+          "requiredBy": [
+            "node_modules/sucrase (^10.3.10)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned glob@^10.3.10 -> 14.0.7 via npm overrides after confirming Tailwind content scanning & build compatibility.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-mh29-5h37-fv8m",
+      "npmAuditSourceId": 1112715,
+      "title": "js-yaml has prototype pollution in merge (<<)",
+      "packageName": "js-yaml",
+      "installedVersionBefore": "4.1.0",
+      "vulnerableVersionRange": ">=4.0.0 <4.1.1",
+      "fixedVersion": "4.3.2 (via eslint@^9.39.5 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev linting (@eslint/eslintrc) only; never bundled into production dist/.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/js-yaml",
+          "installedVersion": "4.1.0",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^4.1.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency eslint to ^9.39.5, updating @eslint/eslintrc and resolving js-yaml to 4.3.2.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-h67p-54hq-rp68",
+      "npmAuditSourceId": 1121860,
+      "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+      "packageName": "js-yaml",
+      "installedVersionBefore": "4.1.0",
+      "vulnerableVersionRange": ">=4.0.0 <=4.1.1",
+      "fixedVersion": "4.3.2 (via eslint@^9.39.5 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-407"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev linting (@eslint/eslintrc) only; never bundled into production dist/.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/js-yaml",
+          "installedVersion": "4.1.0",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^4.1.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency eslint to ^9.39.5, updating @eslint/eslintrc and resolving js-yaml to 4.3.2.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-52cp-r559-cp3m",
+      "npmAuditSourceId": 1123911,
+      "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+      "packageName": "js-yaml",
+      "installedVersionBefore": "4.1.0",
+      "vulnerableVersionRange": ">=4.0.0 <4.3.0",
+      "fixedVersion": "4.3.2 (via eslint@^9.39.5 upgrade)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev linting (@eslint/eslintrc) only; never bundled into production dist/.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/js-yaml",
+          "installedVersion": "4.1.0",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^4.1.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency eslint to ^9.39.5, updating @eslint/eslintrc and resolving js-yaml to 4.3.2.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-5p4m-2wfm-xmqj",
+      "npmAuditSourceId": 1138115,
+      "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
+      "packageName": "js-yaml",
+      "installedVersionBefore": "4.1.0",
+      "vulnerableVersionRange": ">=4.0.0 <4.3.1",
+      "fixedVersion": "4.3.2 (via eslint@^9.39.5 upgrade)",
+      "severity": "high",
+      "cwe": [
+        "CWE-407"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev linting (@eslint/eslintrc) only; never bundled into production dist/.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/js-yaml",
+          "installedVersion": "4.1.0",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^4.1.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency eslint to ^9.39.5, updating @eslint/eslintrc and resolving js-yaml to 4.3.2.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2883-xcg3-v3hh",
+      "npmAuditSourceId": 1193727,
+      "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+      "packageName": "js-yaml",
+      "installedVersionBefore": "4.1.0",
+      "vulnerableVersionRange": ">=4.0.0 <4.3.2",
+      "fixedVersion": "4.3.2 (via eslint@^9.39.5 upgrade)",
+      "severity": "high",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-tooling-only",
+      "exploitabilityInThisProject": "Dev linting (@eslint/eslintrc) only; never bundled into production dist/.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/js-yaml",
+          "installedVersion": "4.1.0",
+          "requiredBy": [
+            "node_modules/@eslint/eslintrc (^4.1.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency eslint to ^9.39.5, updating @eslint/eslintrc and resolving js-yaml to 4.3.2.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-r5fr-rjxr-66jc",
+      "npmAuditSourceId": 1115806,
+      "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+      "packageName": "lodash",
+      "installedVersionBefore": "4.17.21",
+      "vulnerableVersionRange": ">=4.0.0 <=4.17.23",
+      "fixedVersion": "4.18.1 (via package.json override)",
+      "severity": "high",
+      "cwe": [
+        "CWE-94"
+      ],
+      "cvssScore": 8.1,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Transitive dependency of recharts (used only if chart components render static config). Neither _.template with user-controlled import keys nor _.unset/omit/pullAt on user payloads is invoked.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/lodash",
+          "installedVersion": "4.17.21",
+          "requiredBy": [
+            "node_modules/recharts (^4.17.21)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned lodash@^4.17.21 -> 4.18.1 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-xxjr-mmjv-4gpg",
+      "npmAuditSourceId": 1244531,
+      "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "packageName": "lodash",
+      "installedVersionBefore": "4.17.21",
+      "vulnerableVersionRange": ">=4.0.0 <=4.17.22",
+      "fixedVersion": "4.18.1 (via package.json override)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "cvssScore": 6.5,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Transitive dependency of recharts (used only if chart components render static config). Neither _.template with user-controlled import keys nor _.unset/omit/pullAt on user payloads is invoked.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/lodash",
+          "installedVersion": "4.17.21",
+          "requiredBy": [
+            "node_modules/recharts (^4.17.21)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned lodash@^4.17.21 -> 4.18.1 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3ppc-4f35-3m26",
+      "npmAuditSourceId": 1113459,
+      "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+      "packageName": "minimatch",
+      "installedVersionBefore": "3.1.2",
+      "vulnerableVersionRange": "<3.1.3",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3ppc-4f35-3m26",
+      "npmAuditSourceId": 1113465,
+      "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+      "packageName": "minimatch",
+      "installedVersionBefore": "9.0.5",
+      "vulnerableVersionRange": ">=9.0.0 <9.0.6",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-7r86-cg39-jmmj",
+      "npmAuditSourceId": 1113538,
+      "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+      "packageName": "minimatch",
+      "installedVersionBefore": "3.1.2",
+      "vulnerableVersionRange": "<3.1.3",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-407"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-7r86-cg39-jmmj",
+      "npmAuditSourceId": 1113544,
+      "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+      "packageName": "minimatch",
+      "installedVersionBefore": "9.0.5",
+      "vulnerableVersionRange": ">=9.0.0 <9.0.7",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-407"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-23c5-xmqv-rm74",
+      "npmAuditSourceId": 1113546,
+      "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+      "packageName": "minimatch",
+      "installedVersionBefore": "3.1.2",
+      "vulnerableVersionRange": "<3.1.4",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-23c5-xmqv-rm74",
+      "npmAuditSourceId": 1113552,
+      "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+      "packageName": "minimatch",
+      "installedVersionBefore": "9.0.5",
+      "vulnerableVersionRange": ">=9.0.0 <9.0.7",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-g3hv-75wg-m249",
+      "npmAuditSourceId": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "packageName": "minimatch",
+      "installedVersionBefore": "9.0.5",
+      "vulnerableVersionRange": ">=7.0.0 <11.0.1",
+      "fixedVersion": "3.1.5 (3.x via eslint@9.39.5) and 11.0.10 (via glob@14.0.7 & typescript-eslint@8.74.0)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-405"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Build/lint file globbing only on local/CI machines; no user-supplied glob patterns are evaluated at runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/glob/node_modules/minimatch",
+          "installedVersion": "9.0.5",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/minimatch",
+          "installedVersion": "3.1.2",
+          "requiredBy": [
+            "node_modules/@eslint/config-array (^3.1.2)",
+            "node_modules/@eslint/eslintrc (^3.1.2)",
+            "node_modules/@typescript-eslint/typescript-estree (^9.0.4)",
+            "node_modules/eslint (^3.1.2)",
+            "node_modules/glob (^9.0.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded eslint to ^9.39.5, typescript-eslint to ^8.74.0, and glob override to 14.0.7, moving minimatch lines cleanly to 3.1.5 and 11.0.10.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-28wg-ghj8-5hjv",
+      "npmAuditSourceId": 1138811,
+      "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+      "packageName": "nanoid",
+      "installedVersionBefore": "3.3.11",
+      "vulnerableVersionRange": "<3.3.16",
+      "fixedVersion": "3.3.20 (resolved via postcss@8.5.34)",
+      "severity": "high",
+      "cwe": [
+        "CWE-835"
+      ],
+      "cvssScore": 5.9,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of PostCSS build pipeline only; not shipped in dist/ browser runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/nanoid",
+          "installedVersion": "3.3.11",
+          "requiredBy": [
+            "node_modules/postcss (^3.3.11)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved automatically from 3.3.11 to 3.3.20 via postcss@^8.5.34 upgrade.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2v37-7h3g-55p8",
+      "npmAuditSourceId": 1139427,
+      "title": "nanoid: custom generators can loop indefinitely when size is zero",
+      "packageName": "nanoid",
+      "installedVersionBefore": "3.3.11",
+      "vulnerableVersionRange": "<3.3.18",
+      "fixedVersion": "3.3.20 (resolved via postcss@8.5.34)",
+      "severity": "high",
+      "cwe": [
+        "CWE-835"
+      ],
+      "cvssScore": 5.9,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of PostCSS build pipeline only; not shipped in dist/ browser runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/nanoid",
+          "installedVersion": "3.3.11",
+          "requiredBy": [
+            "node_modules/postcss (^3.3.11)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved automatically from 3.3.11 to 3.3.20 via postcss@^8.5.34 upgrade.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-xwg4-73v4-xw9w",
+      "npmAuditSourceId": 1153189,
+      "title": "nanoid: Integer Overflow or Wraparound",
+      "packageName": "nanoid",
+      "installedVersionBefore": "3.3.11",
+      "vulnerableVersionRange": "<3.3.12",
+      "fixedVersion": "3.3.20 (resolved via postcss@8.5.34)",
+      "severity": "high",
+      "cwe": [
+        "CWE-190"
+      ],
+      "cvssScore": 7.4,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of PostCSS build pipeline only; not shipped in dist/ browser runtime.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/nanoid",
+          "installedVersion": "3.3.11",
+          "requiredBy": [
+            "node_modules/postcss (^3.3.11)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved automatically from 3.3.11 to 3.3.20 via postcss@^8.5.34 upgrade.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-3v7f-55p6-f55p",
+      "npmAuditSourceId": 1115549,
+      "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+      "packageName": "picomatch",
+      "installedVersionBefore": "2.3.1",
+      "vulnerableVersionRange": "<2.3.2",
+      "fixedVersion": "2.3.2 (via override) and 4.0.7 (via vite@6.4.6)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "cvssScore": 5.3,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time Tailwind CSS / Vite file watcher globbing only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/picomatch",
+          "installedVersion": "2.3.1",
+          "requiredBy": [
+            "node_modules/anymatch (^2.0.4)",
+            "node_modules/micromatch (^2.3.1)",
+            "node_modules/readdirp (^2.2.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned picomatch@^2.0.0 -> 2.3.2 via npm overrides and upgraded vite to 6.4.6 (picomatch@4.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-c2c7-rcm5-vvqj",
+      "npmAuditSourceId": 1115552,
+      "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+      "packageName": "picomatch",
+      "installedVersionBefore": "2.3.1",
+      "vulnerableVersionRange": "<2.3.2",
+      "fixedVersion": "2.3.2 (via override) and 4.0.7 (via vite@6.4.6)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time Tailwind CSS / Vite file watcher globbing only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/picomatch",
+          "installedVersion": "2.3.1",
+          "requiredBy": [
+            "node_modules/anymatch (^2.0.4)",
+            "node_modules/micromatch (^2.3.1)",
+            "node_modules/readdirp (^2.2.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned picomatch@^2.0.0 -> 2.3.2 via npm overrides and upgraded vite to 6.4.6 (picomatch@4.0.7).",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-qx2v-qp2m-jg93",
+      "npmAuditSourceId": 1117015,
+      "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+      "packageName": "postcss",
+      "installedVersionBefore": "8.5.6",
+      "vulnerableVersionRange": "<8.5.10",
+      "fixedVersion": "8.5.34 (direct devDependency upgrade from 8.5.6)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-79"
+      ],
+      "cvssScore": 6.1,
+      "dependencyType": "direct",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "CSS compiler at Vite/Tailwind build time only on trusted repository stylesheets; never parses untrusted CSS in production.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/postcss",
+          "installedVersion": "8.5.6",
+          "requiredBy": [
+            "<root> (^8.5.6)",
+            "node_modules/autoprefixer (^8.1.0)",
+            "node_modules/postcss-import (^8.0.0)",
+            "node_modules/postcss-js (^8.4.21)",
+            "node_modules/postcss-load-config (>=8.0.9)",
+            "node_modules/postcss-nested (^8.2.14)",
+            "node_modules/tailwindcss (^8.4.47)",
+            "node_modules/vite (^8.4.43)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency postcss from ^8.5.6 to ^8.5.34.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-6g55-p6wh-862q",
+      "npmAuditSourceId": 1124252,
+      "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+      "packageName": "postcss",
+      "installedVersionBefore": "8.5.6",
+      "vulnerableVersionRange": "<=8.5.11",
+      "fixedVersion": "8.5.34 (direct devDependency upgrade from 8.5.6)",
+      "severity": "high",
+      "cwe": [
+        "CWE-22",
+        "CWE-200"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "direct",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "CSS compiler at Vite/Tailwind build time only on trusted repository stylesheets; never parses untrusted CSS in production.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/postcss",
+          "installedVersion": "8.5.6",
+          "requiredBy": [
+            "<root> (^8.5.6)",
+            "node_modules/autoprefixer (^8.1.0)",
+            "node_modules/postcss-import (^8.0.0)",
+            "node_modules/postcss-js (^8.4.21)",
+            "node_modules/postcss-load-config (>=8.0.9)",
+            "node_modules/postcss-nested (^8.2.14)",
+            "node_modules/tailwindcss (^8.4.47)",
+            "node_modules/vite (^8.4.43)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency postcss from ^8.5.6 to ^8.5.34.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-fxqj-rqcc-2cmp",
+      "npmAuditSourceId": 1130709,
+      "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "packageName": "postcss",
+      "installedVersionBefore": "8.5.6",
+      "vulnerableVersionRange": "<=8.5.22",
+      "fixedVersion": "8.5.34 (direct devDependency upgrade from 8.5.6)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22",
+        "CWE-200"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "CSS compiler at Vite/Tailwind build time only on trusted repository stylesheets; never parses untrusted CSS in production.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/postcss",
+          "installedVersion": "8.5.6",
+          "requiredBy": [
+            "<root> (^8.5.6)",
+            "node_modules/autoprefixer (^8.1.0)",
+            "node_modules/postcss-import (^8.0.0)",
+            "node_modules/postcss-js (^8.4.21)",
+            "node_modules/postcss-load-config (>=8.0.9)",
+            "node_modules/postcss-nested (^8.2.14)",
+            "node_modules/tailwindcss (^8.4.47)",
+            "node_modules/vite (^8.4.43)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency postcss from ^8.5.6 to ^8.5.34.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-r28c-9q8g-f849",
+      "npmAuditSourceId": 1139510,
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "packageName": "postcss",
+      "installedVersionBefore": "8.5.6",
+      "vulnerableVersionRange": "<=8.5.17",
+      "fixedVersion": "8.5.34 (direct devDependency upgrade from 8.5.6)",
+      "severity": "high",
+      "cwe": [
+        "CWE-22"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "direct",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "CSS compiler at Vite/Tailwind build time only on trusted repository stylesheets; never parses untrusted CSS in production.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/postcss",
+          "installedVersion": "8.5.6",
+          "requiredBy": [
+            "<root> (^8.5.6)",
+            "node_modules/autoprefixer (^8.1.0)",
+            "node_modules/postcss-import (^8.0.0)",
+            "node_modules/postcss-js (^8.4.21)",
+            "node_modules/postcss-load-config (>=8.0.9)",
+            "node_modules/postcss-nested (^8.2.14)",
+            "node_modules/tailwindcss (^8.4.47)",
+            "node_modules/vite (^8.4.43)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency postcss from ^8.5.6 to ^8.5.34.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-w9m9-85wc-3x92",
+      "npmAuditSourceId": 1153170,
+      "title": "postcss-selector-parser allows denial of service through uncontrolled AST recursion",
+      "packageName": "postcss-selector-parser",
+      "installedVersionBefore": "6.1.2",
+      "vulnerableVersionRange": ">=6.1.0 <6.1.3",
+      "fixedVersion": "6.1.6 (via package.json override)",
+      "severity": "low",
+      "cwe": [
+        "CWE-404"
+      ],
+      "cvssScore": 4.3,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time CSS selector compilation under Tailwind / @tailwindcss/typography / postcss-nested only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser",
+          "installedVersion": "6.0.10",
+          "requiredBy": [
+            "node_modules/@tailwindcss/typography (6.0.10)",
+            "node_modules/postcss-nested (^6.1.1)",
+            "node_modules/tailwindcss (^6.1.2)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/postcss-selector-parser",
+          "installedVersion": "6.1.2",
+          "requiredBy": [
+            "node_modules/@tailwindcss/typography (6.0.10)",
+            "node_modules/postcss-nested (^6.1.1)",
+            "node_modules/tailwindcss (^6.1.2)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned postcss-selector-parser -> 6.1.6 via npm overrides, unifying both 6.0.10 and 6.1.2 instances.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-rj75-hqrm-r3gf",
+      "npmAuditSourceId": 1243379,
+      "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "packageName": "postcss-selector-parser",
+      "installedVersionBefore": "6.0.10 & 6.1.2",
+      "vulnerableVersionRange": "<6.1.5",
+      "fixedVersion": "6.1.6 (via package.json override)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "cvssScore": 5.9,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time CSS selector compilation under Tailwind / @tailwindcss/typography / postcss-nested only; zero browser reachability.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser",
+          "installedVersion": "6.0.10",
+          "requiredBy": [
+            "node_modules/@tailwindcss/typography (6.0.10)",
+            "node_modules/postcss-nested (^6.1.1)",
+            "node_modules/tailwindcss (^6.1.2)"
+          ]
+        },
+        {
+          "nodePath": "node_modules/postcss-selector-parser",
+          "installedVersion": "6.1.2",
+          "requiredBy": [
+            "node_modules/@tailwindcss/typography (6.0.10)",
+            "node_modules/postcss-nested (^6.1.1)",
+            "node_modules/tailwindcss (^6.1.2)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned postcss-selector-parser -> 6.1.6 via npm overrides, unifying both 6.0.10 and 6.1.2 instances.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-9jcx-v3wj-wh4m",
+      "npmAuditSourceId": 1112057,
+      "title": "React Router has unexpected external redirect via untrusted paths",
+      "packageName": "react-router",
+      "installedVersionBefore": "6.30.1",
+      "vulnerableVersionRange": ">=6.0.0 <6.30.2",
+      "fixedVersion": "6.30.6 resolves 6.x advisories; 7.18.0+ required for GHSA-wrjc-x8rr-h8h6 & GHSA-337j-9hxr-rhxg (plus 7.x DoS GHSA-x8j4-g9rr-8j87 requires breaking v7 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-601"
+      ],
+      "cvssScore": 6.5,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Partial: GHSA-9jcx-v3wj-wh4m & GHSA-2j2x-hqr9-3h42 fixed in 6.30.6. Remaining GHSA-wrjc-x8rr-h8h6 (backslash open redirect on untrusted <Link>/useNavigate) and GHSA-337j-9hxr-rhxg (SSR deserializeErrors) are NOT REACHABLE in this project because it is a pure <BrowserRouter> client SPA with no SSR hydration and no untrusted redirect targets in Link/navigate calls.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/react-router",
+          "installedVersion": "6.30.1",
+          "requiredBy": [
+            "node_modules/react-router-dom (6.30.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded to 6.30.6 (via react-router-dom@^6.30.6), fixing 2 advisories; left on 6.30.6 rather than forcing a breaking react-router-dom@7 migration since both remaining advisories are unreachable/mitigated in this SPA.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-wrjc-x8rr-h8h6",
+      "npmAuditSourceId": 1124268,
+      "title": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+      "packageName": "react-router",
+      "installedVersionBefore": "6.30.1",
+      "vulnerableVersionRange": ">=6.0.0 <7.18.0",
+      "fixedVersion": "6.30.6 resolves 6.x advisories; 7.18.0+ required for GHSA-wrjc-x8rr-h8h6 & GHSA-337j-9hxr-rhxg (plus 7.x DoS GHSA-x8j4-g9rr-8j87 requires breaking v7 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-601"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Partial: GHSA-9jcx-v3wj-wh4m & GHSA-2j2x-hqr9-3h42 fixed in 6.30.6. Remaining GHSA-wrjc-x8rr-h8h6 (backslash open redirect on untrusted <Link>/useNavigate) and GHSA-337j-9hxr-rhxg (SSR deserializeErrors) are NOT REACHABLE in this project because it is a pure <BrowserRouter> client SPA with no SSR hydration and no untrusted redirect targets in Link/navigate calls.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/react-router",
+          "installedVersion": "6.30.1",
+          "requiredBy": [
+            "node_modules/react-router-dom (6.30.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded to 6.30.6 (via react-router-dom@^6.30.6), fixing 2 advisories; left on 6.30.6 rather than forcing a breaking react-router-dom@7 migration since both remaining advisories are unreachable/mitigated in this SPA.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-337j-9hxr-rhxg",
+      "npmAuditSourceId": 1124272,
+      "title": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+      "packageName": "react-router",
+      "installedVersionBefore": "6.30.1",
+      "vulnerableVersionRange": ">=6.4.0 <7.18.0",
+      "fixedVersion": "6.30.6 resolves 6.x advisories; 7.18.0+ required for GHSA-wrjc-x8rr-h8h6 & GHSA-337j-9hxr-rhxg (plus 7.x DoS GHSA-x8j4-g9rr-8j87 requires breaking v7 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-470"
+      ],
+      "cvssScore": 6.1,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Partial: GHSA-9jcx-v3wj-wh4m & GHSA-2j2x-hqr9-3h42 fixed in 6.30.6. Remaining GHSA-wrjc-x8rr-h8h6 (backslash open redirect on untrusted <Link>/useNavigate) and GHSA-337j-9hxr-rhxg (SSR deserializeErrors) are NOT REACHABLE in this project because it is a pure <BrowserRouter> client SPA with no SSR hydration and no untrusted redirect targets in Link/navigate calls.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/react-router",
+          "installedVersion": "6.30.1",
+          "requiredBy": [
+            "node_modules/react-router-dom (6.30.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded to 6.30.6 (via react-router-dom@^6.30.6), fixing 2 advisories; left on 6.30.6 rather than forcing a breaking react-router-dom@7 migration since both remaining advisories are unreachable/mitigated in this SPA.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-2j2x-hqr9-3h42",
+      "npmAuditSourceId": 1136303,
+      "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+      "packageName": "react-router",
+      "installedVersionBefore": "6.30.1",
+      "vulnerableVersionRange": ">=6.7.0 <6.30.4",
+      "fixedVersion": "6.30.6 resolves 6.x advisories; 7.18.0+ required for GHSA-wrjc-x8rr-h8h6 & GHSA-337j-9hxr-rhxg (plus 7.x DoS GHSA-x8j4-g9rr-8j87 requires breaking v7 upgrade)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-601"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Partial: GHSA-9jcx-v3wj-wh4m & GHSA-2j2x-hqr9-3h42 fixed in 6.30.6. Remaining GHSA-wrjc-x8rr-h8h6 (backslash open redirect on untrusted <Link>/useNavigate) and GHSA-337j-9hxr-rhxg (SSR deserializeErrors) are NOT REACHABLE in this project because it is a pure <BrowserRouter> client SPA with no SSR hydration and no untrusted redirect targets in Link/navigate calls.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/react-router",
+          "installedVersion": "6.30.1",
+          "requiredBy": [
+            "node_modules/react-router-dom (6.30.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded to 6.30.6 (via react-router-dom@^6.30.6), fixing 2 advisories; left on 6.30.6 rather than forcing a breaking react-router-dom@7 migration since both remaining advisories are unreachable/mitigated in this SPA.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-mw96-cpmx-2vgc",
+      "npmAuditSourceId": 1113515,
+      "title": "Rollup 4 has Arbitrary File Write via Path Traversal",
+      "packageName": "rollup",
+      "installedVersionBefore": "4.24.0",
+      "vulnerableVersionRange": ">=4.0.0 <4.59.0",
+      "fixedVersion": "4.69.2 (resolved automatically via vite@6.4.6 parent upgrade)",
+      "severity": "high",
+      "cwe": [
+        "CWE-22"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build bundler only on CI/developer host; not present in browser bundle.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/rollup",
+          "installedVersion": "4.24.0",
+          "requiredBy": [
+            "node_modules/vite (^4.20.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Updated transitive rollup from 4.24.0 to 4.69.2 via vite@^6.4.6 upgrade.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-68fv-2mgg-jv7q",
+      "npmAuditSourceId": 1241209,
+      "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "packageName": "source-map-js",
+      "installedVersionBefore": "1.2.1",
+      "vulnerableVersionRange": ">=1.0.0 <1.2.2",
+      "fixedVersion": "1.3.0 (resolved via postcss@8.5.34)",
+      "severity": "high",
+      "cwe": [
+        "CWE-1284"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Transitive dependency of PostCSS build pipeline only; production source maps are disabled.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/source-map-js",
+          "installedVersion": "1.2.1",
+          "requiredBy": [
+            "node_modules/postcss (^1.2.1)"
+          ]
+        }
+      ],
+      "recommendedFix": "Resolved automatically from 1.2.1 to 1.3.0 via postcss@^8.5.34 upgrade.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-g4jq-h2w9-997c",
+      "npmAuditSourceId": 1107323,
+      "title": "Vite middleware may serve files starting with the same name with the public directory",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=5.4.19",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "low",
+      "cwe": [
+        "CWE-22",
+        "CWE-200",
+        "CWE-284"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-jqfw-vq24-v9c3",
+      "npmAuditSourceId": 1107327,
+      "title": "Vite's `server.fs` settings were not applied to HTML files",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=5.4.19",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "low",
+      "cwe": [
+        "CWE-23",
+        "CWE-200",
+        "CWE-284"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-93m4-6634-74q7",
+      "npmAuditSourceId": 1109131,
+      "title": "vite allows server.fs.deny bypass via backslash on Windows",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": ">=5.2.6 <=5.4.20",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-4w7w-66w2-5vf9",
+      "npmAuditSourceId": 1116229,
+      "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.1",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22",
+        "CWE-200"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-v6wh-96g9-6wx3",
+      "npmAuditSourceId": 1120784,
+      "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.2",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-73",
+        "CWE-522"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-698v-4r3x-3vcv",
+      "npmAuditSourceId": 1242622,
+      "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.3",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-78"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-r825-w8mm-5pxw",
+      "npmAuditSourceId": 1242651,
+      "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.3",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-88"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-587h-7wmj-h5pm",
+      "npmAuditSourceId": 1242658,
+      "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.3",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "high",
+      "cwe": [
+        "CWE-77"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-9jrq-w75r-8gcw",
+      "npmAuditSourceId": 1242724,
+      "title": "Vite: Cross origin script execution through Vite custom middleware",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.3",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "low",
+      "cwe": [
+        "CWE-80"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-rq7h-c2jc-7f22",
+      "npmAuditSourceId": 1242730,
+      "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.3",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22",
+        "CWE-284"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-fx2h-pf6j-xcff",
+      "npmAuditSourceId": 1243432,
+      "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+      "packageName": "vite",
+      "installedVersionBefore": "5.4.19",
+      "vulnerableVersionRange": "<=6.4.2",
+      "fixedVersion": "6.4.6 (direct devDependency upgrade from 5.4.19)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-22",
+        "CWE-200"
+      ],
+      "cvssScore": 0,
+      "dependencyType": "direct",
+      "impactScope": "development-and-build-tooling",
+      "exploitabilityInThisProject": "Dev server and build pipeline only; not shipped to Hostinger dist/ runtime. Requires Node >=20.19.0 for Vite 6.4.6.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/vite",
+          "installedVersion": "5.4.19",
+          "requiredBy": [
+            "<root> (^5.4.19)",
+            "node_modules/@vitejs/plugin-react-swc (^4 || ^5 || ^6 || ^7)",
+            "node_modules/lovable-tagger (>=5.0.0 <8.0.0)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct devDependency vite from ^5.4.19 to ^6.4.6 and set engines.node >=20.19.0; verified @vitejs/plugin-react-swc, lovable-tagger, dev server, and production build without source code changes.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-48c2-rrv3-qjmp",
+      "npmAuditSourceId": 1115556,
+      "title": "yaml is vulnerable to Stack Overflow via deeply nested YAML collections",
+      "packageName": "yaml",
+      "installedVersionBefore": "2.6.0",
+      "vulnerableVersionRange": ">=2.0.0 <2.8.3",
+      "fixedVersion": "2.9.1 (via package.json override)",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-674"
+      ],
+      "cvssScore": 4.3,
+      "dependencyType": "transitive",
+      "impactScope": "build-tooling-only",
+      "exploitabilityInThisProject": "Build-time postcss-load-config / Vite config loading on local trusted repository files only.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/yaml",
+          "installedVersion": "2.6.0",
+          "requiredBy": [
+            "node_modules/postcss-load-config (^2.3.4)"
+          ]
+        }
+      ],
+      "recommendedFix": "Pinned yaml@^2.3.4 -> 2.9.1 via npm overrides in package.json.",
+      "safeWithoutMajorUpgrade": true,
+      "codeChangesRequired": false
+    },
+    {
+      "vulnerabilityId": "GHSA-mrhx-c7xc-m3w5",
+      "npmAuditSourceId": 1243066,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "packageName": "zod",
+      "installedVersionBefore": "3.25.76",
+      "vulnerableVersionRange": "<4.6.6",
+      "fixedVersion": "4.6.7 (direct production dependency upgrade from 3.25.76)",
+      "severity": "high",
+      "cwe": [
+        "CWE-770"
+      ],
+      "cvssScore": 7.5,
+      "dependencyType": "direct",
+      "impactScope": "production-browser-bundle",
+      "exploitabilityInThisProject": "Low exploitability prior to fix because @hookform/resolvers/zod forms were not actively validating unbounded untrusted deeply nested collections, but zod is bundled in production browser code and now validates Contact form inputs.",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/zod",
+          "installedVersion": "3.25.76",
+          "requiredBy": [
+            "<root> (^3.25.76)"
+          ]
+        }
+      ],
+      "recommendedFix": "Upgraded direct dependency zod from ^3.25.76 to ^4.6.7; verified compatibility with @hookform/resolvers@3.10.0 and added explicit bounded Contact Zod schema.",
+      "safeWithoutMajorUpgrade": false,
+      "codeChangesRequired": false
+    }
+  ],
+  "inheritedParentEdges": [
+    {
+      "packageName": "@tailwindcss/typography",
+      "severity": "moderate",
+      "via": "postcss-selector-parser",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/@tailwindcss/typography",
+          "version": "0.5.16",
+          "dev": true,
+          "optional": false,
+          "devOptional": false,
+          "requirers": [
+            "<root> (^0.5.16)"
+          ]
+        }
+      ]
+    },
+    {
+      "packageName": "react-router-dom",
+      "severity": "high",
+      "via": "@remix-run/router, react-router",
+      "dependencyPaths": [
+        {
+          "nodePath": "node_modules/react-router-dom",
+          "version": "6.30.1",
+          "dev": false,
+          "optional": false,
+          "devOptional": false,
+          "requirers": [
+            "<root> (^6.30.1)"
+          ]
+        }
+      ]
+    }
+  ],
+  "applicationFindings": [
+    {
+      "findingId": "APP-SEC-01",
+      "severity": "critical",
+      "category": "Secret Exposure / Hardcoded Client Credential Bundle",
+      "location": "src/lib/chatbot.ts, .env.local (VITE_GROQ_API_KEY)",
+      "issue": "src/lib/chatbot.ts imported groq-sdk, passed import.meta.env.VITE_GROQ_API_KEY, and set dangerouslyAllowBrowser: true, causing Vite to embed the real 56-character Groq API key into the public dist/assets/index-*.js client bundle.",
+      "impactScope": "production-browser-bundle",
+      "codeChangesRequired": true,
+      "recommendedFix": "Remove browser-side API key usage and groq-sdk client initialization; call an optional HTTPS backend proxy (VITE_CHAT_API_ENDPOINT) or graceful Contact fallback, and rotate the exposed key in Groq Console."
+    },
+    {
+      "findingId": "APP-SEC-02",
+      "severity": "moderate",
+      "category": "Git Secret Exclusion Gap",
+      "location": ".gitignore",
+      "issue": ".gitignore excluded *.local, so non-local .env or .env.* files created later could be accidentally staged or committed.",
+      "impactScope": "repository-configuration",
+      "codeChangesRequired": true,
+      "recommendedFix": "Explicitly ignore .env and .env.* (except !.env.example) in .gitignore."
+    },
+    {
+      "findingId": "APP-SEC-03",
+      "severity": "moderate",
+      "category": "DOM XSS Defense-in-Depth (dangerouslySetInnerHTML)",
+      "location": "src/components/ui/chart.tsx",
+      "issue": "ChartStyle used dangerouslySetInnerHTML with unvalidated theme key names and color strings from config.",
+      "impactScope": "production-browser-bundle",
+      "codeChangesRequired": true,
+      "recommendedFix": "Validate CSS custom property keys and color values against strict character allowlists and block url( directives before emitting <style>."
+    },
+    {
+      "findingId": "APP-SEC-04",
+      "severity": "moderate",
+      "category": "Input Validation, Bot Quota Abuse & URL Protocol Validation",
+      "location": "src/pages/Contact.tsx, src/pages/Careers.tsx",
+      "issue": "Contact.tsx did not validate VITE_ENQUIRY_ENDPOINT as HTTPS, lacked schema validation/length limits, sent webhook POSTs even when the honeypot was populated, logged raw error objects, and sent full location.href (including query params). Careers.tsx accepted URLs without checking http:/https: protocol in React submit logic.",
+      "impactScope": "production-browser-bundle",
+      "codeChangesRequired": true,
+      "recommendedFix": "Enforce HTTPS endpoint validation, Zod schema validation & input maxLength bounds, silent honeypot short-circuiting, origin+pathname sanitization, error redaction, and http/https scheme validation on Careers portfolio links."
+    },
+    {
+      "findingId": "APP-SEC-05",
+      "severity": "low",
+      "category": "Open External Tab & Referrer Leakage Hardening",
+      "location": "src/components/ui/sticky-content-wrapper.tsx, index.html",
+      "issue": "sticky-content-wrapper used target='_blank' with rel='noreferrer' only (missing noopener) and did not check URL scheme; index.html lacked an explicit strict-origin-when-cross-origin referrer policy meta tag.",
+      "impactScope": "production-browser-bundle",
+      "codeChangesRequired": true,
+      "recommendedFix": "Add URL protocol allowlist & default rel='noopener noreferrer' on _blank links, and add <meta name='referrer' content='strict-origin-when-cross-origin' /> to index.html."
+    },
+    {
+      "findingId": "APP-SEC-06",
+      "severity": "informational",
+      "category": "Production Hosting Security Headers & SPA Routing",
+      "location": "Hostinger deployment server configuration (public/.htaccess not modified without approval)",
+      "issue": "Static Hostinger deployment relies on web server headers for CSP, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Permissions-Policy, and HSTS. Server config was not altered unilaterally per Rule 10.",
+      "impactScope": "production-hosting-configuration",
+      "codeChangesRequired": false,
+      "recommendedFix": "Apply the documented Hostinger .htaccess security headers and SPA fallback configuration after user review and approval."
+    }
+  ]
+}

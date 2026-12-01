@@ -1,14 +1,20 @@
-import Groq from "groq-sdk";
 import type { Styles } from "react-chatbotify";
 import chatbotGif from "@/assets/chatbot_header.gif";
 
-// Initialize Groq. 
-// dangerouslyAllowBrowser is required when running directly in a React frontend.
-const apiKey = import.meta.env.VITE_GROQ_API_KEY || "YOUR_API_KEY_HERE";
-const groq = new Groq({
-    apiKey: apiKey,
-    dangerouslyAllowBrowser: true
-});
+// Public backend chat proxy endpoint (e.g. Hostinger Node/Serverless function).
+// Private API keys (such as GROQ_API_KEY) must never be bundled in Vite frontend code.
+const RAW_CHAT_ENDPOINT = (import.meta.env.VITE_CHAT_API_ENDPOINT as string | undefined)?.trim() || "";
+const CHAT_API_ENDPOINT = (() => {
+    if (!RAW_CHAT_ENDPOINT) return "";
+    if (RAW_CHAT_ENDPOINT.startsWith("/")) return RAW_CHAT_ENDPOINT;
+    try {
+        const parsed = new URL(RAW_CHAT_ENDPOINT);
+        return parsed.protocol === "https:" ? parsed.toString() : "";
+    } catch {
+        return "";
+    }
+})();
+const MAX_CHAT_INPUT_LENGTH = 1000;
 
 // ============================================================================
 // STRICT SECURE KNOWLEDGE BASE & GUARDRAILS
@@ -117,21 +123,35 @@ export const chatbotFlow = {
         path: "dynamic_loop",
     },
     dynamic_loop: {
-        message: async (params: any) => {
-            try {
-                const chatCompletion = await groq.chat.completions.create({
-                    messages: [
-                        { role: "system", content: AGENCY_KNOWLEDGE_BASE },
-                        { role: "user", content: params.userInput }
-                    ],
-                    model: "openai/gpt-oss-20b", // Updated to the active, supported Groq model
-                    temperature: 0.2,
-                    max_tokens: 150,
-                });
+        message: async (params: { userInput?: unknown }) => {
+            const userInput = typeof params.userInput === "string"
+                ? params.userInput.trim().slice(0, MAX_CHAT_INPUT_LENGTH)
+                : "";
+            if (!userInput) {
+                return "Please share a question about Oworks healthcare communication, partnerships, films, or branding.";
+            }
 
-                return chatCompletion.choices[0]?.message?.content || "I am having trouble processing that request.";
-            } catch (error) {
-                console.error("AI Error:", error);
+            if (!CHAT_API_ENDPOINT) {
+                return "Thank you for your message. For direct assistance with healthcare communication, partnerships, or films, please reach out via the Contact page or email connect@oworks.in.";
+            }
+
+            try {
+                const response = await fetch(CHAT_API_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        systemPrompt: AGENCY_KNOWLEDGE_BASE,
+                        userInput,
+                    }),
+                });
+                if (!response.ok) {
+                    throw new Error("Chat proxy returned an error status");
+                }
+                const payload = await response.json();
+                const reply = typeof payload?.reply === "string" ? payload.reply.trim() : "";
+                return reply || "I am having trouble processing that request.";
+            } catch {
+                console.error("Chatbot request failed.");
                 return "I am currently experiencing a network issue. Please reach out to our team directly via the Contact page.";
             }
         },

@@ -58,10 +58,16 @@ const ChartContainer = React.forwardRef<
 });
 ChartContainer.displayName = "Chart";
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(([_, config]) => config.theme || config.color);
+const SAFE_CSS_IDENTIFIER = /^[a-zA-Z0-9_-]+$/;
+const SAFE_CSS_VALUE = /^[a-zA-Z0-9#(),.\s%/_-]+$/;
 
-  if (!colorConfig.length) {
+const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+  const safeId = SAFE_CSS_IDENTIFIER.test(id) ? id : "";
+  const colorConfig = Object.entries(config).filter(
+    ([key, itemConfig]) => SAFE_CSS_IDENTIFIER.test(key) && (itemConfig.theme || itemConfig.color),
+  );
+
+  if (!safeId || !colorConfig.length) {
     return null;
   }
 
@@ -71,12 +77,16 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${safeId}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color = itemConfig.theme?.[theme as keyof typeof itemConfig.theme] || itemConfig.color;
-    return color ? `  --color-${key}: ${color};` : null;
+    if (!color || !SAFE_CSS_VALUE.test(color) || /url\s*\(/i.test(color)) {
+      return null;
+    }
+    return `  --color-${key}: ${color};`;
   })
+  .filter(Boolean)
   .join("\n")}
 }
 `,

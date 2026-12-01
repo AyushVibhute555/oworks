@@ -49,9 +49,23 @@ const getListItems = (item: StickyContentItem) => {
     return [];
 };
 
+const isSafeHref = (href?: string) => {
+    if (!href) return false;
+    const trimmed = href.trim();
+    return (
+        trimmed.startsWith("/") ||
+        trimmed.startsWith("#") ||
+        /^https?:\/\//i.test(trimmed) ||
+        /^mailto:/i.test(trimmed) ||
+        /^tel:/i.test(trimmed)
+    );
+};
+
 const getLink = (item: StickyContentItem): StickyContentLink | null => {
-    if (item.link) return item.link;
-    if (item.href) {
+    if (item.link) {
+        return isSafeHref(item.link.href) ? item.link : null;
+    }
+    if (item.href && isSafeHref(item.href)) {
         return {
             href: item.href,
             text: item.linkText || item.cta || "Learn more",
@@ -89,7 +103,7 @@ const renderStickyContent = (item: StickyContentItem) => {
                     }}
                     className={`group mt-6 inline-flex w-fit items-center gap-2 text-lg font-medium leading-tight no-underline hover:text-ink-light transition-colors ${link.className || ""}`}
                     target={link.target}
-                    rel={link.rel || (link.target === "_blank" ? "noreferrer" : undefined)}
+                    rel={link.rel || (link.target === "_blank" ? "noopener noreferrer" : undefined)}
                 >
                     <span>{link.text || link.label || "Learn more"}</span>
                     <svg
