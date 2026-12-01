@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:12:11.107Z",
+  "generatedAt": "2026-12-01T10:19:53.135Z",
   "baselineCommit": "a5792e1",
   "project": {
     "name": "vite_react_shadcn_ts",
@@ -2735,11 +2735,11 @@
       "findingId": "APP-SEC-06",
       "severity": "informational",
       "category": "Production Hosting Security Headers & SPA Routing",
-      "location": "Hostinger deployment server configuration (public/.htaccess not modified without approval)",
-      "issue": "Static Hostinger deployment relies on web server headers for CSP, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Permissions-Policy, and HSTS. Server config was not altered unilaterally per Rule 10.",
+      "location": "public/.htaccess",
+      "issue": "Static Hostinger deployment relies on web server headers for CSP, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Permissions-Policy, and HSTS, plus Apache SPA fallback routing.",
       "impactScope": "production-hosting-configuration",
-      "codeChangesRequired": false,
-      "recommendedFix": "Apply the documented Hostinger .htaccess security headers and SPA fallback configuration after user review and approval."
+      "codeChangesRequired": true,
+      "recommendedFix": "Add public/.htaccess with Apache SPA rewrite rules and HTTP security headers (approved by user and applied)."
     }
   ]
 }
