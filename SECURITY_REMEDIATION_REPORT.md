@@ -11,7 +11,7 @@
 | Package Manager | `npm` (`11.13.0`, lockfile: [package-lock.json](file:///c:/Users/ayush/Downloads/oworks/package-lock.json)) |
 | Build Command | `npm run build` (`vite build`) |
 | Build Output | `dist/` (static assets for Hostinger hosting) |
-| Remediation Branch | `fix/security-deps` (branched from baseline commit `a5792e1`, dependency commit `ae0f1ad`) |
+| Remediation Branch | `main` (applied from `fix/security-deps`; baseline `a5792e1`, dependency commit `8fda449`) |
 | Audit Inventories | [security-audit-before.json](file:///c:/Users/ayush/Downloads/oworks/security-audit-before.json), [security-audit-after.json](file:///c:/Users/ayush/Downloads/oworks/security-audit-after.json) |
 
 ---

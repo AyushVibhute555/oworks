@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-01T10:19:53.141Z",
-  "remediationBranch": "fix/security-deps",
-  "dependencyCommit": "ae0f1ad",
+  "remediationBranch": "main",
+  "dependencyCommit": "8fda449",
   "comparisonSummary": {
     "before": {
       "npmAuditVulnerablePackages": {

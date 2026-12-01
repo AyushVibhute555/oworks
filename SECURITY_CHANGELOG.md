@@ -1,6 +1,6 @@
 # Security Changelog
 
-Chronological log of dependency remediation and minimal application hardening carried out on branch `fix/security-deps` (branched from baseline commit `a5792e1`).
+Chronological log of dependency remediation and minimal application hardening carried out on `fix/security-deps` and applied onto `main` (from baseline commit `a5792e1`).
 
 ## Summary Metrics
 
@@ -13,7 +13,7 @@ Chronological log of dependency remediation and minimal application hardening ca
 - Created branch `fix/security-deps` from `a5792e1` before modifying dependencies or code.
 - Archived rollback copies of baseline `package.json` and `package-lock.json`.
 
-### 2. Batch 1 — Critical & Direct Patch / Override Remediation (Commit `ae0f1ad`)
+### 2. Batch 1 — Critical & Direct Patch / Override Remediation (Commit `8fda449` / `ae0f1ad`)
 - Upgraded `react-router-dom` (`^6.30.1` -> `^6.30.6`), resolving `react-router` (`6.30.6`), `@remix-run/router` (`1.23.0` -> `1.23.4`), `GHSA-2w69-qvjg-hvjx` (High), `GHSA-9jcx-v3wj-wh4m`, and `GHSA-2j2x-hqr9-3h42`.
 - Upgraded `postcss` (`^8.5.6` -> `^8.5.34`), resolving transitive `nanoid` (`3.3.11` -> `3.3.20`) and `source-map-js` (`1.2.1` -> `1.3.0`).
 - Upgraded `eslint` & `@eslint/js` (`^9.32.0` -> `^9.39.5`), resolving `js-yaml` (`4.1.0` -> `4.3.2`), `ajv` (`6.12.6` -> `6.15.0`), and `minimatch` `3.x` (`3.1.2` -> `3.1.5`) / `brace-expansion` `1.x` (`1.1.12` -> `1.1.22`).
@@ -28,7 +28,7 @@ Chronological log of dependency remediation and minimal application hardening ca
   - `postcss-selector-parser`: `6.1.6` (unifies `6.0.10` and `6.1.2`)
   - `yaml@^2.3.4`: `2.9.1`
 
-### 3. Batch 2 — Compatible Major Upgrades (`vite` 6, `zod` 4, `glob` 14) (Commit `ae0f1ad`)
+### 3. Batch 2 — Compatible Major Upgrades (`vite` 6, `zod` 4, `glob` 14) (Commit `8fda449` / `ae0f1ad`)
 - Upgraded `vite` (`^5.4.19` -> `^6.4.6`) alongside `engines.node` (`>=20.19.0`), resolving all Vite advisories plus `rollup` (`4.24.0` -> `4.69.2`) and `esbuild` (`0.21.5` -> `0.25.12`) with zero breaking config changes in [vite.config.ts](file:///c:/Users/ayush/Downloads/oworks/vite.config.ts).
 - Upgraded `zod` (`^3.25.76` -> `^4.6.7`), fixing `GHSA-mrhx-c7xc-m3w5` and maintaining compatibility with `@hookform/resolvers@3.10.0`.
 - Added scoped override `glob@^10.3.10`: `14.0.7`, moving nested `minimatch@9.0.5` -> `11.0.10` and `brace-expansion@2.0.2` -> `5.1.2`.
