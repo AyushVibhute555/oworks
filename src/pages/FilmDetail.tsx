@@ -46,7 +46,7 @@ export default function FilmDetail() {
           <ScrollReveal>
             <div className="aspect-video bg-black relative w-full mb-12 group cursor-pointer border border-white/10">
               <img 
-                src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=1600" 
+                src="/placeholder.jpg" 
                 alt={film.title} 
                 className="w-full h-full object-cover opacity-60 transition-opacity duration-500 group-hover:opacity-40" 
               />

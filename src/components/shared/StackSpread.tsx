@@ -10,18 +10,15 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-const IMG_BASE =
-  "https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/stack-spread";
-
 const IMG = {
-  plane: `${IMG_BASE}/img8.png`,
-  painting: `${IMG_BASE}/img2.png`,
-  breaker: `${IMG_BASE}/img7.png`,
-  dog: `${IMG_BASE}/img3.png`,
-  footballer: `${IMG_BASE}/img5.png`,
-  jacket: `${IMG_BASE}/img6.png`,
-  meadow: `${IMG_BASE}/img1.png`,
-  stripes: `${IMG_BASE}/img4.png`,
+  plane: "/placeholder.jpg",
+  painting: "/placeholder.jpg",
+  breaker: "/placeholder.jpg",
+  dog: "/placeholder.jpg",
+  footballer: "/placeholder.jpg",
+  jacket: "/placeholder.jpg",
+  meadow: "/placeholder.jpg",
+  stripes: "/placeholder.jpg",
 } as const;
 
 const SCALE: Partial<Record<number, number>> = {

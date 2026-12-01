@@ -143,7 +143,7 @@ export default function Films() {
                 <Link to={`/films/${film.title.toLowerCase().replace(/ /g, '-')}`} className="group block">
                   <div className="aspect-video bg-neutral-900 relative mb-6 overflow-hidden border border-white/10 shadow-2xl">
                     <img 
-                      src={`https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=800&sig=${i}`} 
+                      src="/placeholder.jpg" 
                       alt={film.title} 
                       className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-1000" 
                     />

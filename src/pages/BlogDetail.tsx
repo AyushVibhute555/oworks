@@ -48,7 +48,7 @@ export default function BlogDetail() {
           <ScrollReveal>
             <div className="aspect-[16/9] md:aspect-[21/9] bg-cream overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2000"
+                src="/placeholder.jpg"
                 alt={`Placeholder — ${post.title} main image, to be replaced`}
                 className="w-full h-full object-cover"
               />

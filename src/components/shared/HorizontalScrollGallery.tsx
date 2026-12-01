@@ -48,7 +48,7 @@ export const HorizontalScrollGallery = () => {
                 <Link to={`/services/${service.slug}`} className="block">
                   <div className={`relative overflow-hidden bg-cream ${isPortrait ? 'aspect-[3/4]' : 'aspect-[4/3]'} shadow-sm transition-transform duration-700 ease-editorial group-hover:scale-[1.02] group-hover:shadow-xl`}>
                     <img 
-                      src={`https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800&sig=${index}`}
+                      src="/placeholder.jpg"
                       alt={`Placeholder for ${service.name}`}
                       className="w-full h-full object-cover transition-transform duration-1000 ease-editorial group-hover:scale-110"
                     />

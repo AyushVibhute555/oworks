@@ -33,7 +33,7 @@ export default function Blog() {
                 <Link to={`/blog/${post.slug}`} className="group block h-full flex flex-col">
                   <div className="aspect-[4/3] overflow-hidden mb-6 bg-cream">
                     <img
-                      src={`https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800&sig=${index}`}
+                      src="/placeholder.jpg"
                       alt={`Placeholder for ${post.title}`}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

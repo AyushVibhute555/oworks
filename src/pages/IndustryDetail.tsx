@@ -24,7 +24,7 @@ export default function IndustryDetail() {
           <ScrollReveal>
             <div className="aspect-[16/9] md:aspect-[21/9] bg-cream overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000"
+                src="/placeholder.jpg"
                 alt={`Placeholder — ${industry.name} hero image, to be replaced`}
                 className="w-full h-full object-cover"
               />
@@ -84,7 +84,7 @@ export default function IndustryDetail() {
                 <div className="lg:sticky lg:top-32 space-y-8">
                   <div className="aspect-[4/5] bg-cream overflow-hidden">
                      <img
-                      src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"
+                      src="/placeholder.jpg"
                       alt={`Placeholder — ${industry.name} supporting image, to be replaced`}
                       className="w-full h-full object-cover"
                     />

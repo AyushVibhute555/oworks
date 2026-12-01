@@ -11,31 +11,31 @@ const testimonials = [
     tempId: 0,
     testimonial: "Working with Oworks Marketing Tech Pvt Ltd has been an absolute pleasure. Their team's expertise in digital marketing helped us boost our online presence significantly.",
     by: "Exceeding Expectations",
-    imgSrc: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150"
+    imgSrc: "/placeholder.jpg"
   },
   {
     tempId: 1,
     testimonial: "Oworks Marketing Tech Pvt Ltd has been instrumental in helping us revamp our branding strategy. Their creative team's ability to translate our vision into stunning visuals is truly commendable.",
     by: "Supportive Team",
-    imgSrc: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=150"
+    imgSrc: "/placeholder.jpg"
   },
   {
     tempId: 2,
     testimonial: "We turned to Oworks for our web development needs, and we couldn't be happier with the results. A website that not only looks great but also performs exceptionally well.",
     by: "Great Work",
-    imgSrc: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150"
+    imgSrc: "/placeholder.jpg"
   },
   {
     tempId: 3,
     testimonial: "I can't speak highly enough of Oworks Marketing Tech Pvt Ltd and their exceptional services. Their team's professionalism and commitment set them apart.",
     by: "Very Professional",
-    imgSrc: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150"
+    imgSrc: "/placeholder.jpg"
   },
   {
     tempId: 4,
     testimonial: "Their dedication to delivering high-quality work with a quick turnaround time is impressive. We've seen a measurable impact on our ROI.",
     by: "Outstanding Results",
-    imgSrc: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=150"
+    imgSrc: "/placeholder.jpg"
   }
 ];
 

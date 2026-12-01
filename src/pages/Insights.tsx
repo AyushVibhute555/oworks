@@ -11,7 +11,7 @@ const sampleArticles = [
     author: "Oworks Editorial",
     date: "November 2024",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
+    image: "/placeholder.jpg"
   },
   {
     title: "The Architecture of Hospital Wayfinding",
@@ -20,7 +20,7 @@ const sampleArticles = [
     author: "Oworks Spatial",
     date: "October 2024",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?auto=format&fit=crop&q=80&w=800"
+    image: "/placeholder.jpg"
   },
   {
     title: "Research-Led Documentary Storytelling",
@@ -29,7 +29,7 @@ const sampleArticles = [
     author: "Oworks Films",
     date: "September 2024",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=800"
+    image: "/placeholder.jpg"
   }
 ];
 

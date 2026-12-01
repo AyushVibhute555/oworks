@@ -40,7 +40,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "01",
     title: "Content planning & doctor-led education.",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200",
+    image: "/placeholder.jpg",
     paragraphs: [
       "We work closely with hospitals to plan, script and produce doctor-led education that makes clinical expertise clear.",
       "Meta creatives, reels, motion graphics and patient guidance crafted with dignity and factual accuracy.",
@@ -53,7 +53,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "02",
     title: "Regional communication & on-site production.",
-    image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=1200",
+    image: "/placeholder.jpg",
     paragraphs: [
       "Kannada, Hindi and English adaptation designed for genuine regional reach and patient connection.",
       "On-site photography and video shoots carefully coordinated around your clinical team's availability.",
@@ -66,7 +66,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "03",
     title: "Documented approvals & patient dignity.",
-    image: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=1200",
+    image: "/placeholder.jpg",
     paragraphs: [
       "Every communication item is verified with your medical team, respecting patient privacy and claims governance.",
       "A dedicated coordinator keeps deliverables on schedule with clear records, monthly reviews and transparent reporting.",
@@ -83,35 +83,35 @@ const serviceItems = [
   {
     heading: "Healthcare Communication Partnerships",
     paragraph: "A managed monthly communication function for hospitals that need continuity, responsiveness and responsible execution.",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
+    image: "/placeholder.jpg",
     href: "/services/healthcare-communication-partnerships",
     linkText: "Explore capability",
   },
   {
     heading: "Brand and Launch Systems",
     paragraph: "Positioning, identity and launch communication for new and evolving organisations.",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800",
+    image: "/placeholder.jpg",
     href: "/services/brand-and-launch-systems",
     linkText: "Explore capability",
   },
   {
     heading: "Films and Documentaries",
     paragraph: "Research-led films for organisations, founders, communities and ideas.",
-    image: "https://images.unsplash.com/photo-1601506521937-0121a7ef2ed7?auto=format&fit=crop&q=80&w=800",
+    image: "/placeholder.jpg",
     href: "/services/films-and-documentaries",
     linkText: "Explore capability",
   },
   {
     heading: "Digital and Content Systems",
     paragraph: "Websites and content systems that make services, expertise and access easier to understand.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+    image: "/placeholder.jpg",
     href: "/services/digital-and-content-systems",
     linkText: "Explore capability",
   },
   {
     heading: "Spaces Signage and Experience",
     paragraph: "Wayfinding, environmental branding, patient information and interiors that carry the brand into the physical world.",
-    image: "https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?auto=format&fit=crop&q=80&w=800",
+    image: "/placeholder.jpg",
     href: "/services/spaces-signage-and-experience",
     linkText: "Explore capability",
   },
@@ -412,17 +412,17 @@ export default function Index() {
                       {
                         client: "Shree Aaraike",
                         title: "Building a consistent launch identity.",
-                        img: "1551076805-e1869033e561",
+                        img: "/placeholder.jpg",
                       },
                       {
                         client: "Sadbhava",
                         title: "Connecting the brand across hospital touchpoints.",
-                        img: "1516549655169-df83a0774514",
+                        img: "/placeholder.jpg",
                       },
                       {
                         client: "Adarsh",
                         title: "Making specialty communication clear.",
-                        img: "1576091160550-2173ff3a5237",
+                        img: "/placeholder.jpg",
                       },
                     ].map((work, i) => (
                       <motion.div
@@ -441,7 +441,7 @@ export default function Index() {
                             <motion.img
                               whileHover={{ scale: 1.05 }}
                               transition={{ duration: 0.6, ease: "easeOut" }}
-                              src={`https://images.unsplash.com/photo-${work.img}?auto=format&fit=crop&q=80&w=800`}
+                              src={work.img}
                               alt={work.client}
                               className="w-full h-full object-cover"
                             />
@@ -559,7 +559,7 @@ export default function Index() {
                         <motion.img
                           whileHover={{ scale: 1.05 }}
                           transition={{ duration: 0.8 }}
-                          src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=1200"
+                          src="/placeholder.jpg"
                           alt="Hospital process film poster"
                           className="w-full h-full object-cover opacity-80"
                         />
@@ -721,7 +721,7 @@ export default function Index() {
                         className="absolute inset-0 w-full h-[120%] -z-10 hidden lg:block"
                       >
                         <img
-                          src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800"
+                          src="/placeholder.jpg"
                           alt="Process abstract"
                           className="w-full h-full object-cover opacity-[0.03] grayscale"
                         />

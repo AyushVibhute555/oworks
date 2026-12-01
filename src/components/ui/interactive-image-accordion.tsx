@@ -6,32 +6,27 @@ const accordionItems = [
   {
     id: 1,
     title: "Brand Strategy",
-    imageUrl:
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "/placeholder.jpg",
   },
   {
     id: 2,
     title: "Creative Design",
-    imageUrl:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "/placeholder.jpg",
   },
   {
     id: 3,
     title: "Digital Marketing",
-    imageUrl:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "/placeholder.jpg",
   },
   {
     id: 4,
     title: "Content Production",
-    imageUrl:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "/placeholder.jpg",
   },
   {
     id: 5,
     title: "Performance Ads",
-    imageUrl:
-      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "/placeholder.jpg",
   },
 ];
 
@@ -53,8 +48,7 @@ const AccordionItem = ({ item, isActive, onMouseEnter }: { item: any, isActive: 
         className="absolute inset-0 w-full h-full object-cover"
         onError={(e: any) => {
           e.target.onerror = null;
-          e.target.src =
-            "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800";
+          e.target.src = "/placeholder.jpg";
         }}
       />
       {/* Dark overlay for better text readability */}

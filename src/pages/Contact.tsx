@@ -5,6 +5,9 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
 
+// Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
+const ENQUIRY_ENDPOINT = import.meta.env.VITE_ENQUIRY_ENDPOINT as string;
+
 const enquiryOptions = [
   "Healthcare communication partnership",
   "Brand or launch project",
@@ -14,6 +17,20 @@ const enquiryOptions = [
   "Other collaboration"
 ];
 
+const emptyForm = {
+  name: "",
+  email: "",
+  organisation: "",
+  enquiryType: "",
+  description: "",
+  phone: "",
+  location: "",
+  role: "",
+  desiredTiming: "",
+  indicativeInvestment: "",
+  referral: "",
+};
+
 export default function Contact() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
@@ -21,19 +38,10 @@ export default function Contact() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    organisation: "",
-    enquiryType: "",
-    description: "",
-    phone: "",
-    location: "",
-    role: "",
-    desiredTiming: "",
-    indicativeInvestment: "",
-    referral: "",
-  });
+  const [reference, setReference] = useState("");
+  const [error, setError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formData, setFormData] = useState(emptyForm);
 
   useEffect(() => {
     if (typeParam) {
@@ -56,13 +64,49 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    if (!ENQUIRY_ENDPOINT) {
+      setError("The enquiry form is not configured yet. Please email us at connect@oworks.in.");
+      return;
+    }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setError("");
+
+    try {
+      const res = await fetch(ENQUIRY_ENDPOINT, {
+        method: "POST",
+        // text/plain avoids a CORS preflight request, which Apps Script cannot answer
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          ...formData,
+          website: honeypot, // spam trap: must stay empty
+          pageUrl: window.location.href,
+        }),
+      });
+
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.error || "Submission failed");
+
+      setReference(result.reference || "");
       setIsSuccess(true);
-    }, 1200);
+    } catch (err) {
+      console.error(err);
+      setError("We could not send your enquiry. Please try again, or email us at connect@oworks.in.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const resetForm = () => {
+    setIsSuccess(false);
+    setReference("");
+    setError("");
+    setHoneypot("");
+    setFormData(emptyForm);
   };
 
   return (
@@ -92,7 +136,7 @@ export default function Contact() {
       <section className="py-20 md:py-32 bg-white">
         <div className="container-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-            
+
             {/* Form Column */}
             <div className="lg:col-span-8">
               <ScrollReveal>
@@ -103,26 +147,19 @@ export default function Contact() {
                       <h3 className="font-serif text-3xl md:text-4xl text-ink mb-4">
                         Thank you for contacting Oworks.
                       </h3>
-                      <p className="text-xl text-ink-light mb-8 max-w-lg mx-auto">
+                      <p className="text-xl text-ink-light mb-4 max-w-lg mx-auto">
                         Your enquiry has been received. Our team will review your details and reach out to discuss the next step.
                       </p>
+                      <p className="text-sm text-ink-muted mb-8 max-w-lg mx-auto">
+                        {reference && (
+                          <>
+                            Your reference is <span className="font-medium text-ink">{reference}</span>.{" "}
+                          </>
+                        )}
+                        A confirmation has been sent to your email.
+                      </p>
                       <Button
-                        onClick={() => {
-                          setIsSuccess(false);
-                          setFormData({
-                            name: "",
-                            email: "",
-                            organisation: "",
-                            enquiryType: "",
-                            description: "",
-                            phone: "",
-                            location: "",
-                            role: "",
-                            desiredTiming: "",
-                            indicativeInvestment: "",
-                            referral: "",
-                          });
-                        }}
+                        onClick={resetForm}
                         variant="outline"
                         className="px-8 border-ink text-ink hover:bg-ink hover:text-white transition-colors"
                       >
@@ -131,12 +168,24 @@ export default function Contact() {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-8">
+                      {/* Honeypot: hidden from people, bots tend to fill it */}
+                      <input
+                        type="text"
+                        name="website"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                      />
+
                       {/* Required Fields Section */}
                       <div className="space-y-6">
                         <p className="eyebrow text-xs uppercase tracking-wider text-ink-muted">
                           Required Information
                         </p>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
@@ -296,6 +345,12 @@ export default function Contact() {
                           </div>
                         </div>
                       </div>
+
+                      {error && (
+                        <p role="alert" className="text-sm text-red-600">
+                          {error}
+                        </p>
+                      )}
 
                       <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <Button

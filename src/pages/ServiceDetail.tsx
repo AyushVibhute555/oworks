@@ -161,7 +161,7 @@ export default function ServiceDetail() {
                 <div className="lg:sticky lg:top-32">
                   <div className="aspect-[4/5] bg-cream overflow-hidden border border-divider">
                     <img
-                      src={`https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800&sig=${serviceIndex}`}
+                      src="/placeholder.jpg"
                       alt={`${service.name} execution example`}
                       className="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 transition-all duration-1000"
                     />
