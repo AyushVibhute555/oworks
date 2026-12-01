@@ -23,7 +23,7 @@ A full dependency and application security audit was completed and safely remedi
 - **Dependency vulnerabilities (`npm audit`)**: Reduced from **24 vulnerable package nodes (`1` Critical, `17` High, `6` Moderate, `0` Low)** encompassing **70 leaf advisory records** (`78` inherited advisory paths) down to **2 Moderate entries (`0` Critical, `0` High, `0` Low)** covering **2 leaf advisories** in `react-router` / `react-router-dom`.
 - **Safe remediation rate**: **68 of 70 dependency advisories (`FIXED`)** were eliminated across `critical`, `high`, `moderate`, and `low` severities through targeted parent upgrades and scoped npm `overrides`.
 - **Critical application secret leak eliminated (`APP-SEC-01`)**: `src/lib/chatbot.ts` previously imported `groq-sdk` with `dangerouslyAllowBrowser: true` and `import.meta.env.VITE_GROQ_API_KEY`, embedding the 56-character Groq API credential from `.env.local` into the public `dist/assets/index-*.js` client bundle. This client-side key exposure was removed cleanly; optional live AI chat now targets a backend proxy endpoint (`VITE_CHAT_API_ENDPOINT`) with a graceful Contact fallback when unconfigured. **Action required**: rotate the previously exposed Groq API key in Groq Console.
-- **Additional code hardening (`APP-SEC-02` to `APP-SEC-05`)**: Strengthened `.gitignore` for `.env` files, added `<meta name="referrer" content="strict-origin-when-cross-origin" />`, hardened CSS custom-property injection filtering in `ChartStyle`, hardened external link protocol checks and `rel="noopener noreferrer"` defaults, added `zod` validation / `maxLength` bounds / honeypot network short-circuiting / HTTPS endpoint verification in `Contact.tsx`, and added `http:` / `https:` URL protocol checks in `Careers.tsx`.
+- **Additional code & hosting hardening (`APP-SEC-02` to `APP-SEC-06`)**: Strengthened `.gitignore` for `.env` files, added `<meta name="referrer" content="strict-origin-when-cross-origin" />`, hardened CSS custom-property injection filtering in `ChartStyle`, hardened external link protocol checks and `rel="noopener noreferrer"` defaults, added `zod` validation / `maxLength` bounds / honeypot network short-circuiting / HTTPS endpoint verification in `Contact.tsx`, added `http:` / `https:` URL protocol checks in `Careers.tsx`, and added Hostinger Apache SPA routing + HTTP security headers in [public/.htaccess](file:///c:/Users/ayush/Downloads/oworks/public/.htaccess) (verified copied into `dist/.htaccess`).
 - **Remaining open audit items (`2 Moderate`)**: `react-router` (`6.30.6`) / `react-router-dom` (`6.30.6`) retains `GHSA-wrjc-x8rr-h8h6` and `GHSA-337j-9hxr-rhxg` in `npm audit` because remediation requires a breaking major jump to `react-router-dom@^7.18.7`. Neither advisory is reachable in this pure client `<BrowserRouter>` SPA.
 
 ---
@@ -82,6 +82,8 @@ All source edits were minimal, security-specific, and validated to keep routing,
    - Reduced `pageUrl` payload to `window.location.origin + window.location.pathname` (stripping query params) and avoided logging raw error objects.
 7. **[src/pages/Careers.tsx](file:///c:/Users/ayush/Downloads/oworks/src/pages/Careers.tsx)** (`APP-SEC-04`)
    - Added explicit `http:` / `https:` `URL` protocol validation on `Portfolio / Website Link` with accessible `role="alert"` inline feedback and `maxLength` input bounds.
+8. **[public/.htaccess](file:///c:/Users/ayush/Downloads/oworks/public/.htaccess)** (`APP-SEC-06`)
+   - Added Apache `mod_rewrite` SPA fallback rules (rewriting client routes to `/index.html` while preserving real files/directories) and `mod_headers` security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `Content-Security-Policy` including `media-src 'self' blob: data:` for site video assets).
 
 ---
 
@@ -92,8 +94,8 @@ All source edits were minimal, security-specific, and validated to keep routing,
 | Outcome Category | Count | Scope / Details |
 | --- | --- | --- |
 | `FIXED` | 68 | Leaf dependency advisories resolved cleanly via package upgrade or scoped override |
-| `FIXED WITH CODE CHANGE` | 5 | Application/config security findings (`APP-SEC-01` through `APP-SEC-05`) |
-| `MITIGATED` | 2 | `APP-SEC-06` (server headers documented for approval) + `GHSA-wrjc-x8rr-h8h6` (`<Link>`/`useNavigate` strictly internal/static) |
+| `FIXED WITH CODE CHANGE` | 6 | Application/config/hosting findings (`APP-SEC-01` through `APP-SEC-06`) |
+| `MITIGATED` | 1 | `GHSA-wrjc-x8rr-h8h6` (`<Link>`/`useNavigate` strictly internal/static paths) |
 | `NOT REACHABLE IN THIS PROJECT` | 2 | Remaining `react-router` advisories (`GHSA-337j-9hxr-rhxg` SSR unused; `GHSA-wrjc-x8rr-h8h6` no untrusted redirect paths) |
 | `DEVELOPMENT-ONLY` | 61 | Leaf dependency advisories belonging strictly to local/CI dev/lint/build tooling |
 | `ACCEPTED RISK` | 0 | No unresolved vulnerability accepted silently |
@@ -142,8 +144,6 @@ Full advisory-by-advisory details (GHSA IDs, CWEs, CVSS scores, dependency paths
 2. **Legacy Groq API Key Rotation Required (Operational Action)**
    - Before remediation, `.env.local` contained `VITE_GROQ_API_KEY`, which Vite previously bundled into static `dist/` JS assets. Even though `dist/` no longer contains that secret (`groqKeyEmbeddedInDist: false`), you **must revoke/rotate the old key** in Groq Console and remove `VITE_GROQ_API_KEY` from Hostinger build environment variables.
    - If live AI replies are needed in production, deploy a small HTTPS serverless/Node endpoint that holds `GROQ_API_KEY` securely on the server side and set `VITE_CHAT_API_ENDPOINT` to that HTTPS proxy URL (accepting `{ systemPrompt, userInput }` JSON and returning `{ reply }`).
-3. **Production HTTP Security Headers (`APP-SEC-06`, Pending Approval)**
-   - Hostinger Apache/Nginx HTTP response headers (`CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`, `Strict-Transport-Security`) are controlled at the web-server / `.htaccess` level and were **not** added unilaterally without your approval (Rule 10).
 
 ---
 
@@ -158,30 +158,10 @@ Full advisory-by-advisory details (GHSA IDs, CWEs, CVSS scores, dependency paths
   - `VITE_ENQUIRY_ENDPOINT` (optional/configured): HTTPS Google Apps Script web app endpoint (`https://.../exec`). Safe to expose client-side only as a public form ingest webhook.
   - `VITE_CHAT_API_ENDPOINT` (optional): HTTPS/relative URL to a backend chat proxy that holds AI provider secrets strictly server-side.
   - `VITE_GROQ_API_KEY`: **Do not set** in Hostinger or client builds; rotate the old key.
-- **Recommended Hostinger `.htaccess` Configuration (Awaiting Approval Before Creating/Deploying `public/.htaccess`)**:
-  Confirm before writing this file so SPA client routes (`/about`, `/contact`, etc.) and security headers match your active Hostinger Apache configuration without affecting any existing redirects or third-party form domains:
+- **Hostinger `.htaccess` Configuration (Included in [public/.htaccess](file:///c:/Users/ayush/Downloads/oworks/public/.htaccess) -> `dist/.htaccess`)**:
+  Includes Apache `mod_rewrite` SPA routing fallback and `mod_headers` HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `Content-Security-Policy` with `media-src 'self' blob: data:`).
 
-```apache
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
-
-<IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "DENY"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none';"
-</IfModule>
-```
-
-*(If third-party CDNs or custom `VITE_CHAT_API_ENDPOINT` origins are used at runtime, add those exact `https://` origins to `connect-src` / `img-src`.)*
+*(If third-party CDNs or custom `VITE_CHAT_API_ENDPOINT` origins are added later, add those exact `https://` origins to `connect-src` / `img-src` in `public/.htaccess`.)*
 
 ---
 
@@ -195,6 +175,6 @@ All verification commands below were executed **after the final code and configu
 | Post-Remediation Audit | `cmd /c "npm audit"` & `cmd /c "npm audit --omit=dev"` | Exited `1` (`2 moderate` — `react-router` & `react-router-dom` `6.30.6`; `0 critical`, `0 high`, `0 low`) |
 | TypeScript Typecheck | `npx tsc --noEmit` | Exited `0` (zero errors) |
 | ESLint Check | `npm run lint` | Exited `1` (`15 problems`: `6 errors`, `9 warnings`, all pre-existing in unmodified files `command.tsx`, `interactive-image-accordion.tsx`, `sticky-content-wrapper.tsx:210`, `textarea.tsx`, `tailwind.config.ts`, plus fast-refresh/hook warnings; `0` errors/warnings in `chatbot.ts`, `Contact.tsx`, `Careers.tsx`, `chart.tsx`) |
-| Production Build | `npm run build` | Exited `0` (`vite v6.4.6`, `2631` modules transformed, built in `4.75s`; `dist/index.html` `2.35 kB`, `dist/assets/chatbot_header-BFkJEsqO.gif` `248.31 kB`, `dist/assets/index-C0pyWUcw.css` `112.07 kB`, `dist/assets/index-CKvnJz5w.js` `1,198.52 kB`) |
-| Dist Bundle Inspection | `node scratch/verify_dist.mjs` | Exited `0`: `distFileCount: 35`, `sourceMaps: 0`, `dotEnvInDist: 0`, `groqKeyEmbeddedInDist: false`, `groqPrefixInDist: false`, `viteGroqVarInDist: false`, `hasDangerouslyAllowBrowser: false`, `hasReferrerMeta: true` |
+| Production Build | `npm run build` | Exited `0` (`vite v6.4.6`, `2631` modules transformed, built in `4.49s`; `dist/index.html` `2.35 kB`, `dist/assets/chatbot_header-BFkJEsqO.gif` `248.31 kB`, `dist/assets/index-C0pyWUcw.css` `112.07 kB`, `dist/assets/index-CKvnJz5w.js` `1,198.52 kB`; verified `dist/.htaccess` copied cleanly) |
+| Dist Bundle Inspection | `node scratch/verify_dist.mjs` | Exited `0`: `distFileCount: 36`, `sourceMaps: 0`, `dotEnvInDist: 0`, `groqKeyEmbeddedInDist: false`, `groqPrefixInDist: false`, `viteGroqVarInDist: false`, `hasDangerouslyAllowBrowser: false`, `hasReferrerMeta: true` |
 | Dev Server, All 16 Routes & UI Hardening | `node scratch/verify_post_edit.mjs` (Vite `6.4.6` dev + preview + Headless Chrome CDP) | Exited `0`: `devServerBooted: true`, `routeCount: 16`, `allRoutesHealthy: true` (0 broken `<img>`, 0 horizontal overflow, `<meta name="referrer" content="strict-origin-when-cross-origin">` present, chatbot present), `chatbotCheck`: `{ opened: true, botMsgCount: 2, mentionsContactFallback: true }`, `careersCheck`: `{ rejectedBadScheme: true, alertText: "Please enter a valid http:// or https:// URL." }`, `contactCheck`: `{ validationBlockedInvalidInput: true, honeypotNetworkCallsMade: 0, honeypotSilentlyAccepted: true }`, `mobileCheck`: `{ mobileMenuOpened: true }`, `externalRequestsObserved: []`, `consoleErrors: []`, `pageErrors: []` |

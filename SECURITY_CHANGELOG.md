@@ -5,7 +5,7 @@ Chronological log of dependency remediation and minimal application hardening ca
 ## Summary Metrics
 
 - **Dependency Vulnerabilities (`npm audit`)**: Reduced from **24 vulnerable package entries** (`1` Critical, `17` High, `6` Moderate, `0` Low — **70** leaf advisories) to **2 Moderate entries** (`0` Critical, `0` High, `0` Low — **2** `react-router` / `react-router-dom` advisories requiring a breaking v7 migration).
-- **Application Security Hardening**: **5** code/config findings (`APP-SEC-01`..`05`) resolved with minimal targeted changes; **1** server-header recommendation (`APP-SEC-06`) documented for Hostinger deployment approval.
+- **Application Security Hardening**: **6** code/config/hosting findings (`APP-SEC-01`..`06`) resolved with minimal targeted changes.
 
 ## Changes Applied
 
@@ -42,6 +42,7 @@ Chronological log of dependency remediation and minimal application hardening ca
 - **[src/components/ui/sticky-content-wrapper.tsx](file:///c:/Users/ayush/Downloads/oworks/src/components/ui/sticky-content-wrapper.tsx)**: Added URL protocol allowlisting (`/`, `#`, `http:`, `https:`, `mailto:`, `tel:`) and defaulted `rel` to `"noopener noreferrer"` on `target="_blank"`.
 - **[src/pages/Contact.tsx](file:///c:/Users/ayush/Downloads/oworks/src/pages/Contact.tsx)**: Added `https:` scheme enforcement for `VITE_ENQUIRY_ENDPOINT`, `zod` schema validation & `maxLength` bounds, silent honeypot short-circuiting prior to `fetch`, sanitized `pageUrl` (`origin + pathname`), and non-leaky error logs.
 - **[src/pages/Careers.tsx](file:///c:/Users/ayush/Downloads/oworks/src/pages/Careers.tsx)**: Added `maxLength` field limits and strict `http:`/`https:` scheme validation for portfolio URLs with accessible `role="alert"` error messages.
+- **[public/.htaccess](file:///c:/Users/ayush/Downloads/oworks/public/.htaccess)**: Added Apache `mod_rewrite` SPA fallback and `mod_headers` HTTP security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`).
 
 ### 5. Deliverables & Audit Documentation
 - Added [security-audit-before.json](file:///c:/Users/ayush/Downloads/oworks/security-audit-before.json)
