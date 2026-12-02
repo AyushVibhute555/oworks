@@ -174,32 +174,36 @@ export default function Index() {
               <CreativeHero />
 
               {/* ─── Section 1: Hero Copy ─────────────────────────────── */}
-              <section className="w-full py-24 md:py-40 bg-cream border-b border-divider relative overflow-hidden">
+              <section
+                id="hero-statement"
+                className="w-full pt-24 pb-20 md:py-28 lg:py-36 bg-cream border-b border-divider relative overflow-hidden"
+              >
                 <div className="container-editorial mx-auto">
                   <motion.div
                     variants={staggerContainer}
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, margin: "-40px" }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end relative z-10"
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-y-0 lg:gap-x-8 items-start relative z-10"
                   >
-                    <div className="lg:col-span-8">
-                      <div className="overflow-hidden mb-10">
+                    {/* Headline Block (Mobile 1st, Desktop Top-Left 9 cols) */}
+                    <div className="order-1 lg:col-span-9 lg:mb-16">
+                      <div className="overflow-hidden mb-7 md:mb-9">
                         <motion.span
                           variants={maskRevealVariant}
-                          className="eyebrow block text-ink-light/80 tracking-widest uppercase origin-left"
+                          className="eyebrow block text-ink-light/80 tracking-[0.2em] uppercase origin-left"
                         >
                           Healthcare first communication and experience
                         </motion.span>
                       </div>
 
-                      <h1 className="font-serif text-5xl md:text-7xl lg:text-[6.5rem] text-ink leading-[1] tracking-tight">
-                        <div className="overflow-hidden pb-2">
+                      <h1 className="font-serif text-[clamp(2.6rem,6.4vw,6.4rem)] text-ink leading-[0.98] tracking-[-0.025em]">
+                        <div className="overflow-hidden pb-1 md:pb-2">
                           <motion.div variants={maskRevealVariant} className="origin-left">
                             Healthcare
                           </motion.div>
                         </div>
-                        <div className="overflow-hidden pb-2">
+                        <div className="overflow-hidden pb-1 md:pb-2">
                           <motion.div variants={maskRevealVariant} className="origin-left">
                             communication,
                           </motion.div>
@@ -207,7 +211,7 @@ export default function Index() {
                         <div className="overflow-hidden pb-2">
                           <motion.div variants={maskRevealVariant} className="origin-left">
                             beyond the{" "}
-                            <span className="italic text-ink-light/70 font-light">
+                            <span className="italic text-ink-light/65 font-light">
                               feed.
                             </span>
                           </motion.div>
@@ -215,54 +219,69 @@ export default function Index() {
                       </h1>
                     </div>
 
-                    <div className="lg:col-span-4 flex flex-col justify-end lg:pb-4">
+                    {/* Specification Ledger (Mobile 5th, Desktop Top-Right 3 cols) */}
+                    <motion.div
+                      variants={fadeUpVariant}
+                      className="order-5 lg:order-2 lg:col-span-3 lg:mt-1 border-t border-divider lg:border-ink/20 pt-6 lg:pt-4 flex flex-col lg:items-end lg:text-right gap-1.5"
+                    >
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-ink font-medium">
+                        Bengaluru
+                      </span>
+                      <span className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                        Healthcare work across Karnataka
+                      </span>
+                      <span className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                        Strategy to execution
+                      </span>
+                    </motion.div>
+
+                    {/* Architectural Hairline Divider */}
+                    <motion.div
+                      variants={fadeUpVariant}
+                      className="order-2 lg:order-3 lg:col-span-12 w-full h-px bg-divider lg:mb-14"
+                    />
+
+                    {/* Secondary Scope (Mobile 4th, Desktop Bottom-Left 4 cols) */}
+                    <div className="order-4 lg:col-span-4">
                       <motion.p
                         variants={fadeUpVariant}
-                        className="text-xl md:text-2xl text-ink-light leading-relaxed mb-6"
+                        className="text-base md:text-lg text-ink-muted leading-relaxed max-w-sm"
+                      >
+                        We also work with selected organisations in technology,
+                        education, industry and the built environment.
+                      </motion.p>
+                    </div>
+
+                    {/* Primary Manifesto & CTAs (Mobile 3rd, Desktop Bottom-Right 6 cols with 1-col void) */}
+                    <div className="order-3 lg:order-5 lg:col-span-6 lg:col-start-7 flex flex-col">
+                      <motion.p
+                        variants={fadeUpVariant}
+                        className="text-xl md:text-[1.4rem] lg:text-[1.5rem] text-ink leading-[1.55] font-normal mb-9 md:mb-10"
                       >
                         Oworks works alongside hospitals to plan, create and
                         manage clear, responsible communication across monthly
                         content, films, digital platforms, brand systems,
                         signage and physical experiences.
                       </motion.p>
-                      <motion.p
-                        variants={fadeUpVariant}
-                        className="text-lg text-ink-muted leading-relaxed mb-10"
-                      >
-                        We also work with selected organisations in technology,
-                        education, industry and the built environment.
-                      </motion.p>
 
                       <motion.div
                         variants={fadeUpVariant}
-                        className="w-full h-[1px] bg-divider mb-8"
-                      />
-
-                      <motion.div
-                        variants={fadeUpVariant}
-                        className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-start xl:items-center"
+                        className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8"
                       >
                         <Link
                           to="/work"
-                          className="btn-primary group relative overflow-hidden shrink-0"
+                          className="inline-flex items-center justify-center rounded-full bg-ink text-cream px-8 py-4 text-sm font-medium tracking-wide transition-all duration-300 hover:bg-ink/85 hover:-translate-y-0.5 shadow-sm w-fit shrink-0"
                         >
-                          <span className="relative z-10">Explore our healthcare work</span>
+                          <span>Explore our healthcare work</span>
                         </Link>
                         <Link
                           to="/contact"
-                          className="text-ink hover:text-ink-light transition-all duration-300 font-medium flex items-center gap-2 group"
+                          className="text-ink hover:text-ink-light transition-all duration-300 font-medium inline-flex items-center gap-2 group w-fit"
                         >
-                          Start a conversation
+                          <span className="editorial-link pb-0.5">Start a conversation</span>
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </motion.div>
-
-                      <motion.p
-                        variants={fadeUpVariant}
-                        className="text-xs text-ink-muted mt-12 uppercase tracking-widest font-medium"
-                      >
-                        Bengaluru | Healthcare work across Karnataka | Strategy to execution
-                      </motion.p>
                     </div>
                   </motion.div>
                 </div>
