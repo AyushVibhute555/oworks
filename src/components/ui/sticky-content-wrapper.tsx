@@ -1,10 +1,14 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+}
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function prefersReducedMotion() {
     if (typeof window === "undefined") return false;
@@ -164,81 +168,82 @@ export default function StickyContentWrapper({
     const contentRefsRef = useRef<(HTMLDivElement | null)[]>([]);
     const imageRefsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         if (!containerRef.current || !stickyRef.current || !items.length) return;
 
         const reducedMotion = prefersReducedMotion();
         const contents = contentRefsRef.current;
         const images = imageRefsRef.current;
 
-        contents.forEach((content, index) => {
-            gsap.set(content, {
-                autoAlpha: index === 0 ? 1 : 0,
-                yPercent: index === 0 ? 0 : contentEnterYPercent,
-                zIndex: items.length - index,
+        const ctx = gsap.context(() => {
+            contents.forEach((content, index) => {
+                gsap.set(content, {
+                    autoAlpha: index === 0 ? 1 : 0,
+                    yPercent: index === 0 ? 0 : contentEnterYPercent,
+                    zIndex: items.length - index,
+                });
             });
-        });
 
-        images.forEach((image, index) => {
-            gsap.set(image, {
-                autoAlpha: reducedMotion ? (index === 0 ? 1 : 0) : 1,
-                zIndex: items.length - index,
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: reducedMotion ? 1 : enableImageScaleFlow ? (index === 0 ? activeImageScale : initialImageScale) : 1,
-                transformOrigin: "center center",
+            images.forEach((image, index) => {
+                gsap.set(image, {
+                    autoAlpha: reducedMotion ? (index === 0 ? 1 : 0) : 1,
+                    zIndex: items.length - index,
+                    clipPath: "inset(0% 0% 0% 0%)",
+                    scale: reducedMotion ? 1 : enableImageScaleFlow ? (index === 0 ? activeImageScale : initialImageScale) : 1,
+                    transformOrigin: "center center",
+                });
             });
-        });
 
-        const totalTimelineDuration = items.length > 1
-            ? ((items.length - 2) * stepGap) + contentTransitionDuration + contentDelay
-            : 1;
+            const totalTimelineDuration = items.length > 1
+                ? ((items.length - 2) * stepGap) + contentTransitionDuration + contentDelay
+                : 1;
 
-        const snapValues = items.length > 1 ? Array.from({ length: items.length }, (_, index) => index / (items.length - 1)) : [0];
+            const snapValues = items.length > 1 ? Array.from({ length: items.length }, (_, index) => index / (items.length - 1)) : [0];
 
-        const timeline = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1,
-                snap: (items.length > 1 ? {
-                    snapTo: snapValues,
-                    duration: { min: 0.2, max: 0.5 },
-                    ease: "power2.inOut",
-                    delay: 0,
-                    inertia: false,
-                } : false) as any,
-            },
-        });
+            const timeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1,
+                    snap: (items.length > 1 ? {
+                        snapTo: snapValues,
+                        duration: { min: 0.2, max: 0.5 },
+                        ease: "power2.inOut",
+                        delay: 0,
+                        inertia: false,
+                    } : false) as unknown as gsap.SnapVars,
+                },
+            });
 
-        items.forEach((_, index) => {
-            if (index === items.length - 1) return;
+            items.forEach((_, index) => {
+                if (index === items.length - 1) return;
 
-            const currentContent = contents[index];
-            const nextContent = contents[index + 1];
-            const currentImage = images[index];
-            const nextImage = images[index + 1];
-            const stepStart = index * stepGap;
-            const nextContentStart = stepStart + contentTransitionDuration + contentDelay;
+                const currentContent = contents[index];
+                const nextContent = contents[index + 1];
+                const currentImage = images[index];
+                const nextImage = images[index + 1];
+                const stepStart = index * stepGap;
+                const nextContentStart = stepStart + contentTransitionDuration + contentDelay;
 
-            timeline
-                .to(currentContent, { autoAlpha: 0, yPercent: contentExitYPercent, duration: contentTransitionDuration, ease: "power2.inOut" }, stepStart)
-                .fromTo(nextContent, { autoAlpha: 0, yPercent: contentEnterYPercent }, { autoAlpha: 1, yPercent: 0, duration: contentTransitionDuration, ease: "power2.inOut" }, nextContentStart)
-                .to(currentImage, reducedMotion ? { autoAlpha: 0, duration: stepGap, ease: "none" } : { clipPath: "inset(0% 0% 100% 0%)", scale: enableImageScaleFlow ? exitImageScale : 1, duration: stepGap, ease: "none" }, stepStart);
+                timeline
+                    .to(currentContent, { autoAlpha: 0, yPercent: contentExitYPercent, duration: contentTransitionDuration, ease: "power2.inOut" }, stepStart)
+                    .fromTo(nextContent, { autoAlpha: 0, yPercent: contentEnterYPercent }, { autoAlpha: 1, yPercent: 0, duration: contentTransitionDuration, ease: "power2.inOut" }, nextContentStart)
+                    .to(currentImage, reducedMotion ? { autoAlpha: 0, duration: stepGap, ease: "none" } : { clipPath: "inset(0% 0% 100% 0%)", scale: enableImageScaleFlow ? exitImageScale : 1, duration: stepGap, ease: "none" }, stepStart);
 
-            if (reducedMotion) {
-                timeline.to(nextImage, { autoAlpha: 1, duration: stepGap, ease: "none" }, stepStart);
-            } else if (enableImageScaleFlow) {
-                timeline.to(nextImage, { scale: activeImageScale, duration: stepGap, ease: "none" }, stepStart);
-            }
-        });
+                if (reducedMotion) {
+                    timeline.to(nextImage, { autoAlpha: 1, duration: stepGap, ease: "none" }, stepStart);
+                } else if (enableImageScaleFlow) {
+                    timeline.to(nextImage, { scale: activeImageScale, duration: stepGap, ease: "none" }, stepStart);
+                }
+            });
 
-        timeline.duration(totalTimelineDuration);
-        ScrollTrigger.refresh();
+            timeline.duration(totalTimelineDuration);
+            ScrollTrigger.refresh();
+        }, containerRef);
 
         return () => {
-            timeline.kill();
-            ScrollTrigger.getAll().forEach(t => t.kill());
+            ctx.revert();
         };
     }, [items, contentEnterYPercent, contentExitYPercent, contentTransitionDuration, contentDelay, stepGap, enableImageScaleFlow, initialImageScale, activeImageScale, exitImageScale]);
 
