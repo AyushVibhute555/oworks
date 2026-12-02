@@ -404,13 +404,20 @@ export default function Index() {
                           className="group block"
                         >
                           <div className="aspect-[4/5] bg-cream mb-6 overflow-hidden relative border border-divider">
-                            <motion.img
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.6, ease: "easeOut" }}
-                              src={work.img}
-                              alt={work.client}
-                              className="w-full h-full object-cover"
-                            />
+                            <picture className="contents">
+                              <source srcSet="/placeholder.webp" type="image/webp" />
+                              <motion.img
+                                whileHover={{ scale: 1.05 }}
+                                transition={{ duration: 0.6, ease: "easeOut" }}
+                                src={work.img}
+                                alt={work.client}
+                                width={1200}
+                                height={1200}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
+                              />
+                            </picture>
                             <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500" />
                           </div>
                           <div className="overflow-hidden">
