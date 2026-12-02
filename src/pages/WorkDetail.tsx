@@ -2,6 +2,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, Calendar, Activity, Sparkles, Image as ImageIcon } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { CASE_STUDIES, getCaseStudy } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { getWorkSeo } from "@/seo/seo.config";
@@ -49,9 +50,10 @@ export default function WorkDetail() {
               {/* Client Logo & Tag */}
               <div className="flex items-center gap-4 mb-8">
                 <div className="bg-white p-3 md:p-4 rounded border border-divider shadow-sm inline-flex items-center justify-center">
-                  <img
-                    src={encodeURI(study.logo)}
+                  <OptimizedImage
+                    src={study.logo}
                     alt={`${study.client} logo`}
+                    loading="eager"
                     className="h-8 md:h-10 w-auto max-w-[140px] md:max-w-[180px] object-contain"
                   />
                 </div>
@@ -100,9 +102,10 @@ export default function WorkDetail() {
         <div className="container-editorial">
           <ScrollReveal>
             <div className="relative aspect-[16/9] md:aspect-[21/9] bg-neutral-900 overflow-hidden border border-divider group">
-              <img
+              <OptimizedImage
                 src={study.heroImage}
                 alt={`${study.client} case study hero`}
+                loading="eager"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-editorial group-hover:scale-102"
               />
               <div className="absolute bottom-4 right-4 bg-ink/80 text-cream text-xs px-3 py-1.5 rounded backdrop-blur-sm flex items-center gap-2">
@@ -256,7 +259,7 @@ export default function WorkDetail() {
               <ScrollReveal key={idx} delay={idx * 100}>
                 <div className="bg-white border border-divider overflow-hidden group flex flex-col h-full">
                   <div className="aspect-[4/3] bg-neutral-900 relative overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={img.url}
                       alt={img.caption}
                       className="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"

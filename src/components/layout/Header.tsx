@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { SlideTabs } from "@/components/ui/slide-tabs";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 
@@ -66,9 +67,11 @@ export function Header() {
             aria-label="Oworks home"
             className="transition-opacity duration-500 relative z-20 hover:opacity-80"
           >
-            <img
-              src={isScrolled ? "/Oworks_Black_Logo.png" : "/Oworks_Black_Logo.png"}
+            <OptimizedImage
+              src="/Oworks_Black_Logo.png"
               alt="Oworks"
+              loading="eager"
+              decoding="sync"
               className={cn(
                 "h-8 md:h-10 w-auto object-contain transition-all duration-300",
                 isHomeHeroTop &&
@@ -131,7 +134,7 @@ export function Header() {
               className="transition-opacity duration-300 hover:opacity-80"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <img src="/Oworks_Black.png" alt="Oworks" className="h-8 w-auto object-contain" />
+              <OptimizedImage src="/Oworks_Black.png" alt="Oworks" className="h-8 w-auto object-contain" />
             </Link>
             <button
               onClick={() => setIsMobileMenuOpen(false)}

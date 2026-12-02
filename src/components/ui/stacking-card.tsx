@@ -1,10 +1,10 @@
 'use client';
 
-import { ReactLenis } from 'lenis/react';
-import { useTransform, motion, useScroll, type MotionValue } from 'motion/react';
+import { useTransform, motion, useScroll, type MotionValue } from 'framer-motion';
 import { useRef, forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { OptimizedImage } from '@/components/shared/OptimizedImage';
 import { cn } from '@/lib/utils';
 
 export interface ProjectData {
@@ -169,7 +169,7 @@ export const Card = ({
             className="w-full h-full relative"
             style={{ scale: imageScale }}
           >
-            <img
+            <OptimizedImage
               src={imageUrl}
               alt={title}
               className="absolute inset-0 w-full h-full object-cover"

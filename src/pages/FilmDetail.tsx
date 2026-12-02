@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, PlayCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { Seo } from "@/components/seo/Seo";
 import { NOINDEX_ROBOTS, fitDescription } from "@/seo/seo.config";
 
@@ -53,9 +54,10 @@ export default function FilmDetail() {
           
           <ScrollReveal>
             <div className="aspect-video bg-black relative w-full mb-12 group cursor-pointer border border-white/10">
-              <img 
+              <OptimizedImage 
                 src="/placeholder.jpg" 
                 alt={film.title} 
+                loading="eager"
                 className="w-full h-full object-cover opacity-60 transition-opacity duration-500 group-hover:opacity-40" 
               />
               <div className="absolute inset-0 flex items-center justify-center">

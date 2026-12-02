@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 
 export interface ClientLogo {
   name: string;
@@ -122,8 +123,8 @@ export const ClientMarquee: React.FC<ClientMarqueeProps> = ({
               title={`View ${client.name} case study`}
               className="w-[150px] sm:w-[175px] md:w-[195px] h-[60px] sm:h-[68px] md:h-[74px] flex items-center justify-center transition-all duration-300 group-hover:scale-105"
             >
-              <img
-                src={encodeURI(client.src)}
+              <OptimizedImage
+                src={client.src}
                 alt={`${client.name} logo`}
                 loading="lazy"
                 className={`w-auto object-contain opacity-90 transition-all duration-300 ease-editorial group-hover:opacity-100 ${client.sizeClass}`}

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 
 const navLinks = [
   { name: "Work", path: "/work" },
@@ -36,7 +37,7 @@ export function Footer() {
               aria-label="Oworks home"
               className="transition-opacity duration-300 hover:opacity-70 inline-block mb-4"
             >
-              <img src="/Oworks_Black.png" alt="Oworks" className="h-10 md:h-50 w-auto object-contain" />
+              <OptimizedImage src="/Oworks_Black.png" alt="Oworks" className="h-10 md:h-50 w-auto object-contain" />
             </Link>
             <p className="text-base text-ink-light font-serif mb-4">
               Oworks Marketing Tech Pvt Ltd

@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ShieldCheck, FileCheck, Users, Stethoscope, Video, Globe, Compass, Sparkles } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { CASE_STUDIES } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
@@ -218,7 +219,7 @@ export default function Partnerships() {
               <ScrollReveal key={i} delay={i * 120}>
                 <Link to={`/work/${work.slug}`} className="group block">
                   <div className="aspect-[4/3] bg-cream mb-6 overflow-hidden border border-divider">
-                    <img
+                    <OptimizedImage
                       src={work.cardImage}
                       alt={work.client}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

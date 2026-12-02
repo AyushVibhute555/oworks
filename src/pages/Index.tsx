@@ -1,12 +1,15 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ReactLenis } from "lenis/react";
+import { ReactLenis, type LenisRef } from "lenis/react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
 import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
 import { Seo } from "@/components/seo/Seo";
@@ -119,6 +122,27 @@ const serviceItems = [
 // ─── Page ────────────────────────────────────────────────────────────
 export default function Index() {
   const containerRef = useRef(null);
+  const lenisRef = useRef<LenisRef>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const update = (time: number) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+
+    const lenis = lenisRef.current?.lenis;
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+
+    return () => {
+      gsap.ticker.remove(update);
+      lenis?.off("scroll", ScrollTrigger.update);
+    };
+  }, []);
 
   return (
     <>
@@ -135,11 +159,13 @@ export default function Index() {
 
       <div className="w-full overflow-x-clip">
         <ReactLenis
+          ref={lenisRef}
           root
           options={{
             lerp: 0.05,
             wheelMultiplier: 0.8,
             smoothWheel: true,
+            autoRaf: false,
             prevent: (node) => !!node.closest(".rcb-chat-window"),
           }}
         >
@@ -496,13 +522,20 @@ export default function Index() {
                       transition={{ duration: 1 }}
                     >
                       <div className="aspect-[4/5] md:aspect-video bg-neutral-900 relative group cursor-pointer overflow-hidden border border-white/10 shadow-2xl">
-                        <motion.img
-                          whileHover={{ scale: 1.05 }}
-                          transition={{ duration: 0.8 }}
-                          src="/placeholder.jpg"
-                          alt="Hospital process film poster"
-                          className="w-full h-full object-cover opacity-80"
-                        />
+                        <picture className="contents">
+                          <source srcSet="/placeholder.webp" type="image/webp" />
+                          <motion.img
+                            whileHover={{ scale: 1.05 }}
+                            transition={{ duration: 0.8 }}
+                            src="/placeholder.jpg"
+                            alt="Hospital process film poster"
+                            width={1200}
+                            height={1200}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover opacity-80"
+                          />
+                        </picture>
                         <div className="absolute inset-0 flex items-center justify-center bg-ink/20 group-hover:bg-ink/40 transition-colors duration-500">
                           <PlayCircle
                             className="w-24 h-24 text-white opacity-90 group-hover:opacity-100 transition-all group-hover:scale-110 duration-500"
@@ -660,9 +693,10 @@ export default function Index() {
                         transition={{ duration: 1.2 }}
                         className="absolute inset-0 w-full h-[120%] -z-10 hidden lg:block"
                       >
-                        <img
+                        <OptimizedImage
                           src="/placeholder.jpg"
                           alt="Process abstract"
+                          loading="lazy"
                           className="w-full h-full object-cover opacity-[0.03] grayscale"
                         />
                       </motion.div>

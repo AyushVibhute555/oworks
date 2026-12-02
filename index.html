@@ -12,18 +12,41 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <!-- Google Tag Manager / Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVXK57G5"></script>
-  <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+  <!-- Google Tag Manager / Google Analytics (loaded after load/idle for Core Web Vitals) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    (function () {
+      var loaded = false;
+      function loadGtm() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KVXK57G5';
+        document.head.appendChild(s);
+      }
+      function scheduleGtm() {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadGtm, { timeout: 2500 });
+        } else {
+          setTimeout(loadGtm, 1200);
+        }
+      }
+      if (document.readyState === 'complete') {
+        scheduleGtm();
+      } else {
+        window.addEventListener('load', scheduleGtm, { once: true });
+      }
+    })();
+  </script>
 
-  <!-- Brand font — Bona Nova (free, closest match to Artifex CF) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet">
-  <!-- Preload so canvas ink-measurement sees the real face on first mount -->
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap">
+  <!-- Brand font — self-hosted Bona Nova (free, closest match to Artifex CF) -->
+  <link rel="preload" as="font" href="/fonts/bona-nova-400.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/fonts/bona-nova-700.woff2" type="font/woff2" crossorigin />
 </head>
 
 <body>

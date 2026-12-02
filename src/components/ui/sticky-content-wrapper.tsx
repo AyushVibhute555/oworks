@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
@@ -288,12 +289,12 @@ export default function StickyContentWrapper({
                                 ref={(element) => { imageRefsRef.current[index] = element; }}
                                 className={`absolute inset-0 h-full w-full opacity-0 ${imageClassName}`}
                             >
-                                <img
+                                <OptimizedImage
                                     src={item.image}
                                     alt={item.alt || item.imageAlt || `sticky-image-${index + 1}`}
                                     className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                    width={item.width || 1080}
-                                    height={item.height || 1080}
+                                    width={item.width}
+                                    height={item.height}
                                 />
                             </div>
                         ))}

@@ -38,6 +38,15 @@ export function Seo({
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+      {path === "/" && (
+        <link
+          rel="preload"
+          as="image"
+          href="/hero-poster.webp"
+          type="image/webp"
+          {...({ fetchpriority: "high" } as Record<string, string>)}
+        />
+      )}
 
       {/* Open Graph */}
       <meta property="og:type" content={ogType} />

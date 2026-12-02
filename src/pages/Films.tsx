@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getInnerPageSchema } from "@/seo/schema";
@@ -151,7 +152,7 @@ export default function Films() {
               <ScrollReveal key={i} delay={i * 100}>
                 <Link to={`/films/${film.slug}`} className="group block">
                   <div className="aspect-video bg-neutral-900 relative mb-6 overflow-hidden border border-white/10 shadow-2xl">
-                    <img 
+                    <OptimizedImage 
                       src="/placeholder.jpg" 
                       alt={film.title} 
                       className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-1000" 

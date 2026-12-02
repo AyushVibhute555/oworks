@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
@@ -68,7 +69,7 @@ export default function Insights() {
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="flex flex-col h-full border border-divider bg-cream-dark/30 hover:bg-cream-dark transition-colors">
                   <div className="aspect-[16/10] bg-cream overflow-hidden border-b border-divider">
-                    <img
+                    <OptimizedImage
                       src={article.image}
                       alt={article.title}
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"

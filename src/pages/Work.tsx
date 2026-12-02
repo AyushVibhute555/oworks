@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { CASE_STUDIES } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
@@ -93,7 +94,7 @@ export default function Work() {
               <ScrollReveal key={study.slug} delay={(index % 3) * 100}>
                 <Link to={`/work/${study.slug}`} className="group flex flex-col h-full block">
                   <div className="aspect-[16/11] bg-cream mb-6 overflow-hidden border border-divider relative">
-                    <img 
+                    <OptimizedImage 
                       src={study.cardImage} 
                       alt={study.client} 
                       className="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" 
@@ -102,8 +103,8 @@ export default function Work() {
                     
                     {/* Client logo floating badge */}
                     <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded shadow-sm border border-divider/60 flex items-center justify-center">
-                      <img 
-                        src={encodeURI(study.logo)} 
+                      <OptimizedImage 
+                        src={study.logo} 
                         alt={`${study.client} logo`}
                         className="h-6 w-auto max-w-[90px] object-contain" 
                       />

@@ -92,9 +92,13 @@ export default function CreativeHero() {
           loop
           muted={isMuted}
           playsInline
+          preload="metadata"
+          poster="/hero-poster.webp"
           className="w-full h-full object-contain md:landscape:object-cover lg:object-cover"
-          src="/Oworks Portfolio_SV.mp4"
-        />
+        >
+          <source src="/oworks-showreel.webm" type="video/webm" />
+          <source src="/oworks-showreel.mp4" type="video/mp4" />
+        </video>
 
         {/* Sound Toggle Button — small, bottom-left corner of the video */}
         <button

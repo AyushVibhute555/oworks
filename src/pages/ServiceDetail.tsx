@@ -2,6 +2,7 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, HelpCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { services } from "@/data/services";
 import { Seo } from "@/components/seo/Seo";
 import { getServiceSeo } from "@/seo/seo.config";
@@ -164,7 +165,7 @@ export default function ServiceDetail() {
               <ScrollReveal delay={200}>
                 <div className="lg:sticky lg:top-32">
                   <div className="aspect-[4/5] bg-cream overflow-hidden border border-divider">
-                    <img
+                    <OptimizedImage
                       src="/placeholder.jpg"
                       alt={`${service.name} execution example`}
                       className="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 transition-all duration-1000"
