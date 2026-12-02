@@ -11,6 +11,7 @@ import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getHomeSchema } from "@/seo/schema";
 
 // ─── Animation Variants ──────────────────────────────────────────────
 const staggerContainer = {
@@ -121,7 +122,7 @@ export default function Index() {
 
   return (
     <>
-      <Seo {...STATIC_PAGE_SEO["/"]} />
+      <Seo {...STATIC_PAGE_SEO["/"]} jsonLd={getHomeSchema()} />
       <style>{`
         html, body {
           overflow-x: clip;
@@ -347,16 +348,19 @@ export default function Index() {
                     {[
                       {
                         client: "Shree Aaraike",
+                        slug: "shree-aaraike",
                         title: "Building a consistent launch identity.",
                         img: "/placeholder.jpg",
                       },
                       {
                         client: "Sadbhava",
+                        slug: "sadbhava",
                         title: "Connecting the brand across hospital touchpoints.",
                         img: "/placeholder.jpg",
                       },
                       {
                         client: "Adarsh",
+                        slug: "adarsh-hospital",
                         title: "Making specialty communication clear.",
                         img: "/placeholder.jpg",
                       },
@@ -370,7 +374,7 @@ export default function Index() {
                         className={i === 1 ? "md:mt-24" : ""}
                       >
                         <Link
-                          to={`/work/${work.client.toLowerCase().replace(" ", "-")}`}
+                          to={`/work/${work.slug}`}
                           className="group block"
                         >
                           <div className="aspect-[4/5] bg-cream mb-6 overflow-hidden relative border border-divider">
@@ -554,8 +558,8 @@ export default function Index() {
                     ].map((phase, i) => (
                       <motion.div variants={fadeUpVariant} key={i}>
                         <div className="h-full flex flex-col p-8 bg-white border border-divider">
-                          <span className="font-serif text-3xl text-ink/20 italic mb-4">{phase.step}</span>
-                          <h4 className="font-serif text-2xl text-ink mb-3">{phase.title}</h4>
+                          <span aria-hidden="true" className="font-serif text-3xl text-ink/20 italic mb-4">{phase.step}</span>
+                          <h3 className="font-serif text-2xl text-ink mb-3">{phase.title}</h3>
                           <p className="text-base text-ink-light leading-relaxed">{phase.desc}</p>
                         </div>
                       </motion.div>
@@ -624,13 +628,13 @@ export default function Index() {
                             key={i}
                             className="flex gap-8 group"
                           >
-                            <div className="text-ink/20 font-serif text-4xl md:text-5xl italic transition-colors duration-500 group-hover:text-ink">
+                            <div aria-hidden="true" className="text-ink/20 font-serif text-4xl md:text-5xl italic transition-colors duration-500 group-hover:text-ink">
                               0{i + 1}
                             </div>
                             <div>
-                              <h4 className="font-serif text-2xl md:text-3xl text-ink mb-3">
+                              <h3 className="font-serif text-2xl md:text-3xl text-ink mb-3">
                                 {item.step}
-                              </h4>
+                              </h3>
                               <p className="text-lg md:text-xl text-ink-light leading-relaxed">
                                 {item.desc}
                               </p>

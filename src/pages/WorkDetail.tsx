@@ -5,6 +5,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES, getCaseStudy } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { getWorkSeo } from "@/seo/seo.config";
+import { getWorkDetailSchema } from "@/seo/schema";
 
 export default function WorkDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -18,7 +19,7 @@ export default function WorkDetail() {
 
   return (
     <Layout>
-      <Seo {...getWorkSeo(study)} />
+      <Seo {...getWorkSeo(study)} jsonLd={getWorkDetailSchema(study)} />
       {/* Back Link & Breadcrumbs */}
       <section className="pt-32 pb-8 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -217,7 +218,7 @@ export default function WorkDetail() {
                 {/* Direct Action Box */}
                 <ScrollReveal delay={200}>
                   <div className="p-8 bg-ink text-cream">
-                    <h4 className="font-serif text-2xl mb-3">Discuss a similar brief</h4>
+                    <h3 className="font-serif text-2xl mb-3">Discuss a similar brief</h3>
                     <p className="text-sm text-cream-dark opacity-80 mb-6 leading-relaxed">
                       Facing a similar launch or communication priority for your hospital? We can prepare an initial scope and roadmap.
                     </p>

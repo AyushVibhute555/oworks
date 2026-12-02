@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
 import { Seo } from "@/components/seo/Seo";
 import { NOINDEX_ROBOTS, STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getContactPageSchema } from "@/seo/schema";
 
 // Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
 const RAW_ENQUIRY_ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined)?.trim() || "";
@@ -153,6 +154,7 @@ export default function Contact() {
       <Seo
         {...STATIC_PAGE_SEO["/contact"]}
         robots={isSuccess ? NOINDEX_ROBOTS : STATIC_PAGE_SEO["/contact"].robots}
+        jsonLd={getContactPageSchema()}
       />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
@@ -231,10 +233,11 @@ export default function Contact() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                            <label htmlFor="contact-name" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                               Your Name <span className="text-red-500">*</span>
                             </label>
                             <input
+                              id="contact-name"
                               type="text"
                               name="name"
                               value={formData.name}
@@ -246,10 +249,11 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                            <label htmlFor="contact-email" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                               Email Address <span className="text-red-500">*</span>
                             </label>
                             <input
+                              id="contact-email"
                               type="email"
                               name="email"
                               value={formData.email}
@@ -264,10 +268,11 @@ export default function Contact() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                            <label htmlFor="contact-organisation" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                               Organisation / Hospital <span className="text-red-500">*</span>
                             </label>
                             <input
+                              id="contact-organisation"
                               type="text"
                               name="organisation"
                               value={formData.organisation}
@@ -279,10 +284,11 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                            <label htmlFor="contact-enquiry-type" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                               Enquiry Type <span className="text-red-500">*</span>
                             </label>
                             <select
+                              id="contact-enquiry-type"
                               name="enquiryType"
                               value={formData.enquiryType}
                               onChange={handleChange}
@@ -298,10 +304,11 @@ export default function Contact() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                          <label htmlFor="contact-description" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                             Short Project Description <span className="text-red-500">*</span>
                           </label>
                           <textarea
+                            id="contact-description"
                             name="description"
                             value={formData.description}
                             onChange={handleChange}
@@ -322,8 +329,9 @@ export default function Contact() {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Phone</label>
+                            <label htmlFor="contact-phone" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Phone</label>
                             <input
+                              id="contact-phone"
                               type="tel"
                               name="phone"
                               value={formData.phone}
@@ -334,8 +342,9 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Location</label>
+                            <label htmlFor="contact-location" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Location</label>
                             <input
+                              id="contact-location"
                               type="text"
                               name="location"
                               value={formData.location}
@@ -346,8 +355,9 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Your Role</label>
+                            <label htmlFor="contact-role" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Your Role</label>
                             <input
+                              id="contact-role"
                               type="text"
                               name="role"
                               value={formData.role}
@@ -361,8 +371,9 @@ export default function Contact() {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Desired Timing</label>
+                            <label htmlFor="contact-timing" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Desired Timing</label>
                             <input
+                              id="contact-timing"
                               type="text"
                               name="desiredTiming"
                               value={formData.desiredTiming}
@@ -373,8 +384,9 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Indicative Investment</label>
+                            <label htmlFor="contact-investment" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">Indicative Investment</label>
                             <input
+                              id="contact-investment"
                               type="text"
                               name="indicativeInvestment"
                               value={formData.indicativeInvestment}
@@ -385,8 +397,9 @@ export default function Contact() {
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">How you heard of Oworks</label>
+                            <label htmlFor="contact-referral" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">How you heard of Oworks</label>
                             <input
+                              id="contact-referral"
                               type="text"
                               name="referral"
                               value={formData.referral}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
@@ -100,25 +101,42 @@ const renderStickyContent = (item: StickyContentItem) => {
             )}
 
             {link?.href && (
-                <a
-                    href={link.href}
-                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-                        if (link.href === "#") e.preventDefault();
-                    }}
-                    className={`group mt-6 inline-flex w-fit items-center gap-2 text-lg font-medium leading-tight no-underline hover:text-ink-light transition-colors ${link.className || ""}`}
-                    target={link.target}
-                    rel={link.rel || (link.target === "_blank" ? "noopener noreferrer" : undefined)}
-                >
-                    <span>{link.text || link.label || "Learn more"}</span>
-                    <svg
-                        className="h-5 w-5 flex-none transition-transform duration-300 group-hover:translate-x-1"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
+                link.href.startsWith("/") && !link.target ? (
+                    <Link
+                        to={link.href}
+                        className={`group mt-6 inline-flex w-fit items-center gap-2 text-lg font-medium leading-tight no-underline hover:text-ink-light transition-colors ${link.className || ""}`}
                     >
-                        <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </a>
+                        <span>{link.text || link.label || "Learn more"}</span>
+                        <svg
+                            className="h-5 w-5 flex-none transition-transform duration-300 group-hover:translate-x-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </Link>
+                ) : (
+                    <a
+                        href={link.href}
+                        onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                            if (link.href === "#") e.preventDefault();
+                        }}
+                        className={`group mt-6 inline-flex w-fit items-center gap-2 text-lg font-medium leading-tight no-underline hover:text-ink-light transition-colors ${link.className || ""}`}
+                        target={link.target}
+                        rel={link.rel || (link.target === "_blank" ? "noopener noreferrer" : undefined)}
+                    >
+                        <span>{link.text || link.label || "Learn more"}</span>
+                        <svg
+                            className="h-5 w-5 flex-none transition-transform duration-300 group-hover:translate-x-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </a>
+                )
             )}
         </div>
     );

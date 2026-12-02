@@ -4,6 +4,12 @@ import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getInnerPageSchema } from "@/seo/schema";
+
+const filmsSchema = getInnerPageSchema([
+  { name: "Home", path: "/" },
+  { name: "Films & Documentaries", path: "/films" },
+]);
 
 const whatWeMake = [
   { title: "Institutional documentaries", desc: "In-depth films capturing the founding vision, operational scale and societal impact of organisations." },
@@ -27,7 +33,7 @@ const processSteps = [
 export default function Films() {
   return (
     <Layout>
-      <Seo {...STATIC_PAGE_SEO["/films"]} />
+      <Seo {...STATIC_PAGE_SEO["/films"]} jsonLd={filmsSchema} />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -109,9 +115,9 @@ export default function Films() {
             {processSteps.map((step, i) => (
               <ScrollReveal key={i} delay={i * 80}>
                 <div className="p-8 bg-white border border-divider h-full flex flex-col justify-between">
-                  <span className="font-serif text-3xl text-ink/25 italic mb-4">{step.step}</span>
+                  <span aria-hidden="true" className="font-serif text-3xl text-ink/25 italic mb-4">{step.step}</span>
                   <div>
-                    <h4 className="font-serif text-xl text-ink mb-2">{step.title}</h4>
+                    <h3 className="font-serif text-xl text-ink mb-2">{step.title}</h3>
                     <p className="text-sm text-ink-light leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
@@ -138,12 +144,12 @@ export default function Films() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { title: "Institutional Process Story", client: "Sadbhava Hospital", audience: "Patients & Public", duration: "03:15", role: "Research, Scripting & Direction" },
-              { title: "Doctor-Led Specialty Film", client: "Adarsh Urology", audience: "Specialist Patients", duration: "02:40", role: "Filming, Edit & Motion" },
-              { title: "Hospital Launch Documentary", client: "Shree Aaraike Hospital", audience: "Regional Community", duration: "04:20", role: "Full Production & Delivery" }
+              { slug: "hospital-process-story", title: "Institutional Process Story", client: "Sadbhava Hospital", audience: "Patients & Public", duration: "03:15", role: "Research, Scripting & Direction" },
+              { slug: "doctor-education", title: "Doctor-Led Specialty Film", client: "Adarsh Urology", audience: "Specialist Patients", duration: "02:40", role: "Filming, Edit & Motion" },
+              { slug: "launch-film", title: "Hospital Launch Documentary", client: "Shree Aaraike Hospital", audience: "Regional Community", duration: "04:20", role: "Full Production & Delivery" }
             ].map((film, i) => (
               <ScrollReveal key={i} delay={i * 100}>
-                <Link to={`/films/${film.title.toLowerCase().replace(/ /g, '-')}`} className="group block">
+                <Link to={`/films/${film.slug}`} className="group block">
                   <div className="aspect-video bg-neutral-900 relative mb-6 overflow-hidden border border-white/10 shadow-2xl">
                     <img 
                       src="/placeholder.jpg" 

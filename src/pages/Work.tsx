@@ -6,6 +6,12 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getInnerPageSchema } from "@/seo/schema";
+
+const workIndexSchema = getInnerPageSchema([
+  { name: "Home", path: "/" },
+  { name: "Work", path: "/work" },
+]);
 
 export default function Work() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
@@ -40,7 +46,7 @@ export default function Work() {
 
   return (
     <Layout>
-      <Seo {...STATIC_PAGE_SEO["/work"]} />
+      <Seo {...STATIC_PAGE_SEO["/work"]} jsonLd={workIndexSchema} />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -114,9 +120,9 @@ export default function Work() {
                       <span>{study.location.split(',')[0]}</span>
                     </div>
 
-                    <h3 className="font-serif text-2xl md:text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors line-clamp-1">
+                    <h2 className="font-serif text-2xl md:text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors line-clamp-1">
                       {study.client}
-                    </h3>
+                    </h2>
                     
                     <p className="text-ink-light line-clamp-2 leading-relaxed mb-6 flex-grow">
                       {study.description}

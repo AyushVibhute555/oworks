@@ -5,6 +5,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { services } from "@/data/services";
 import { Seo } from "@/components/seo/Seo";
 import { getServiceSeo } from "@/seo/seo.config";
+import { getServiceDetailSchema } from "@/seo/schema";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -20,7 +21,7 @@ export default function ServiceDetail() {
 
   return (
     <Layout>
-      <Seo {...getServiceSeo(service)} />
+      <Seo {...getServiceSeo(service)} jsonLd={getServiceDetailSchema(service)} />
       {/* Hero Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark">
         <div className="container-editorial">

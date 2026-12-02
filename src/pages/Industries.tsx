@@ -4,6 +4,12 @@ import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getInnerPageSchema } from "@/seo/schema";
+
+const industriesSchema = getInnerPageSchema([
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+]);
 
 const industriesList = [
   {
@@ -46,7 +52,7 @@ const industriesList = [
 export default function Industries() {
   return (
     <Layout>
-      <Seo {...STATIC_PAGE_SEO["/industries"]} />
+      <Seo {...STATIC_PAGE_SEO["/industries"]} jsonLd={industriesSchema} />
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

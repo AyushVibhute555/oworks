@@ -3,6 +3,7 @@
 import { ReactLenis } from 'lenis/react';
 import { useTransform, motion, useScroll, type MotionValue } from 'motion/react';
 import { useRef, forwardRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -113,6 +114,7 @@ export const Card = ({
           <div>
             {number && (
               <span
+                aria-hidden="true"
                 className="font-serif italic text-4xl sm:text-5xl md:text-6xl lg:text-7xl block mb-2 font-normal opacity-25 select-none tracking-tight"
                 style={{ color: effectiveTextColor }}
               >
@@ -139,14 +141,25 @@ export const Card = ({
           </div>
 
           <div className="pt-6 mt-auto">
-            <a
-              href={link}
-              className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-all duration-300 underline underline-offset-4 cursor-pointer"
-              style={{ color: effectiveTextColor }}
-            >
-              <span>{linkText}</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:translate-x-1.5 transition-transform" />
-            </a>
+            {link.startsWith('/') ? (
+              <Link
+                to={link}
+                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-all duration-300 underline underline-offset-4 cursor-pointer"
+                style={{ color: effectiveTextColor }}
+              >
+                <span>{linkText}</span>
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:translate-x-1.5 transition-transform" />
+              </Link>
+            ) : (
+              <a
+                href={link}
+                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-all duration-300 underline underline-offset-4 cursor-pointer"
+                style={{ color: effectiveTextColor }}
+              >
+                <span>{linkText}</span>
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:translate-x-1.5 transition-transform" />
+              </a>
+            )}
           </div>
         </div>
 

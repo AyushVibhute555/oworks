@@ -63,6 +63,7 @@ export function Header() {
           {/* Logo */}
           <Link
             to="/"
+            aria-label="Oworks home"
             className="transition-opacity duration-500 relative z-20 hover:opacity-80"
           >
             <img
@@ -77,14 +78,17 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation - Absolutely Centered */}
-          <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full justify-center pointer-events-none z-10">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full justify-center pointer-events-none z-10"
+          >
             <motion.div
               layout
               className="pointer-events-auto"
             >
               <SlideTabs links={navLinks} />
             </motion.div>
-          </div>
+          </nav>
 
           {/* Desktop Right Spacer to balance the Logo */}
           <div className="hidden md:block w-[100px]" />

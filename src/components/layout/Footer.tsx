@@ -33,6 +33,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               to="/"
+              aria-label="Oworks home"
               className="transition-opacity duration-300 hover:opacity-70 inline-block mb-4"
             >
               <img src="/Oworks_Black.png" alt="Oworks" className="h-10 md:h-50 w-auto object-contain" />
@@ -58,8 +59,8 @@ export function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-4 md:col-start-7">
-            <h4 className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Navigation</h4>
+          <nav aria-label="Footer navigation" className="md:col-span-4 md:col-start-7">
+            <p className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Navigation</p>
             <div className="grid grid-cols-2 gap-y-3 gap-x-6">
               {navLinks.map((link) => (
                 <Link
@@ -71,11 +72,11 @@ export function Footer() {
                 </Link>
               ))}
             </div>
-          </div>
+          </nav>
 
           {/* Connect & Legal */}
           <div className="md:col-span-2">
-            <h4 className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Connect</h4>
+            <p className="eyebrow mb-4 text-xs uppercase tracking-wider text-ink-muted">Connect</p>
             <ul className="space-y-3 mb-6">
               {socialLinks.map((link) => (
                 <li key={link.name}>
@@ -91,7 +92,7 @@ export function Footer() {
               ))}
             </ul>
 
-            <h4 className="eyebrow mb-3 text-xs uppercase tracking-wider text-ink-muted">Legal</h4>
+            <p className="eyebrow mb-3 text-xs uppercase tracking-wider text-ink-muted">Legal</p>
             <ul className="space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.path}>

@@ -5,6 +5,12 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES } from "@/data/work";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getInnerPageSchema } from "@/seo/schema";
+
+const partnershipsSchema = getInnerPageSchema([
+  { name: "Home", path: "/" },
+  { name: "Healthcare Partnerships", path: "/partnerships" },
+]);
 
 const capabilities = [
   {
@@ -64,7 +70,7 @@ export default function Partnerships() {
 
   return (
     <Layout>
-      <Seo {...seoMeta} />
+      <Seo {...seoMeta} jsonLd={partnershipsSchema} />
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -176,8 +182,8 @@ export default function Partnerships() {
             {reviewSteps.map((rev, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="p-8 bg-cream border border-divider h-full flex flex-col">
-                  <span className="font-serif text-3xl text-ink/30 italic mb-4">{rev.step}</span>
-                  <h4 className="font-serif text-xl text-ink mb-3">{rev.title}</h4>
+                  <span aria-hidden="true" className="font-serif text-3xl text-ink/30 italic mb-4">{rev.step}</span>
+                  <h3 className="font-serif text-xl text-ink mb-3">{rev.title}</h3>
                   <p className="text-sm text-ink-light leading-relaxed">{rev.desc}</p>
                 </div>
               </ScrollReveal>

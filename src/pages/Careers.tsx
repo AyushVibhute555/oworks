@@ -6,6 +6,12 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { getInnerPageSchema } from "@/seo/schema";
+
+const careersSchema = getInnerPageSchema([
+  { name: "Home", path: "/" },
+  { name: "Careers", path: "/careers" },
+]);
 
 export default function Careers() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,7 +41,7 @@ export default function Careers() {
 
   return (
     <Layout>
-      <Seo {...STATIC_PAGE_SEO["/careers"]} />
+      <Seo {...STATIC_PAGE_SEO["/careers"]} jsonLd={careersSchema} />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -106,10 +112,11 @@ export default function Careers() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div>
-                        <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                        <label htmlFor="career-name" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                           Full Name <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id="career-name"
                           type="text"
                           required
                           maxLength={120}
@@ -119,10 +126,11 @@ export default function Careers() {
                       </div>
 
                       <div>
-                        <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                        <label htmlFor="career-email" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                           Email Address <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id="career-email"
                           type="email"
                           required
                           maxLength={254}
@@ -132,10 +140,11 @@ export default function Careers() {
                       </div>
 
                       <div>
-                        <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                        <label htmlFor="career-discipline" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                           Area of Interest <span className="text-red-500">*</span>
                         </label>
                         <select
+                          id="career-discipline"
                           required
                           className="w-full px-4 py-3 border-b border-divider bg-transparent focus:outline-none focus:border-ink transition-colors text-ink"
                         >
@@ -149,10 +158,11 @@ export default function Careers() {
                       </div>
 
                       <div>
-                        <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                        <label htmlFor="career-portfolio" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                           Portfolio / Website Link <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id="career-portfolio"
                           type="url"
                           required
                           maxLength={500}
@@ -169,10 +179,11 @@ export default function Careers() {
                       </div>
 
                       <div>
-                        <label className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
+                        <label htmlFor="career-intro" className="text-xs font-medium text-ink uppercase tracking-wider block mb-2">
                           Short Introduction <span className="text-red-500">*</span>
                         </label>
                         <textarea
+                          id="career-intro"
                           rows={4}
                           required
                           maxLength={2000}
