@@ -8,6 +8,7 @@ import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
 import { Seo } from "@/components/seo/Seo";
 import { NOINDEX_ROBOTS, STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getContactPageSchema } from "@/seo/schema";
+import { trackGenerateLead } from "@/lib/analytics";
 
 // Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
 const RAW_ENQUIRY_ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined)?.trim() || "";
@@ -133,6 +134,11 @@ export default function Contact() {
 
       setReference(typeof result.reference === "string" ? result.reference : "");
       setIsSuccess(true);
+      trackGenerateLead({
+        enquiryType: parsed.data.enquiryType,
+        desiredTiming: parsed.data.desiredTiming,
+        indicativeInvestment: parsed.data.indicativeInvestment,
+      });
     } catch {
       console.error("Enquiry submission failed.");
       setError("We could not send your enquiry. Please try again, or email us at connect@oworks.in.");
