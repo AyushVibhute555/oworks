@@ -18,6 +18,7 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const isHomeHeroTop = location.pathname === "/" && !isScrolled;
 
   const { scrollY } = useScroll();
 
@@ -67,7 +68,11 @@ export function Header() {
             <img
               src={isScrolled ? "/Oworks_Black_Logo.png" : "/Oworks_Black_Logo.png"}
               alt="Oworks"
-              className="h-8 md:h-10 w-auto object-contain"
+              className={cn(
+                "h-8 md:h-10 w-auto object-contain transition-all duration-300",
+                isHomeHeroTop &&
+                  "brightness-0 invert md:landscape:brightness-100 md:landscape:invert-0 lg:brightness-100 lg:invert-0"
+              )}
             />
           </Link>
 
@@ -89,7 +94,9 @@ export function Header() {
             onClick={() => setIsMobileMenuOpen(true)}
             className={cn(
               "md:hidden p-2 -mr-2 transition-colors duration-500 relative z-20",
-              isScrolled ? "text-ink hover:opacity-70" : "text-white drop-shadow-md hover:opacity-70"
+              isHomeHeroTop
+                ? "text-white drop-shadow-md hover:opacity-75"
+                : "text-ink hover:opacity-70"
             )}
             aria-label="Open menu"
           >

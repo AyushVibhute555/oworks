@@ -150,7 +150,7 @@ export default function Index() {
                     variants={staggerContainer}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: true, margin: "-100px" }}
+                    viewport={{ once: true, margin: "-40px" }}
                     className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end relative z-10"
                   >
                     <div className="lg:col-span-8">
