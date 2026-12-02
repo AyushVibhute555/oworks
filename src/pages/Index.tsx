@@ -176,7 +176,7 @@ export default function Index() {
               {/* ─── Section 1: Hero Copy ─────────────────────────────── */}
               <section
                 id="hero-statement"
-                className="w-full pt-24 pb-20 md:py-28 lg:py-36 bg-cream border-b border-divider relative overflow-hidden"
+                className="w-full pt-24 pb-20 md:py-28 lg:py-32 bg-cream border-b border-divider relative overflow-hidden"
               >
                 <div className="container-editorial mx-auto">
                   <motion.div
@@ -184,99 +184,108 @@ export default function Index() {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, margin: "-40px" }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-y-0 lg:gap-x-8 items-start relative z-10"
+                    className="grid grid-cols-1 lg:grid-cols-12 items-stretch relative z-10"
                   >
-                    {/* Headline Block (Mobile 1st, Desktop Top-Left 9 cols) */}
-                    <div className="order-1 lg:col-span-9 lg:mb-16">
-                      <div className="overflow-hidden mb-7 md:mb-9">
-                        <motion.span
-                          variants={maskRevealVariant}
-                          className="eyebrow block text-ink-light/80 tracking-[0.2em] uppercase origin-left"
-                        >
-                          Healthcare first communication and experience
-                        </motion.span>
+                    {/* Left Column (7 cols): Eyebrow + Monumental H1 + Minimalist Capability Chips */}
+                    <div className="lg:col-span-7 flex flex-col justify-between lg:pr-14 pb-8 lg:pb-0">
+                      <div>
+                        <div className="overflow-hidden mb-6 lg:mb-12">
+                          <motion.span
+                            variants={maskRevealVariant}
+                            className="eyebrow block text-ink-muted tracking-[0.2em] uppercase origin-left"
+                          >
+                            Healthcare first communication &amp; experience
+                          </motion.span>
+                        </div>
+
+                        <h1 className="font-serif text-[clamp(2.65rem,5.4vw,5.4rem)] text-ink leading-[0.98] tracking-[-0.025em]">
+                          <div className="overflow-hidden pb-1.5">
+                            <motion.div variants={maskRevealVariant} className="origin-left">
+                              Healthcare
+                            </motion.div>
+                          </div>
+                          <div className="overflow-hidden pb-1.5">
+                            <motion.div variants={maskRevealVariant} className="origin-left">
+                              communication,
+                            </motion.div>
+                          </div>
+                          <div className="overflow-hidden pb-2">
+                            <motion.div variants={maskRevealVariant} className="origin-left">
+                              beyond the{" "}
+                              <span className="italic text-ink-light/65 font-light">
+                                feed.
+                              </span>
+                            </motion.div>
+                          </div>
+                        </h1>
                       </div>
 
-                      <h1 className="font-serif text-[clamp(2.6rem,6.4vw,6.4rem)] text-ink leading-[0.98] tracking-[-0.025em]">
-                        <div className="overflow-hidden pb-1 md:pb-2">
-                          <motion.div variants={maskRevealVariant} className="origin-left">
-                            Healthcare
-                          </motion.div>
-                        </div>
-                        <div className="overflow-hidden pb-1 md:pb-2">
-                          <motion.div variants={maskRevealVariant} className="origin-left">
-                            communication,
-                          </motion.div>
-                        </div>
-                        <div className="overflow-hidden pb-2">
-                          <motion.div variants={maskRevealVariant} className="origin-left">
-                            beyond the{" "}
-                            <span className="italic text-ink-light/65 font-light">
-                              feed.
-                            </span>
-                          </motion.div>
-                        </div>
-                      </h1>
-                    </div>
-
-                    {/* Specification Ledger (Mobile 5th, Desktop Top-Right 3 cols) */}
-                    <motion.div
-                      variants={fadeUpVariant}
-                      className="order-5 lg:order-2 lg:col-span-3 lg:mt-1 border-t border-divider lg:border-ink/20 pt-6 lg:pt-4 flex flex-col lg:items-end lg:text-right gap-1.5"
-                    >
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-ink font-medium">
-                        Bengaluru
-                      </span>
-                      <span className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                        Healthcare work across Karnataka
-                      </span>
-                      <span className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                        Strategy to execution
-                      </span>
-                    </motion.div>
-
-                    {/* Architectural Hairline Divider */}
-                    <motion.div
-                      variants={fadeUpVariant}
-                      className="order-2 lg:order-3 lg:col-span-12 w-full h-px bg-divider lg:mb-14"
-                    />
-
-                    {/* Secondary Scope (Mobile 4th, Desktop Bottom-Left 4 cols) */}
-                    <div className="order-4 lg:col-span-4">
-                      <motion.p
-                        variants={fadeUpVariant}
-                        className="text-base md:text-lg text-ink-muted leading-relaxed max-w-sm"
-                      >
-                        We also work with selected organisations in technology,
-                        education, industry and the built environment.
-                      </motion.p>
-                    </div>
-
-                    {/* Primary Manifesto & CTAs (Mobile 3rd, Desktop Bottom-Right 6 cols with 1-col void) */}
-                    <div className="order-3 lg:order-5 lg:col-span-6 lg:col-start-7 flex flex-col">
-                      <motion.p
-                        variants={fadeUpVariant}
-                        className="text-xl md:text-[1.4rem] lg:text-[1.5rem] text-ink leading-[1.55] font-normal mb-9 md:mb-10"
-                      >
-                        Oworks works alongside hospitals to plan, create and
-                        manage clear, responsible communication across monthly
-                        content, films, digital platforms, brand systems,
-                        signage and physical experiences.
-                      </motion.p>
-
+                      {/* Bottom Left Rail: Minimalist Linked Disciplines */}
                       <motion.div
                         variants={fadeUpVariant}
-                        className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8"
+                        className="mt-8 lg:mt-14 pt-6 border-t border-divider flex flex-wrap items-center gap-2"
+                      >
+                        {[
+                          { label: "Monthly Content", to: "/services/healthcare-communication-partnerships" },
+                          { label: "Brand Systems", to: "/services/brand-and-launch-systems" },
+                          { label: "Films", to: "/services/films-and-documentaries" },
+                          { label: "Digital Platforms", to: "/services/digital-and-content-systems" },
+                          { label: "Signage & Spaces", to: "/services/spaces-signage-and-experience" },
+                        ].map((item) => (
+                          <Link
+                            key={item.to}
+                            to={item.to}
+                            className="rounded-full border border-divider bg-white/60 px-3.5 py-1.5 text-xs tracking-wide text-ink-light transition-all duration-300 hover:border-ink/40 hover:bg-white hover:text-ink"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    </div>
+
+                    {/* Right Column (5 cols, Vertical Architectural Spine): Location Coordinate + Concise Manifesto + CTAs */}
+                    <div className="lg:col-span-5 lg:border-l lg:border-divider lg:pl-14 pt-8 lg:pt-0 border-t lg:border-t-0 border-divider flex flex-col justify-between">
+                      {/* Top Right Meta Coordinate (Horizontally aligned with Eyebrow) */}
+                      <motion.div
+                        variants={fadeUpVariant}
+                        className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em] text-ink-muted font-medium mb-6 lg:mb-12"
+                      >
+                        <span>Bengaluru &middot; Karnataka</span>
+                        <span>Strategy to execution</span>
+                      </motion.div>
+
+                      {/* Calm, Focused Narrative */}
+                      <div className="my-auto">
+                        <motion.p
+                          variants={fadeUpVariant}
+                          className="font-serif text-xl md:text-2xl lg:text-[1.45rem] text-ink leading-[1.48] mb-5"
+                        >
+                          Oworks partners with hospitals to plan, create and manage
+                          clear, responsible communication across every patient touchpoint.
+                        </motion.p>
+                        <motion.p
+                          variants={fadeUpVariant}
+                          className="text-sm md:text-base text-ink-muted leading-relaxed"
+                        >
+                          Extending selectively to technology, education, industry and
+                          the built environment.
+                        </motion.p>
+                      </div>
+
+                      {/* Bottom Right Rail: Primary Obsidian Pill CTA + Editorial Link */}
+                      <motion.div
+                        variants={fadeUpVariant}
+                        className="mt-8 lg:mt-14 pt-6 border-t border-divider flex flex-wrap items-center gap-6"
                       >
                         <Link
                           to="/work"
-                          className="inline-flex items-center justify-center rounded-full bg-ink text-cream px-8 py-4 text-sm font-medium tracking-wide transition-all duration-300 hover:bg-ink/85 hover:-translate-y-0.5 shadow-sm w-fit shrink-0"
+                          className="inline-flex items-center justify-center rounded-full bg-ink text-cream px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 hover:bg-ink/85 hover:-translate-y-0.5 shadow-sm shrink-0"
                         >
-                          <span>Explore our healthcare work</span>
+                          <span>Explore our work</span>
                         </Link>
                         <Link
                           to="/contact"
-                          className="text-ink hover:text-ink-light transition-all duration-300 font-medium inline-flex items-center gap-2 group w-fit"
+                          className="text-ink hover:text-ink-light transition-all duration-300 text-sm font-medium inline-flex items-center gap-2 group"
                         >
                           <span className="editorial-link pb-0.5">Start a conversation</span>
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
