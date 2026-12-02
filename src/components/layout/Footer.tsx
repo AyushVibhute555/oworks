@@ -35,7 +35,7 @@ export function Footer() {
               to="/"
               className="transition-opacity duration-300 hover:opacity-70 inline-block mb-4"
             >
-              <img src="/Oworks_Black.png" alt="Oworks" className="h-8 md:h-10 w-auto object-contain" />
+              <img src="/Oworks_Black.png" alt="Oworks" className="h-10 md:h-50 w-auto object-contain" />
             </Link>
             <p className="text-base text-ink-light font-serif mb-4">
               Oworks Marketing Tech Pvt Ltd
