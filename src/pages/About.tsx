@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Compass, ShieldCheck, Layers, Eye } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { Seo } from "@/components/seo/Seo";
+import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 const principles = [
   {
@@ -29,6 +31,7 @@ const principles = [
 export default function About() {
   return (
     <Layout>
+      <Seo {...STATIC_PAGE_SEO["/about"]} />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

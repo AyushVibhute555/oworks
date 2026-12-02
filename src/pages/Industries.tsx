@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Stethoscope, Cpu, GraduationCap, Building2, Landmark } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { Seo } from "@/components/seo/Seo";
+import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 const industriesList = [
   {
@@ -44,6 +46,7 @@ const industriesList = [
 export default function Industries() {
   return (
     <Layout>
+      <Seo {...STATIC_PAGE_SEO["/industries"]} />
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

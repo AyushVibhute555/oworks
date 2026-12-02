@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Check, HelpCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { services } from "@/data/services";
+import { Seo } from "@/components/seo/Seo";
+import { getServiceSeo } from "@/seo/seo.config";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -18,6 +20,7 @@ export default function ServiceDetail() {
 
   return (
     <Layout>
+      <Seo {...getServiceSeo(service)} />
       {/* Hero Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark">
         <div className="container-editorial">

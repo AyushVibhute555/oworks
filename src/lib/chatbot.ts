@@ -55,7 +55,7 @@ PROJECT-BASED SERVICES (Starting fees, exclude taxes):
 - Experience and Wayfinding Review: Starts at ₹50,000.
 
 CONTACT ROUTING:
-If a user is ready to start, wants to compare scopes, or has a custom requirement, politely direct them to the Contact Page or to email hello@agency.com.
+If a user is ready to start, wants to compare scopes, or has a custom requirement, politely direct them to the Contact Page or to email connect@oworks.in.
 `;
 
 export const chatbotSettings = {

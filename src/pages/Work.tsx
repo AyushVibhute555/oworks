@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES } from "@/data/work";
+import { Seo } from "@/components/seo/Seo";
+import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 export default function Work() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
@@ -38,6 +40,7 @@ export default function Work() {
 
   return (
     <Layout>
+      <Seo {...STATIC_PAGE_SEO["/work"]} />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

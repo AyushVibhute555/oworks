@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ShieldCheck, FileCheck, Users, Stethoscope, Video, Globe, Compass, Sparkles } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES } from "@/data/work";
+import { Seo } from "@/components/seo/Seo";
+import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 const capabilities = [
   {
@@ -56,10 +58,13 @@ const reviewSteps = [
 ];
 
 export default function Partnerships() {
+  const { pathname } = useLocation();
+  const seoMeta = STATIC_PAGE_SEO[pathname === "/healthcare" ? "/healthcare" : "/partnerships"];
   const healthcareProjects = CASE_STUDIES.slice(0, 3);
 
   return (
     <Layout>
+      <Seo {...seoMeta} />
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

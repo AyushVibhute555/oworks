@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, Calendar, Activity, Sparkl
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CASE_STUDIES, getCaseStudy } from "@/data/work";
+import { Seo } from "@/components/seo/Seo";
+import { getWorkSeo } from "@/seo/seo.config";
 
 export default function WorkDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -16,6 +18,7 @@ export default function WorkDetail() {
 
   return (
     <Layout>
+      <Seo {...getWorkSeo(study)} />
       {/* Back Link & Breadcrumbs */}
       <section className="pt-32 pb-8 bg-cream-dark border-b border-divider">
         <div className="container-editorial">

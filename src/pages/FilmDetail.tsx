@@ -2,6 +2,8 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, PlayCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { Seo } from "@/components/seo/Seo";
+import { NOINDEX_ROBOTS, fitDescription } from "@/seo/seo.config";
 
 const mockFilms = {
   "hospital-process-story": {
@@ -36,6 +38,12 @@ export default function FilmDetail() {
 
   return (
     <Layout>
+      <Seo
+        title={`${film.title} | Oworks`.slice(0, 60)}
+        description={fitDescription(film.desc, "Explore Oworks films.")}
+        path={`/films/${slug || "hospital-process-story"}`}
+        robots={NOINDEX_ROBOTS}
+      />
       {/* Video Player Header */}
       <section className="pt-24 bg-ink text-cream">
         <div className="container-editorial pb-16">

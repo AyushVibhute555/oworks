@@ -9,6 +9,8 @@ import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
+import { Seo } from "@/components/seo/Seo";
+import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 // ─── Animation Variants ──────────────────────────────────────────────
 const staggerContainer = {
@@ -119,6 +121,7 @@ export default function Index() {
 
   return (
     <>
+      <Seo {...STATIC_PAGE_SEO["/"]} />
       <style>{`
         html, body {
           overflow-x: clip;

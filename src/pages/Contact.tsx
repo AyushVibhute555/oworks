@@ -5,6 +5,8 @@ import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
+import { Seo } from "@/components/seo/Seo";
+import { NOINDEX_ROBOTS, STATIC_PAGE_SEO } from "@/seo/seo.config";
 
 // Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
 const RAW_ENQUIRY_ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined)?.trim() || "";
@@ -148,6 +150,10 @@ export default function Contact() {
 
   return (
     <Layout>
+      <Seo
+        {...STATIC_PAGE_SEO["/contact"]}
+        robots={isSuccess ? NOINDEX_ROBOTS : STATIC_PAGE_SEO["/contact"].robots}
+      />
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
