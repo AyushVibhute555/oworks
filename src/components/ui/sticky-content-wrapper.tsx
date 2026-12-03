@@ -292,7 +292,7 @@ export default function StickyContentWrapper({
                                 <OptimizedImage
                                     src={item.image}
                                     alt={item.alt || item.imageAlt || `sticky-image-${index + 1}`}
-                                    className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                    className="h-full w-full object-cover transition-all duration-700"
                                     width={item.width}
                                     height={item.height}
                                 />

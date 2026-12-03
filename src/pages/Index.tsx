@@ -14,6 +14,7 @@ import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
 import { CLIENTS } from "@/data/clients";
+import { services } from "@/data/services";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getHomeSchema } from "@/seo/schema";
@@ -83,43 +84,27 @@ const ownerProblemItems: ProjectData[] = [
 ];
 
 // ─── Data: Section 5 (Capabilities Overview) ─────────────────────────
-const serviceItems = [
-  {
-    heading: "Healthcare Communication Partnerships",
-    paragraph: "A managed monthly communication function for hospitals that need continuity, responsiveness and responsible execution.",
-    image: "/placeholder.jpg",
-    href: "/services/healthcare-communication-partnerships",
-    linkText: "Explore capability",
-  },
-  {
-    heading: "Brand and Launch Systems",
-    paragraph: "Positioning, identity and launch communication for new and evolving organisations.",
-    image: "/placeholder.jpg",
-    href: "/services/brand-and-launch-systems",
-    linkText: "Explore capability",
-  },
-  {
-    heading: "Films and Documentaries",
-    paragraph: "Research-led films for organisations, founders, communities and ideas.",
-    image: "/placeholder.jpg",
-    href: "/services/films-and-documentaries",
-    linkText: "Explore capability",
-  },
-  {
-    heading: "Digital and Content Systems",
-    paragraph: "Websites and content systems that make services, expertise and access easier to understand.",
-    image: "/placeholder.jpg",
-    href: "/services/digital-and-content-systems",
-    linkText: "Explore capability",
-  },
-  {
-    heading: "Spaces Signage and Experience",
-    paragraph: "Wayfinding, environmental branding, patient information and interiors that carry the brand into the physical world.",
-    image: "/placeholder.jpg",
-    href: "/services/spaces-signage-and-experience",
-    linkText: "Explore capability",
-  },
-];
+const SERVICE_SUMMARIES: Record<string, string> = {
+  "healthcare-communication-partnerships":
+    "A managed monthly communication function for hospitals that need continuity, responsiveness and responsible execution.",
+  "brand-and-launch-systems":
+    "Positioning, identity and launch communication for new and evolving organisations.",
+  "films-and-documentaries":
+    "Research-led films for organisations, founders, communities and ideas.",
+  "digital-and-content-systems":
+    "Websites and content systems that make services, expertise and access easier to understand.",
+  "spaces-signage-and-experience":
+    "Wayfinding, environmental branding, patient information and interiors that carry the brand into the physical world.",
+};
+
+const serviceItems = services.map((service) => ({
+  heading: service.name,
+  paragraph: SERVICE_SUMMARIES[service.slug] ?? service.intro,
+  image: service.image,
+  alt: service.imageAlt,
+  href: `/services/${service.slug}`,
+  linkText: "Explore capability",
+}));
 
 // ─── Page ────────────────────────────────────────────────────────────
 export default function Index() {
@@ -527,20 +512,12 @@ export default function Index() {
                       transition={{ duration: 1 }}
                     >
                       <div className="aspect-[4/5] md:aspect-video bg-neutral-900 relative group cursor-pointer overflow-hidden border border-white/10 shadow-2xl">
-                        <picture className="contents">
-                          <source srcSet="/placeholder.webp" type="image/webp" />
-                          <motion.img
-                            whileHover={{ scale: 1.05 }}
-                            transition={{ duration: 0.8 }}
-                            src="/placeholder.jpg"
-                            alt="Hospital process film poster"
-                            width={1200}
-                            height={1200}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover opacity-80"
-                          />
-                        </picture>
+                        <OptimizedImage
+                          src="/Service/Films and Documentaries.png"
+                          alt="Films and documentaries studio camera and edit suite"
+                          loading="lazy"
+                          className="w-full h-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105"
+                        />
                         <div className="absolute inset-0 flex items-center justify-center bg-ink/20 group-hover:bg-ink/40 transition-colors duration-500">
                           <PlayCircle
                             className="w-24 h-24 text-white opacity-90 group-hover:opacity-100 transition-all group-hover:scale-110 duration-500"

@@ -4,6 +4,8 @@ export interface Service {
   name: string;
   heading: string;
   intro: string;
+  image: string;
+  imageAlt: string;
   sections?: { heading: string; body: string }[];
   scopeList?: string[];
   projectLine?: string;
@@ -21,6 +23,8 @@ export const services: Service[] = [
     name: "Healthcare Communication Partnerships",
     heading: "Your hospital communication function, managed month after month.",
     intro: "We work as an extended communication team for hospitals that need reliable planning, coordination, field production and consistent execution.",
+    image: "/Service/Healthcare Communication Partnerships.jpg",
+    imageAlt: "Healthcare communication partnership planning and steady growth visual",
     sections: [
       {
         heading: "What the partnership can include",
@@ -60,6 +64,8 @@ export const services: Service[] = [
     name: "Brand and Launch Systems",
     heading: "Give the organisation a position it can grow into.",
     intro: "We help new and evolving organisations define what they stand for, how they should be understood and how their identity should work across important touchpoints.",
+    image: "/Service/Brand and Launch Systems.jpg",
+    imageAlt: "Connected brand and healthcare launch systems across touchpoints",
     sections: [
       {
         heading: "What we build",
@@ -89,6 +95,8 @@ export const services: Service[] = [
     name: "Films and Documentaries",
     heading: "Stories worth staying with.",
     intro: "Oworks creates research-led documentary and institutional films for organisations, founders, communities and ideas. We manage discovery, narrative development, production, post-production and delivery.",
+    image: "/Service/Films and Documentaries.png",
+    imageAlt: "Documentary production camera rig and editing workstation in studio",
     sections: [
       {
         heading: "What we make",
@@ -122,6 +130,8 @@ export const services: Service[] = [
     name: "Digital and Content Systems",
     heading: "Make important information easier to find and understand.",
     intro: "We design websites and content systems for organisations whose expertise, services and stories are difficult to navigate.",
+    image: "/Service/Digital and Content Systems.jpg",
+    imageAlt: "Digital outreach, content architecture and platform visibility visual",
     sections: [
       {
         heading: "What we build",
@@ -151,6 +161,8 @@ export const services: Service[] = [
     name: "Spaces Signage and Experience",
     heading: "The brand becomes real when people enter the space.",
     intro: "Oworks connects identity, communication, signage and physical planning so the organisation feels coherent beyond the screen.",
+    image: "/Service/Spaces Signage and Experience.jpg",
+    imageAlt: "Environmental signage and glass wall graphic installation inside workspace",
     sections: [
       {
         heading: "What we work on",

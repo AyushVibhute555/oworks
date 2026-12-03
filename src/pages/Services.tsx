@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import { services } from "@/data/services";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
@@ -40,9 +41,16 @@ export default function Services() {
               <ScrollReveal key={service.slug} delay={index * 100}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="group flex flex-col h-full p-8 md:p-10 bg-cream-dark border border-divider hover:bg-ink transition-colors duration-500"
+                  className="group flex flex-col h-full bg-cream-dark border border-divider hover:bg-ink transition-colors duration-500 overflow-hidden"
                 >
-                  <div className="flex flex-col h-full">
+                  <div className="aspect-[4/5] bg-cream overflow-hidden border-b border-divider shrink-0">
+                    <OptimizedImage
+                      src={service.image}
+                      alt={service.imageAlt}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-col flex-grow p-8 md:p-10">
                     <div className="mb-auto">
                       <p className="eyebrow mb-4 text-ink-light group-hover:text-cream/70 transition-colors">
                         Capability 0{index + 1}

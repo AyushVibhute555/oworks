@@ -32,6 +32,16 @@ const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
   "/Oworks_Black_Logo.webp": { width: 625, height: 149 },
   "/placeholder.jpg": { width: 1200, height: 1200 },
   "/placeholder.webp": { width: 1200, height: 1200 },
+  "/Service/Brand and Launch Systems.jpg": { width: 736, height: 1104 },
+  "/Service/Brand and Launch Systems.webp": { width: 736, height: 1104 },
+  "/Service/Digital and Content Systems.jpg": { width: 736, height: 1308 },
+  "/Service/Digital and Content Systems.webp": { width: 736, height: 1308 },
+  "/Service/Films and Documentaries.png": { width: 720, height: 900 },
+  "/Service/Films and Documentaries.webp": { width: 720, height: 900 },
+  "/Service/Healthcare Communication Partnerships.jpg": { width: 736, height: 736 },
+  "/Service/Healthcare Communication Partnerships.webp": { width: 736, height: 736 },
+  "/Service/Spaces Signage and Experience.jpg": { width: 736, height: 1104 },
+  "/Service/Spaces Signage and Experience.webp": { width: 736, height: 1104 },
 };
 
 function safeDecode(uri: string): string {

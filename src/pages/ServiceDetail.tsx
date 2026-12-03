@@ -166,9 +166,9 @@ export default function ServiceDetail() {
                 <div className="lg:sticky lg:top-32">
                   <div className="aspect-[4/5] bg-cream overflow-hidden border border-divider">
                     <OptimizedImage
-                      src="/placeholder.jpg"
-                      alt={`${service.name} execution example`}
-                      className="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 transition-all duration-1000"
+                      src={service.image}
+                      alt={service.imageAlt}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
                   <p className="text-sm text-ink-muted mt-4 text-center">
