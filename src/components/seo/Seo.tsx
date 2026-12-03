@@ -13,6 +13,12 @@ export interface SeoProps extends Partial<RouteSeoMeta> {
   description: string;
   path: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  preloadHero?: {
+    href: string;
+    srcSet?: string;
+    sizes?: string;
+    type?: string;
+  };
 }
 
 export function Seo({
@@ -25,6 +31,7 @@ export function Seo({
   imageUrl = DEFAULT_OG_IMAGE.url,
   imageAlt = DEFAULT_OG_IMAGE.alt,
   jsonLd,
+  preloadHero,
 }: SeoProps) {
   const isNoIndex = robots.toLowerCase().includes("noindex");
   const effectiveCanonicalPath = canonicalPath ?? path;
@@ -44,6 +51,17 @@ export function Seo({
           as="image"
           href="/hero-poster.webp"
           type="image/webp"
+          {...({ fetchpriority: "high" } as Record<string, string>)}
+        />
+      )}
+      {preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadHero.href}
+          {...(preloadHero.srcSet ? { imageSrcSet: preloadHero.srcSet } : {})}
+          {...(preloadHero.sizes ? { imageSizes: preloadHero.sizes } : {})}
+          {...(preloadHero.type ? { type: preloadHero.type } : {})}
           {...({ fetchpriority: "high" } as Record<string, string>)}
         />
       )}

@@ -3,10 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { OptimizedImage } from "@/components/shared/OptimizedImage";
-import { CASE_STUDIES } from "@/data/work";
+import { ClientCardThumbnail } from "@/components/shared/ClientCardThumbnail";
+import {
+  CLIENTS,
+  SERVICE_TAG_TAXONOMY,
+  WORK_INDEX_SEO,
+} from "@/data/clients";
 import { Seo } from "@/components/seo/Seo";
-import { STATIC_PAGE_SEO } from "@/seo/seo.config";
+import { INDEXABLE_ROBOTS } from "@/seo/seo.config";
 import { getInnerPageSchema } from "@/seo/schema";
 
 const workIndexSchema = getInnerPageSchema([
@@ -16,38 +20,23 @@ const workIndexSchema = getInnerPageSchema([
 
 export default function Work() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
+  const categories = ["All", ...SERVICE_TAG_TAXONOMY];
 
-  const categories = ["All", "Healthcare", "Communication", "Brand", "Film", "Digital", "Experience"];
-
-  const filteredStudies = CASE_STUDIES.filter((study) => {
+  const filteredClients = CLIENTS.filter((client) => {
     if (selectedFilter === "All") return true;
-    const filterLower = selectedFilter.toLowerCase();
-    const catLower = study.category.toLowerCase();
-    const titleLower = study.title.toLowerCase();
-    const scopeLower = (study.scope || []).join(" ").toLowerCase();
-
-    if (filterLower === "healthcare") return true; // All existing projects in portfolio are healthcare
-    if (filterLower === "communication") {
-      return catLower.includes("communication") || scopeLower.includes("communication") || titleLower.includes("communication");
-    }
-    if (filterLower === "brand") {
-      return catLower.includes("brand") || catLower.includes("launch") || catLower.includes("identity") || scopeLower.includes("identity");
-    }
-    if (filterLower === "film") {
-      return catLower.includes("film") || catLower.includes("video") || scopeLower.includes("film") || scopeLower.includes("video");
-    }
-    if (filterLower === "digital") {
-      return catLower.includes("digital") || scopeLower.includes("website") || scopeLower.includes("digital");
-    }
-    if (filterLower === "experience") {
-      return catLower.includes("experience") || scopeLower.includes("wayfinding") || scopeLower.includes("signage");
-    }
-    return true;
+    return client.serviceTags.some((tag) => tag === selectedFilter);
   });
 
   return (
     <Layout>
-      <Seo {...STATIC_PAGE_SEO["/work"]} jsonLd={workIndexSchema} />
+      <Seo
+        title={WORK_INDEX_SEO.title}
+        description={WORK_INDEX_SEO.description}
+        path="/work"
+        robots={INDEXABLE_ROBOTS}
+        jsonLd={workIndexSchema}
+      />
+
       {/* Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-cream-dark border-b border-divider">
         <div className="container-editorial">
@@ -62,16 +51,17 @@ export default function Work() {
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl mb-12">
-                Explore projects across ongoing healthcare communication, brand systems, films, digital platforms, signage and physical experience.
+                {WORK_INDEX_SEO.description}
               </p>
 
               {/* Category Filter Pills */}
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 {categories.map((cat) => (
                   <button
                     key={cat}
+                    type="button"
                     onClick={() => setSelectedFilter(cat)}
-                    className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                    className={`px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-300 ${
                       selectedFilter === cat
                         ? "bg-ink text-cream shadow-sm"
                         : "bg-white text-ink-light border border-divider hover:border-ink hover:text-ink"
@@ -90,48 +80,48 @@ export default function Work() {
       <section className="py-20 md:py-32 bg-white">
         <div className="container-editorial">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-            {filteredStudies.map((study, index) => (
-              <ScrollReveal key={study.slug} delay={(index % 3) * 100}>
-                <Link to={`/work/${study.slug}`} className="group flex flex-col h-full block">
+            {filteredClients.map((client, index) => (
+              <ScrollReveal key={client.slug} delay={(index % 3) * 100}>
+                <Link
+                  to={`/work/${client.slug}`}
+                  className="group flex flex-col h-full"
+                >
                   <div className="aspect-[16/11] bg-cream mb-6 overflow-hidden border border-divider relative">
-                    <OptimizedImage 
-                      src={study.cardImage} 
-                      alt={study.client} 
-                      className="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" 
-                    />
-                    <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500" />
-                    
-                    {/* Client logo floating badge */}
-                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded shadow-sm border border-divider/60 flex items-center justify-center">
-                      <OptimizedImage 
-                        src={study.logo} 
-                        alt={`${study.client} logo`}
-                        className="h-6 w-auto max-w-[90px] object-contain" 
-                      />
-                    </div>
-
-                    <div className="absolute bottom-4 right-4 bg-ink/80 text-white text-xs px-2.5 py-1 rounded backdrop-blur-sm font-medium">
-                      {study.year}
-                    </div>
+                    <ClientCardThumbnail client={client} />
+                    <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500 pointer-events-none" />
                   </div>
 
                   <div className="flex flex-col flex-grow">
-                    <div className="flex items-center justify-between text-xs uppercase tracking-widest text-ink-muted mb-2.5">
-                      <span>{study.category}</span>
-                      <span>{study.location.split(',')[0]}</span>
+                    <div className="flex items-center justify-between gap-4 text-xs uppercase tracking-widest text-ink-muted mb-2.5">
+                      <span className="truncate">{client.focus}</span>
+                      <span className="shrink-0">{client.location.split(",")[0]}</span>
                     </div>
 
-                    <h2 className="font-serif text-2xl md:text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors line-clamp-1">
-                      {study.client}
+                    <h2 className="font-serif text-2xl md:text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors">
+                      {client.name}
                     </h2>
-                    
-                    <p className="text-ink-light line-clamp-2 leading-relaxed mb-6 flex-grow">
-                      {study.description}
+
+                    <p className="text-ink-light line-clamp-2 leading-relaxed mb-4">
+                      {client.cardSummary}
                     </p>
 
+                    <div className="flex flex-wrap gap-1.5 mb-6 flex-grow content-start">
+                      {client.serviceTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] leading-tight text-ink-light bg-cream border border-divider/80 rounded-full px-2.5 py-1"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
                     <div className="inline-flex items-center gap-2 text-sm font-medium text-ink group-hover:text-ink-light pt-4 border-t border-divider">
-                      <span>View case study</span>
-                      <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
+                      <span>View {client.name} case study</span>
+                      <ArrowRight
+                        size={14}
+                        className="transform group-hover:translate-x-1 transition-transform"
+                      />
                     </div>
                   </div>
                 </Link>
