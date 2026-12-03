@@ -1,1 +1,120 @@
-{}
+{
+  "shree-aaraike-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/shree-aaraike-hospital/og.jpg",
+    "dominantColours": [
+      "#941D1E",
+      "#EFBB89"
+    ],
+    "gallery": []
+  },
+  "adarsh-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/adarsh-hospital/og.jpg",
+    "dominantColours": [
+      "#CE2E29",
+      "#433E3D"
+    ],
+    "gallery": []
+  },
+  "sadbhava-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/sadbhava-hospital/og.jpg",
+    "dominantColours": [
+      "#0080C6",
+      "#00B9AD"
+    ],
+    "gallery": []
+  },
+  "bilva-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/bilva-hospital/og.jpg",
+    "dominantColours": [
+      "#3AA9C8",
+      "#5BBD72"
+    ],
+    "gallery": []
+  },
+  "brain-and-minds-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/brain-and-minds-hospital/og.jpg",
+    "dominantColours": [
+      "#1D813E",
+      "#D54D27"
+    ],
+    "gallery": []
+  },
+  "brainix": {
+    "hero": null,
+    "ogImage": "/images/clients/brainix/og.jpg",
+    "dominantColours": [
+      "#4B4B4C",
+      "#F72D55"
+    ],
+    "gallery": []
+  },
+  "kamareddy-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/kamareddy-hospital/og.jpg",
+    "dominantColours": [
+      "#A85531",
+      "#49693D"
+    ],
+    "gallery": []
+  },
+  "arka-diagnostic-and-scanning-centre": {
+    "hero": null,
+    "ogImage": "/images/clients/arka-diagnostic-and-scanning-centre/og.jpg",
+    "dominantColours": [
+      "#57AFE2",
+      "#B14198",
+      "#7764AB"
+    ],
+    "gallery": []
+  },
+  "gurusharan-arthritis-and-rheumatology-clinic": {
+    "hero": null,
+    "ogImage": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/og.jpg",
+    "dominantColours": [],
+    "gallery": []
+  },
+  "basaveshwar-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/basaveshwar-hospital/og.jpg",
+    "dominantColours": [
+      "#458ECC",
+      "#ACD252"
+    ],
+    "gallery": []
+  },
+  "heartcare-clinic": {
+    "hero": null,
+    "ogImage": "/images/clients/heartcare-clinic/og.jpg",
+    "dominantColours": [],
+    "gallery": []
+  },
+  "janani-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/janani-hospital/og.jpg",
+    "dominantColours": [
+      "#0496D8",
+      "#A9CF3A"
+    ],
+    "gallery": []
+  },
+  "shankars-eye-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/shankars-eye-hospital/og.jpg",
+    "dominantColours": [],
+    "gallery": []
+  },
+  "atharva-chest-hospital": {
+    "hero": null,
+    "ogImage": "/images/clients/atharva-chest-hospital/og.jpg",
+    "dominantColours": [
+      "#14B3AB",
+      "#4584B5"
+    ],
+    "gallery": []
+  }
+}

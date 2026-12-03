@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "node scripts/generate-sitemap.mjs && vite-react-ssg build",
     "build:dev": "vite build --mode development",
+    "images:clients": "node scripts/process-client-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

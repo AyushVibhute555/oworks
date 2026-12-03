@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 bundle-stats.html
+assets-raw/clients/*/*
+!assets-raw/clients/README.md
 *.local
 .env
 .env.*
