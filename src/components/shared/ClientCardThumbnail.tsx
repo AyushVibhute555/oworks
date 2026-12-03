@@ -10,7 +10,7 @@ interface ClientCardThumbnailProps {
 /**
  * Computes high-contrast text color (#FAF8F5 vs #1A1A1A) against a hex background colour.
  */
-export function getContrastInk(hex?: string): string {
+function getContrastInk(hex?: string): string {
   if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return "#FAF8F5";
   const r = parseInt(hex.slice(1, 3), 16) / 255;
   const g = parseInt(hex.slice(3, 5), 16) / 255;

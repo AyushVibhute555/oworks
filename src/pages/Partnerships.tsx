@@ -2,8 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ShieldCheck, FileCheck, Users, Stethoscope, Video, Globe, Compass, Sparkles } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { OptimizedImage } from "@/components/shared/OptimizedImage";
-import { CASE_STUDIES } from "@/data/work";
+import { ClientCardThumbnail } from "@/components/shared/ClientCardThumbnail";
+import { CLIENTS } from "@/data/clients";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getInnerPageSchema } from "@/seo/schema";
@@ -67,7 +67,7 @@ const reviewSteps = [
 export default function Partnerships() {
   const { pathname } = useLocation();
   const seoMeta = STATIC_PAGE_SEO[pathname === "/healthcare" ? "/healthcare" : "/partnerships"];
-  const healthcareProjects = CASE_STUDIES.slice(0, 3);
+  const healthcareProjects = CLIENTS.slice(0, 3);
 
   return (
     <Layout>
@@ -216,20 +216,16 @@ export default function Partnerships() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {healthcareProjects.map((work, i) => (
-              <ScrollReveal key={i} delay={i * 120}>
+              <ScrollReveal key={work.slug} delay={i * 120}>
                 <Link to={`/work/${work.slug}`} className="group block">
                   <div className="aspect-[4/3] bg-cream mb-6 overflow-hidden border border-divider">
-                    <OptimizedImage
-                      src={work.cardImage}
-                      alt={work.client}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <ClientCardThumbnail client={work} />
                   </div>
-                  <p className="text-xs uppercase tracking-widest text-ink-muted mb-2">{work.category}</p>
+                  <p className="text-xs uppercase tracking-widest text-ink-muted mb-2">{work.focus}</p>
                   <h3 className="font-serif text-2xl text-ink mb-2 group-hover:text-ink-light transition-colors">
-                    {work.client}
+                    {work.name}
                   </h3>
-                  <p className="text-ink-light text-base">{work.title}</p>
+                  <p className="text-ink-light text-base">{work.cardSummary}</p>
                 </Link>
               </ScrollReveal>
             ))}
