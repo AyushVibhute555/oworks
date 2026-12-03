@@ -9,9 +9,11 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
+import { ClientCardThumbnail } from "@/components/shared/ClientCardThumbnail";
 import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
+import { CLIENTS } from "@/data/clients";
 import { Seo } from "@/components/seo/Seo";
 import { STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getHomeSchema } from "@/seo/schema";
@@ -399,28 +401,9 @@ export default function Index() {
                   </motion.div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                    {[
-                      {
-                        client: "Shree Aaraike",
-                        slug: "shree-aaraike",
-                        title: "Building a consistent launch identity.",
-                        img: "/placeholder.jpg",
-                      },
-                      {
-                        client: "Sadbhava",
-                        slug: "sadbhava",
-                        title: "Connecting the brand across hospital touchpoints.",
-                        img: "/placeholder.jpg",
-                      },
-                      {
-                        client: "Adarsh",
-                        slug: "adarsh-hospital",
-                        title: "Making specialty communication clear.",
-                        img: "/placeholder.jpg",
-                      },
-                    ].map((work, i) => (
+                    {CLIENTS.slice(0, 3).map((client, i) => (
                       <motion.div
-                        key={i}
+                        key={client.slug}
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-50px" }}
@@ -428,32 +411,19 @@ export default function Index() {
                         className={i === 1 ? "md:mt-24" : ""}
                       >
                         <Link
-                          to={`/work/${work.slug}`}
+                          to={`/work/${client.slug}`}
                           className="group block"
                         >
                           <div className="aspect-[4/5] bg-cream mb-6 overflow-hidden relative border border-divider">
-                            <picture className="contents">
-                              <source srcSet="/placeholder.webp" type="image/webp" />
-                              <motion.img
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ duration: 0.6, ease: "easeOut" }}
-                                src={work.img}
-                                alt={work.client}
-                                width={1200}
-                                height={1200}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full h-full object-cover"
-                              />
-                            </picture>
-                            <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500" />
+                            <ClientCardThumbnail client={client} />
+                            <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500 pointer-events-none" />
                           </div>
                           <div className="overflow-hidden">
                             <h3 className="font-serif text-3xl text-ink mb-3 group-hover:text-ink-light transition-colors">
-                              {work.client}
+                              {client.name}
                             </h3>
                           </div>
-                          <p className="text-ink-light text-lg">{work.title}</p>
+                          <p className="text-ink-light text-lg">{client.cardSummary}</p>
                         </Link>
                       </motion.div>
                     ))}
