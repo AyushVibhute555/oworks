@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransform, motion, useScroll, type MotionValue } from 'framer-motion';
-import { useRef, forwardRef } from 'react';
+import { useRef, forwardRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { OptimizedImage } from '@/components/shared/OptimizedImage';
@@ -63,7 +63,7 @@ export const Card = ({
     offset: ['start end', 'start start'],
   });
 
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.35, 1]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
   const scale = useTransform(progress, range, [1, targetScale]);
 
   const imageUrl = url || image || link || '';
@@ -93,41 +93,43 @@ export const Card = ({
   return (
     <div
       ref={container}
-      className="h-screen flex items-center justify-center sticky top-0 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pointer-events-none"
+      className="h-[88svh] sm:h-[92svh] md:h-screen flex items-start md:items-center justify-center sticky top-0 pt-[88px] sm:pt-[96px] md:pt-0 pb-6 md:pb-0 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pointer-events-none"
     >
       <motion.div
-        style={{
-          backgroundColor: color,
-          color: effectiveTextColor,
-          borderColor: borderColor,
-          scale,
-          top: `calc(-2vh + ${i * 24}px)`,
-        }}
+        style={
+          {
+            backgroundColor: color,
+            color: effectiveTextColor,
+            borderColor: borderColor,
+            scale,
+            top: `calc(var(--stack-base, 0px) + ${i} * var(--stack-step, 12px))`,
+          } as CSSProperties
+        }
         className={cn(
-          'pointer-events-auto flex flex-col md:flex-row relative w-full max-w-[1380px] 2xl:max-w-[1500px] rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-14 origin-top shadow-[0_25px_60px_rgba(0,0,0,0.14)] border transition-all duration-300',
-          'h-auto min-h-[500px] md:h-[540px] lg:h-[580px] gap-8 md:gap-12 lg:gap-16 items-stretch justify-between overflow-hidden',
+          'pointer-events-auto flex flex-col md:flex-row relative w-full max-w-[1380px] 2xl:max-w-[1500px] rounded-2xl md:rounded-3xl p-5 sm:p-7 md:p-12 lg:p-14 origin-top shadow-[0_12px_32px_rgba(0,0,0,0.10)] md:shadow-[0_25px_60px_rgba(0,0,0,0.14)] border isolate will-change-transform transform-gpu [backface-visibility:hidden] md:[--stack-base:-2vh] md:[--stack-step:24px]',
+          'h-auto md:h-[540px] lg:h-[580px] gap-4 sm:gap-6 md:gap-12 lg:gap-16 items-stretch justify-between overflow-hidden',
           cardClassName
         )}
       >
         {/* Left Content Column */}
-        <div className="flex flex-col justify-between w-full md:w-[48%] lg:w-[45%] h-full z-10">
+        <div className="flex flex-col justify-between w-full md:w-[48%] lg:w-[45%] md:h-full z-10">
           <div>
             {number && (
               <span
                 aria-hidden="true"
-                className="font-serif italic text-4xl sm:text-5xl md:text-6xl lg:text-7xl block mb-2 font-normal opacity-25 select-none tracking-tight"
+                className="font-serif italic text-3xl sm:text-5xl md:text-6xl lg:text-7xl block mb-1.5 sm:mb-2 font-normal opacity-25 select-none tracking-tight"
                 style={{ color: effectiveTextColor }}
               >
                 {number}
               </span>
             )}
             <h3
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-medium leading-[1.12] tracking-tight mb-4"
+              className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-medium leading-[1.12] tracking-tight mb-2.5 sm:mb-4"
               style={{ color: effectiveTextColor }}
             >
               {title}
             </h3>
-            <div className="space-y-3.5 mt-2">
+            <div className="space-y-2.5 sm:space-y-3.5 mt-1.5 sm:mt-2">
               {paragraphList.map((para, pIdx) => (
                 <p
                   key={pIdx}
@@ -140,11 +142,11 @@ export const Card = ({
             </div>
           </div>
 
-          <div className="pt-6 mt-auto">
+          <div className="pt-3 sm:pt-5 md:pt-6 mt-auto">
             {link.startsWith('/') ? (
               <Link
                 to={link}
-                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-all duration-300 underline underline-offset-4 cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-colors duration-200 underline underline-offset-4 cursor-pointer"
                 style={{ color: effectiveTextColor }}
               >
                 <span>{linkText}</span>
@@ -153,7 +155,7 @@ export const Card = ({
             ) : (
               <a
                 href={link}
-                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-all duration-300 underline underline-offset-4 cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm sm:text-base lg:text-lg font-medium group transition-colors duration-200 underline underline-offset-4 cursor-pointer"
                 style={{ color: effectiveTextColor }}
               >
                 <span>{linkText}</span>
@@ -164,16 +166,16 @@ export const Card = ({
         </div>
 
         {/* Right Media Column */}
-        <div className="relative w-full md:w-[52%] lg:w-[55%] h-[240px] sm:h-[300px] md:h-full rounded-xl md:rounded-2xl overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-inner">
+        <div className="relative w-full md:w-[52%] lg:w-[55%] h-[170px] sm:h-[240px] md:h-full rounded-xl md:rounded-2xl overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-inner">
           <motion.div
-            className="w-full h-full relative"
+            className="w-full h-full relative will-change-transform transform-gpu"
             style={{ scale: imageScale }}
           >
             <OptimizedImage
               src={imageUrl}
               alt={title}
               className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
+              loading="eager"
             />
             <div
               className="absolute inset-0 pointer-events-none"
