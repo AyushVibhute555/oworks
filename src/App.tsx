@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ScrollToTop } from "./components/shared/ScrollToTop";
 import { initAnalytics, setupInteractionTracking, trackPageView } from "./lib/analytics";
+import { setChatbotNavigator } from "./lib/chatbot-navigation";
 
 type ChatBotModule = {
   ChatBot: ComponentType<{ settings: unknown; styles: unknown; flow: unknown }>;
@@ -65,7 +66,12 @@ function ClientChatBot() {
 export function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());
   const location = useLocation();
+  const navigate = useNavigate();
   const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    setChatbotNavigator((to) => navigate(to));
+  }, [navigate]);
 
   useEffect(() => {
     initAnalytics();
