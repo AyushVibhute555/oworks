@@ -45,7 +45,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "01",
     title: "Content planning & doctor-led education.",
-    image: "/placeholder.jpg",
+    image: "/HOME PARTNERSHIP/Medical Content Planning Studio.png",
     paragraphs: [
       "We work closely with hospitals to plan, script and produce doctor-led education that makes clinical expertise clear.",
       "Meta creatives, reels, motion graphics and patient guidance crafted with dignity and factual accuracy.",
@@ -58,7 +58,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "02",
     title: "Regional communication & on-site production.",
-    image: "/placeholder.jpg",
+    image: "/HOME PARTNERSHIP/Modern Medical Video Studio Setup.png",
     paragraphs: [
       "Kannada, Hindi and English adaptation designed for genuine regional reach and patient connection.",
       "On-site photography and video shoots carefully coordinated around your clinical team's availability.",
@@ -71,7 +71,7 @@ const ownerProblemItems: ProjectData[] = [
   {
     number: "03",
     title: "Documented approvals & patient dignity.",
-    image: "/placeholder.jpg",
+    image: "/HOME PARTNERSHIP/3rd one.jpg",
     paragraphs: [
       "Every communication item is verified with your medical team, respecting patient privacy and claims governance.",
       "A dedicated coordinator keeps deliverables on schedule with clear records, monthly reviews and transparent reporting.",
