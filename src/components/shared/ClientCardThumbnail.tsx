@@ -27,17 +27,19 @@ export function ClientCardThumbnail({
 }: ClientCardThumbnailProps) {
   if (client.heroImage) {
     return (
-      <img
-        src={client.heroImage.src}
-        srcSet={client.heroImage.srcset}
-        sizes={sizes}
-        width={client.heroImage.width}
-        height={client.heroImage.height}
-        alt={client.heroImage.alt}
-        loading={loading}
-        decoding="async"
-        className={`w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105 ${className}`}
-      />
+      <div className={`w-full h-full bg-[#F3EFE8] p-3 md:p-4 flex items-center justify-center overflow-hidden ${className}`}>
+        <img
+          src={client.heroImage.src}
+          srcSet={client.heroImage.srcset}
+          sizes={sizes}
+          width={client.heroImage.width}
+          height={client.heroImage.height}
+          alt={client.heroImage.alt}
+          loading={loading}
+          decoding="async"
+          className="w-full h-full object-contain drop-shadow-sm transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+        />
+      </div>
     );
   }
 

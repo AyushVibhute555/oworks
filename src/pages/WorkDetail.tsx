@@ -196,7 +196,7 @@ export default function WorkDetail() {
         <section className="bg-cream py-10 md:py-16">
           <div className="container-editorial">
             <ScrollReveal>
-              <div className="relative aspect-[16/9] md:aspect-[21/9] bg-neutral-900 overflow-hidden border border-divider">
+              <div className="relative bg-[#F3EFE8] overflow-hidden border border-divider flex items-center justify-center p-3 md:p-6">
                 <img
                   src={client.heroImage.src}
                   srcSet={client.heroImage.srcset}
@@ -207,7 +207,7 @@ export default function WorkDetail() {
                   loading="eager"
                   decoding="async"
                   {...({ fetchpriority: "high" } as Record<string, string>)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto max-h-[75vh] object-contain"
                 />
               </div>
             </ScrollReveal>
@@ -364,7 +364,9 @@ export default function WorkDetail() {
                     {group.items.map((img) => (
                       <div
                         key={img.id}
-                        className="bg-white border border-divider overflow-hidden"
+                        className={`bg-white border border-divider overflow-hidden flex items-center justify-center ${
+                          img.category === "logo" ? "p-6 md:p-8" : ""
+                        }`}
                       >
                         <img
                           src={img.src}
@@ -375,7 +377,7 @@ export default function WorkDetail() {
                           alt={img.alt}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-auto object-cover"
+                          className="w-full h-auto object-contain"
                         />
                       </div>
                     ))}

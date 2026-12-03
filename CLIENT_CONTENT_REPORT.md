@@ -100,28 +100,28 @@ Portfolio business details: `Oworks Marketing Tech Pvt. Ltd., 985, 13th, 21st Ma
 
 ---
 
-## Per-Client Image Checklist (Cropped Artwork Needed from Portfolio PDF)
+## Per-Client Image Checklist (Extracted & Linked From `Oworks Portfolio.pdf`)
 
-Crop each 16:9 slide to artwork only (skip Contents pages), drop PNG/JPG files into `assets-raw/clients/<slug>/`, then run `npm run images:clients` to generate responsive `600/1200/1600px` WebP files + update `og.jpg` and `src/data/client-images.generated.json`.
+All 14 clients now have curated artwork extracted cleanly from `Oworks Portfolio.pdf` into `public/Client/<slug>/` (`148` files, `29.78 MB`) and processed via `npm run images:clients` into responsive `600/1200/1600px` WebP files (`< 250 KB`), `1200x630` `og.jpg` images, and sampled `logo` + `dominantColours` in `public/images/clients/<slug>/` (`344` files, `16.92 MB`) and `src/data/client-images.generated.json`:
 
-| # | Client Slug | Brand Colours Status | Files Needed (`assets-raw/clients/<slug>/`) | PDF Pages | Suggested Count |
+| # | Client Slug | Brand Colours (`client-images.generated.json`) | Hero (`public/Client/<slug>/`) | Gallery Count (Incl. Logo) | Status |
 | --- | --- | --- | --- | --- | --- |
-| 01 | `shree-aaraike-hospital` | `#941D1E`, `#EFBB89` (set) | `--hero`, `--logo--01`, `--internal--01..02`, `--hoarding--01`, `--flyer--01`, `--stationery--01..03`, `--ambulance--01`, `--social--01` | p12, p4, p7/p9, p11, p14, p16/p18/p19, p21, p23 | **11** |
-| 02 | `adarsh-hospital` | `#CE2E29`, `#433E3D` (set) | `--hero`, `--logo--01`, `--file-design--01..02`, `--hoarding--01..02`, `--poster--01`, `--invitation--01`, `--social--01` | p33, p26, p28/p29, p31/p32, p35, p37, p39 | **9** |
-| 03 | `sadbhava-hospital` | `#0080C6`, `#00B9AD` (set) | `--hero`, `--logo--01`, `--building-branding--01..05`, `--hoarding--01..02`, `--brochure--01`, `--social--01`, `--stationery--01` | p49, p42, p44–p48, p51/p52, p54, p56, p58 | **12** |
-| 04 | `bilva-hospital` | `#3AA9C8`, `#5BBD72` (set) | `--hero`, `--logo--01`, `--file-design--01`, `--packaging--01`, `--flyer--01` | p67, p61, p63, p65, p69 | **5** |
-| 05 | `brain-and-minds-hospital` | `#1D813E`, `#D54D27` (sampled from logo) | `--hero`, `--brand-kit--01`, `--stationery--01`, `--file-design--01`, `--poster--01` | p74, p72, p75, p77, p79 | **5** |
-| 06 | `brainix` | `#4B4B4C`, `#F72D55` (sampled from logo) | `--hero`, `--logo--01`, `--poster--01` | p84, p80, p82 | **3** |
-| 07 | `kamareddy-hospital` | `#A85531`, `#49693D` (sampled from logo) | `--hero`, `--brand-kit--01`, `--internal--01`, `--hoarding--01..02`, `--packaging--01`, `--poster--01` | p92, p87, p89, p91/p94, p96, p98 | **7** |
-| 08 | `arka-diagnostic-and-scanning-centre` | `#57AFE2`, `#B14198`, `#7764AB` (set) | `--hero`, `--logo--01`, `--social--01..02`, `--internal--01..02` | p105, p101, p103/p107, p108/p109 | **6** |
-| 09 | `gurusharan-arthritis-and-rheumatology-clinic` | **Needs logo/hero sample** (`[]`) | `--hero`, `--logo--01`, `--carousel--01` *(or `--01..nn` per slide)* | p112, p110, p114 | **3+** |
-| 10 | `basaveshwar-hospital` | `#458ECC`, `#ACD252` (sampled from logo) | `--hero`, `--logo--01`, `--social--01`, `--standee--01`, `--internal--01`, `--hoarding--01` | p123, p115, p117, p119, p121, p125 | **6** |
-| 11 | `heartcare-clinic` | **Needs logo/hero sample** (`[]`) | `--hero`, `--logo--01`, `--banner--01..02` | p128, p126, p130/p131 | **4** |
-| 12 | `janani-hospital` | `#0496D8`, `#A9CF3A` (sampled from logo) | `--hero`, `--logo--01` | p134, p132 | **2** |
-| 13 | `shankars-eye-hospital` | **Needs logo/hero sample** (`[]`) | `--hero`, `--logo--01`, `--internal--01..03` | p137, p135, p138–p140 | **5** |
-| 14 | `atharva-chest-hospital` | `#14B3AB`, `#4584B5` (sampled from logo) | `--hero`, `--logo--01`, `--poster--01..02` | p143, p141, p145/p146 | **4** |
+| 01 | `shree-aaraike-hospital` | `#941D1E`, `#EFBB89` | `--hero.jpg` (p12) | **15** (`logo`, 4 internal, 1 hoarding, 2 flyers, 3 stationery, 2 ambulance, 2 social) | Linked & verified |
+| 02 | `adarsh-hospital` | `#CE2E29`, `#433E3D` | `--hero.jpg` (p33) | **13** (`logo`, 2 file-design, 2 hoardings, 2 posters, 2 invitations, 4 social) | Linked & verified |
+| 03 | `sadbhava-hospital` | `#0080C6`, `#00B9AD` | `--hero.jpg` (p49) | **15** (`logo`, 6 building-branding, 2 hoardings, 1 brochure, 4 social, 1 stationery) | Linked & verified |
+| 04 | `bilva-hospital` | `#3AA9C8`, `#5BBD72` | `--hero.jpg` (p67) | **7** (`logo`, 1 file-design, 2 packaging, 1 hoarding, 2 flyers) | Linked & verified |
+| 05 | `brain-and-minds-hospital` | `#208643`, `#D85029` | `--hero.jpg` (p74) | **10** (`logo`, 3 brand-kit, 1 stationery, 1 file-design, 4 posters) | Linked & verified |
+| 06 | `brainix` | `#4D4D4D`, `#F43559` | `--hero.jpg` (p84) | **6** (`logo`, 5 posters) | Linked & verified |
+| 07 | `kamareddy-hospital` | `#CA9B85`, `#A95836` | `--hero.jpg` (p92) | **17** (`logo`, 1 brand-kit, 3 internal, 6 hoardings, 2 packaging, 4 posters) | Linked & verified |
+| 08 | `arka-diagnostic-and-scanning-centre` | `#57AFE2`, `#B14198`, `#7764AB` | `--hero.jpg` (p105) | **10** (`logo`, 6 social, 3 internal) | Linked & verified |
+| 09 | `gurusharan-arthritis-and-rheumatology-clinic` | `#0495D8`, `#FCF408` | `--hero.jpg` (p112) | **6** (`logo`, 5 carousel) | Linked & verified |
+| 10 | `basaveshwar-hospital` | `#458ECB`, `#ADD250` | `--hero.jpg` (p123) | **12** (`logo`, 3 social, 2 standees, 3 internal, 1 ambulance, 2 hoardings) | Linked & verified |
+| 11 | `heartcare-clinic` | `#BB3995`, `#F36624` | `--hero.jpg` (p128) | **5** (`logo`, 4 banners) | Linked & verified |
+| 12 | `janani-hospital` | `#0296DA`, `#ACD53A` | `--hero.jpg` (p134) | **4** (`logo`, 3 social) | Linked & verified |
+| 13 | `shankars-eye-hospital` | `#D5ECF6`, `#A8A7A7` | `--hero.jpg` (p137) | **7** (`logo`, 6 internal) | Linked & verified |
+| 14 | `atharva-chest-hospital` | `#14B3AA`, `#4684B8` | `--hero.jpg` (p143) | **7** (`logo`, 6 posters) | Linked & verified |
 
-**Total expected source images:** 82+ cropped slides across all 14 clients. *(Note: Currently `gurusharan-arthritis-and-rheumatology-clinic`, `heartcare-clinic`, and `shankars-eye-hospital` have empty `dominantColours: []` in `client-images.generated.json` until their logo/hero raw drops are processed.)*
+**Total linked assets:** `14` hero banners, `14` clean PNG->WebP logos, `120` individual gallery creatives (`148` total files in `public/Client/`). All `dominantColours` palettes and `WorkDetail` logo badges are now populated for all 14 clients. *(Note: On disk, clean crops live in `public/Client/<slug>/` alongside served WebP variants in `public/images/clients/<slug>/`.)*
 
 ---
 
@@ -158,7 +158,7 @@ Currently `results` is empty (`[]`) across all 14 clients so the `"Results"` sec
 | 1 | Build & static HTML completeness | **PASS** | `npx tsc --noEmit`, `npx eslint src/pages src/components/shared src/data src/seo`, and `npm run build` exited `0`. Prerendered 36 HTML pages (Home, Work index, all 14 client pages with H1, canonical, JSON-LD, and full visible copy in static HTML). |
 | 2 | `scripts/check-seo-lengths.mjs` | **PASS** | Passed with **0 failures** across all 36 `dist/**/*.html` files (`title <= 60`, `description <= 160`, single `<h1>`, `0` `<meta name="keywords">`, valid self-canonicals, valid `CollectionPage`/`BreadcrumbList`/`CreativeWork` JSON-LD). |
 | 3 | Sitemap completeness | **PASS** | `public/sitemap.xml` generated cleanly with `28` indexable URLs (including `/`, `/work`, and all 14 `/work/<slug>` routes; drafted `bilva-wellness` excluded). |
-| 4 | Zero placeholder / empty optional blocks | **PASS** | `0` occurrences of `placeholder`, `TODO`, or `lorem` across `dist/work.html` & `dist/work/*.html`. Checked live rendered DOM: `heroImage: null`, `results: []`, and `gallery: []` hide `"Results"` and `"Selected work"` sections cleanly; card thumbnails render crisp brand-colour blocks with client names. |
-| 5 | Multi-viewport visual parity (`390`, `768`, `1440`) | **PASS** | Captured before/after screenshots across `390px`, `768px`, and `1440px`. Non-client sections (`Home` Hero, `Services`, Header/Footer) remain pixel-identical; `Home` Section 4 & `/work` & `/work/<slug>` render with consistent typography, spacing, and fallback cards. |
-| 6 | Runtime, hydration, nav & Mobile Lighthouse | **PASS** | All 20 checked routes returned HTTP `200`; Chrome CDP sweep across 17 prerendered routes recorded `0` runtime errors, `0` console errors, `0` broken images, working `/work` taxonomy filters (`14 -> 2 -> 14`), working Prev/Next links, and `robots="noindex,follow"` on `/work/bilva-wellness`. Mobile Lighthouse on `/`: **84 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 3.3s, CLS 0, TBT 190ms** (baseline pre-SEO: `58 / 6.9s LCP`; post-SEO `main` baseline: `86 / 3.4s LCP / 130ms TBT`). Mobile Lighthouse on `/work`: **56 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 5.6s, CLS 0, TBT 910ms** (`motion` + `react-vendor` parse cost on headless emulation); on `/work/shree-aaraike-hospital`: **63 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 5.5s, CLS 0, TBT 510ms**. |
+| 4 | Zero placeholder / empty optional blocks | **PASS** | `0` occurrences of `placeholder`, `TODO`, or `lorem` across `dist/work.html` & `dist/work/*.html`. Checked live rendered DOM with `results: []` (`"Results"` hidden cleanly) and full extracted image galleries active (`heroImage` + `Selected work` rendered for all 14 clients, `0` oversized `>250 KB` WebP files). |
+| 5 | Multi-viewport visual parity (`390`, `768`, `1440`) | **PASS** | Captured before/after screenshots across `390px`, `768px`, and `1440px` plus live post-extraction screenshots on Home Section 4 (`aspect-[4/3]`), `/work` grid, and detail galleries. Non-client sections (`Home` Hero, `Services`, Header/Footer) remain unchanged; every portfolio image fits unclipped. |
+| 6 | Runtime, hydration, nav & Mobile Lighthouse | **PASS** | All 17 primary routes (`/`, `/work`, `/partnerships`, and all 14 `/work/<slug>`) hydrated and scrolled cleanly with `0` runtime errors, `0` console errors, `0` broken `<img>` tags (`broken: []`), working `/work` filters (`14 -> 2 -> 14`), Prev/Next links, and `robots="noindex,follow"` on `/work/bilva-wellness`. Mobile Lighthouse with images linked — on `/`: **84 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 3.3s, CLS 0, TBT 200ms** (pre-SEO baseline: `58 / 6.9s LCP`; post-SEO `main`: `86 / 3.4s LCP / 130ms TBT`); on `/work`: **70 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 6.6s, CLS 0, TBT 240ms**; on `/work/shree-aaraike-hospital`: **61 Performance, 96 Accessibility, 96 Best Practices, 100 SEO, LCP 6.6s, CLS 0, TBT 510ms**. |
 

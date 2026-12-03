@@ -68,6 +68,7 @@ interface GeneratedImageRecord {
     width: number;
     height: number;
   } | null;
+  logo?: string | null;
   ogImage?: string | null;
   dominantColours?: string[];
   gallery?: {
@@ -153,6 +154,7 @@ function hydrateClientMedia(raw: Omit<Client, "heroImage" | "gallery" | "ogImage
 
   return {
     ...raw,
+    logo: gen?.logo ?? raw.logo,
     brandColours,
     heroImage: hero,
     gallery,

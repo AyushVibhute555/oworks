@@ -3,6 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
+const CLIENT_DROP_ROOT = path.join(ROOT, "public", "Client");
 const RAW_ROOT = path.join(ROOT, "assets-raw", "clients");
 const PUBLIC_ROOT = path.join(ROOT, "public");
 const OUT_ROOT = path.join(PUBLIC_ROOT, "images", "clients");
@@ -291,9 +292,19 @@ function wrapTitle(text, maxChars = 28) {
  */
 async function createOgJpg(clientSpec, heroInputBuf, dominantColours, outPath) {
   if (heroInputBuf) {
+    const heroMeta = await sharp(heroInputBuf).rotate().metadata();
+    const hw = heroMeta.width || 1600;
+    const hh = heroMeta.height || 900;
+    const ratioDiff = Math.abs(hw / hh - 1200 / 630);
     await sharp(heroInputBuf)
       .rotate()
-      .resize(1200, 630, { fit: "cover", position: "attention" })
+      .resize(
+        1200,
+        630,
+        ratioDiff > 0.35
+          ? { fit: "contain", background: "#FAF8F5" }
+          : { fit: "cover", position: "attention" }
+      )
       .jpeg({ quality: 84, mozjpeg: true })
       .toFile(outPath);
     return;
@@ -334,7 +345,11 @@ async function processAllClients() {
   const generated = {};
 
   for (const spec of CLIENT_SPECS) {
-    const rawDir = path.join(RAW_ROOT, spec.slug);
+    const publicDropDir = path.join(CLIENT_DROP_ROOT, spec.slug);
+    const fallbackRawDir = path.join(RAW_ROOT, spec.slug);
+    const rawDir = fs.existsSync(publicDropDir) && fs.readdirSync(publicDropDir).some((f) => IMAGE_EXTS.has(path.extname(f).toLowerCase()))
+      ? publicDropDir
+      : fallbackRawDir;
     const outDir = path.join(OUT_ROOT, spec.slug);
     fs.mkdirSync(outDir, { recursive: true });
 
@@ -408,13 +423,18 @@ async function processAllClients() {
       return Number(a.num) - Number(b.num);
     });
 
+    let logoOutUrl = null;
     for (const item of galleryFiles) {
       const buf = fs.readFileSync(item.filePath);
       const variants = await writeResponsiveWebps(buf, outDir, item.id);
       const defaultVariant = variants.find((v) => v.width >= 1200) || variants[variants.length - 1];
+      const url = `/images/clients/${spec.slug}/${defaultVariant.fileName}`;
+      if (item.category === "logo" && !logoOutUrl) {
+        logoOutUrl = `/images/clients/${spec.slug}/${variants[0].fileName}`;
+      }
       galleryData.push({
         id: item.id,
-        src: `/images/clients/${spec.slug}/${defaultVariant.fileName}`,
+        src: url,
         srcset: variants
           .map((v) => `/images/clients/${spec.slug}/${v.fileName} ${v.width}w`)
           .join(", "),
@@ -426,6 +446,7 @@ async function processAllClients() {
 
     generated[spec.slug] = {
       hero: heroData,
+      logo: logoOutUrl,
       ogImage: `/images/clients/${spec.slug}/og.jpg`,
       dominantColours,
       gallery: galleryData,

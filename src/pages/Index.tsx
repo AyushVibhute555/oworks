@@ -414,7 +414,7 @@ export default function Index() {
                           to={`/work/${client.slug}`}
                           className="group block"
                         >
-                          <div className="aspect-[4/5] bg-cream mb-6 overflow-hidden relative border border-divider">
+                          <div className="aspect-[4/3] bg-cream mb-6 overflow-hidden relative border border-divider">
                             <ClientCardThumbnail client={client} />
                             <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500 pointer-events-none" />
                           </div>

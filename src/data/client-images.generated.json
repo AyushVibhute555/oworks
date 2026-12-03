@@ -1,120 +1,1299 @@
 {
   "shree-aaraike-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/shree-aaraike-hospital/hero-1600.webp",
+      "srcset": "/images/clients/shree-aaraike-hospital/hero-600.webp 600w, /images/clients/shree-aaraike-hospital/hero-1200.webp 1200w, /images/clients/shree-aaraike-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 764
+    },
+    "logo": "/images/clients/shree-aaraike-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/shree-aaraike-hospital/og.jpg",
     "dominantColours": [
       "#941D1E",
       "#EFBB89"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/shree-aaraike-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/logo-01-600.webp 600w, /images/clients/shree-aaraike-hospital/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 481
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/shree-aaraike-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/hoarding-01-600.webp 600w, /images/clients/shree-aaraike-hospital/hoarding-01-1200.webp 1200w, /images/clients/shree-aaraike-hospital/hoarding-01-1600.webp 1600w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "flyer-01",
+        "src": "/images/clients/shree-aaraike-hospital/flyer-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/flyer-01-600.webp 600w, /images/clients/shree-aaraike-hospital/flyer-01-1200.webp 612w",
+        "category": "flyer",
+        "width": 612,
+        "height": 844
+      },
+      {
+        "id": "flyer-02",
+        "src": "/images/clients/shree-aaraike-hospital/flyer-02-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/flyer-02-600.webp 600w, /images/clients/shree-aaraike-hospital/flyer-02-1200.webp 612w",
+        "category": "flyer",
+        "width": 612,
+        "height": 840
+      },
+      {
+        "id": "stationery-01",
+        "src": "/images/clients/shree-aaraike-hospital/stationery-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/stationery-01-600.webp 600w, /images/clients/shree-aaraike-hospital/stationery-01-1200.webp 1200w, /images/clients/shree-aaraike-hospital/stationery-01-1600.webp 1228w",
+        "category": "stationery",
+        "width": 1200,
+        "height": 1036
+      },
+      {
+        "id": "stationery-02",
+        "src": "/images/clients/shree-aaraike-hospital/stationery-02-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/stationery-02-600.webp 600w, /images/clients/shree-aaraike-hospital/stationery-02-1200.webp 1200w, /images/clients/shree-aaraike-hospital/stationery-02-1600.webp 1355w",
+        "category": "stationery",
+        "width": 1200,
+        "height": 859
+      },
+      {
+        "id": "stationery-03",
+        "src": "/images/clients/shree-aaraike-hospital/stationery-03-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/stationery-03-600.webp 600w, /images/clients/shree-aaraike-hospital/stationery-03-1200.webp 1200w, /images/clients/shree-aaraike-hospital/stationery-03-1600.webp 1600w",
+        "category": "stationery",
+        "width": 1200,
+        "height": 671
+      },
+      {
+        "id": "ambulance-01",
+        "src": "/images/clients/shree-aaraike-hospital/ambulance-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/ambulance-01-600.webp 600w, /images/clients/shree-aaraike-hospital/ambulance-01-1200.webp 1200w, /images/clients/shree-aaraike-hospital/ambulance-01-1600.webp 1600w",
+        "category": "ambulance",
+        "width": 1200,
+        "height": 1056
+      },
+      {
+        "id": "ambulance-02",
+        "src": "/images/clients/shree-aaraike-hospital/ambulance-02-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/ambulance-02-600.webp 600w, /images/clients/shree-aaraike-hospital/ambulance-02-1200.webp 1200w, /images/clients/shree-aaraike-hospital/ambulance-02-1600.webp 1600w",
+        "category": "ambulance",
+        "width": 1200,
+        "height": 511
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/shree-aaraike-hospital/social-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/social-01-600.webp 600w, /images/clients/shree-aaraike-hospital/social-01-1200.webp 1125w",
+        "category": "social",
+        "width": 1125,
+        "height": 1125
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/shree-aaraike-hospital/social-02-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/social-02-600.webp 600w, /images/clients/shree-aaraike-hospital/social-02-1200.webp 1125w",
+        "category": "social",
+        "width": 1125,
+        "height": 1125
+      },
+      {
+        "id": "internal-01",
+        "src": "/images/clients/shree-aaraike-hospital/internal-01-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/internal-01-600.webp 600w, /images/clients/shree-aaraike-hospital/internal-01-1200.webp 1200w, /images/clients/shree-aaraike-hospital/internal-01-1600.webp 1210w",
+        "category": "internal",
+        "width": 1200,
+        "height": 1000
+      },
+      {
+        "id": "internal-02",
+        "src": "/images/clients/shree-aaraike-hospital/internal-02-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/internal-02-600.webp 600w, /images/clients/shree-aaraike-hospital/internal-02-1200.webp 1200w, /images/clients/shree-aaraike-hospital/internal-02-1600.webp 1210w",
+        "category": "internal",
+        "width": 1200,
+        "height": 1000
+      },
+      {
+        "id": "internal-03",
+        "src": "/images/clients/shree-aaraike-hospital/internal-03-1200.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/internal-03-600.webp 600w, /images/clients/shree-aaraike-hospital/internal-03-1200.webp 1200w, /images/clients/shree-aaraike-hospital/internal-03-1600.webp 1210w",
+        "category": "internal",
+        "width": 1200,
+        "height": 1000
+      },
+      {
+        "id": "internal-04",
+        "src": "/images/clients/shree-aaraike-hospital/internal-04-600.webp",
+        "srcset": "/images/clients/shree-aaraike-hospital/internal-04-600.webp 513w",
+        "category": "internal",
+        "width": 513,
+        "height": 1134
+      }
+    ]
   },
   "adarsh-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/adarsh-hospital/hero-1600.webp",
+      "srcset": "/images/clients/adarsh-hospital/hero-600.webp 600w, /images/clients/adarsh-hospital/hero-1200.webp 1200w, /images/clients/adarsh-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 810
+    },
+    "logo": "/images/clients/adarsh-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/adarsh-hospital/og.jpg",
     "dominantColours": [
       "#CE2E29",
       "#433E3D"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/adarsh-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/logo-01-600.webp 600w, /images/clients/adarsh-hospital/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 342
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/adarsh-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/hoarding-01-600.webp 600w, /images/clients/adarsh-hospital/hoarding-01-1200.webp 1200w, /images/clients/adarsh-hospital/hoarding-01-1600.webp 1600w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 954
+      },
+      {
+        "id": "hoarding-02",
+        "src": "/images/clients/adarsh-hospital/hoarding-02-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/hoarding-02-600.webp 600w, /images/clients/adarsh-hospital/hoarding-02-1200.webp 1200w, /images/clients/adarsh-hospital/hoarding-02-1600.webp 1600w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "file-design-01",
+        "src": "/images/clients/adarsh-hospital/file-design-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/file-design-01-600.webp 600w, /images/clients/adarsh-hospital/file-design-01-1200.webp 1200w, /images/clients/adarsh-hospital/file-design-01-1600.webp 1425w",
+        "category": "file-design",
+        "width": 1200,
+        "height": 733
+      },
+      {
+        "id": "file-design-02",
+        "src": "/images/clients/adarsh-hospital/file-design-02-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/file-design-02-600.webp 600w, /images/clients/adarsh-hospital/file-design-02-1200.webp 1200w, /images/clients/adarsh-hospital/file-design-02-1600.webp 1425w",
+        "category": "file-design",
+        "width": 1200,
+        "height": 747
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/adarsh-hospital/social-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/social-01-600.webp 600w, /images/clients/adarsh-hospital/social-01-1200.webp 900w",
+        "category": "social",
+        "width": 900,
+        "height": 891
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/adarsh-hospital/social-02-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/social-02-600.webp 600w, /images/clients/adarsh-hospital/social-02-1200.webp 900w",
+        "category": "social",
+        "width": 900,
+        "height": 891
+      },
+      {
+        "id": "social-03",
+        "src": "/images/clients/adarsh-hospital/social-03-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/social-03-600.webp 600w, /images/clients/adarsh-hospital/social-03-1200.webp 900w",
+        "category": "social",
+        "width": 900,
+        "height": 891
+      },
+      {
+        "id": "social-04",
+        "src": "/images/clients/adarsh-hospital/social-04-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/social-04-600.webp 600w, /images/clients/adarsh-hospital/social-04-1200.webp 900w",
+        "category": "social",
+        "width": 900,
+        "height": 892
+      },
+      {
+        "id": "poster-01",
+        "src": "/images/clients/adarsh-hospital/poster-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/poster-01-600.webp 600w, /images/clients/adarsh-hospital/poster-01-1200.webp 1125w",
+        "category": "poster",
+        "width": 1125,
+        "height": 1103
+      },
+      {
+        "id": "poster-02",
+        "src": "/images/clients/adarsh-hospital/poster-02-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/poster-02-600.webp 600w, /images/clients/adarsh-hospital/poster-02-1200.webp 1125w",
+        "category": "poster",
+        "width": 1125,
+        "height": 1101
+      },
+      {
+        "id": "invitation-01",
+        "src": "/images/clients/adarsh-hospital/invitation-01-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/invitation-01-600.webp 600w, /images/clients/adarsh-hospital/invitation-01-1200.webp 636w",
+        "category": "invitation",
+        "width": 636,
+        "height": 800
+      },
+      {
+        "id": "invitation-02",
+        "src": "/images/clients/adarsh-hospital/invitation-02-1200.webp",
+        "srcset": "/images/clients/adarsh-hospital/invitation-02-600.webp 600w, /images/clients/adarsh-hospital/invitation-02-1200.webp 636w",
+        "category": "invitation",
+        "width": 636,
+        "height": 795
+      }
+    ]
   },
   "sadbhava-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/sadbhava-hospital/hero-1600.webp",
+      "srcset": "/images/clients/sadbhava-hospital/hero-600.webp 600w, /images/clients/sadbhava-hospital/hero-1200.webp 1200w, /images/clients/sadbhava-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 1535
+    },
+    "logo": "/images/clients/sadbhava-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/sadbhava-hospital/og.jpg",
     "dominantColours": [
       "#0080C6",
       "#00B9AD"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/sadbhava-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/logo-01-600.webp 600w, /images/clients/sadbhava-hospital/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 426
+      },
+      {
+        "id": "building-branding-01",
+        "src": "/images/clients/sadbhava-hospital/building-branding-01-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-01-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-01-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-01-1600.webp 1600w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 455
+      },
+      {
+        "id": "building-branding-02",
+        "src": "/images/clients/sadbhava-hospital/building-branding-02-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-02-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-02-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-02-1600.webp 1600w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 455
+      },
+      {
+        "id": "building-branding-03",
+        "src": "/images/clients/sadbhava-hospital/building-branding-03-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-03-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-03-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-03-1600.webp 1600w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 323
+      },
+      {
+        "id": "building-branding-04",
+        "src": "/images/clients/sadbhava-hospital/building-branding-04-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-04-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-04-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-04-1600.webp 1600w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 657
+      },
+      {
+        "id": "building-branding-05",
+        "src": "/images/clients/sadbhava-hospital/building-branding-05-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-05-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-05-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-05-1600.webp 1389w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "id": "building-branding-06",
+        "src": "/images/clients/sadbhava-hospital/building-branding-06-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/building-branding-06-600.webp 600w, /images/clients/sadbhava-hospital/building-branding-06-1200.webp 1200w, /images/clients/sadbhava-hospital/building-branding-06-1600.webp 1389w",
+        "category": "building-branding",
+        "width": 1200,
+        "height": 637
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/sadbhava-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/hoarding-01-600.webp 600w, /images/clients/sadbhava-hospital/hoarding-01-1200.webp 1200w, /images/clients/sadbhava-hospital/hoarding-01-1600.webp 1489w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 1044
+      },
+      {
+        "id": "hoarding-02",
+        "src": "/images/clients/sadbhava-hospital/hoarding-02-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/hoarding-02-600.webp 600w, /images/clients/sadbhava-hospital/hoarding-02-1200.webp 1200w, /images/clients/sadbhava-hospital/hoarding-02-1600.webp 1440w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 903
+      },
+      {
+        "id": "brochure-01",
+        "src": "/images/clients/sadbhava-hospital/brochure-01-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/brochure-01-600.webp 600w, /images/clients/sadbhava-hospital/brochure-01-1200.webp 1200w, /images/clients/sadbhava-hospital/brochure-01-1600.webp 1600w",
+        "category": "brochure",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "id": "stationery-01",
+        "src": "/images/clients/sadbhava-hospital/stationery-01-1200.webp",
+        "srcset": "/images/clients/sadbhava-hospital/stationery-01-600.webp 600w, /images/clients/sadbhava-hospital/stationery-01-1200.webp 1200w, /images/clients/sadbhava-hospital/stationery-01-1600.webp 1600w",
+        "category": "stationery",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/sadbhava-hospital/social-01-600.webp",
+        "srcset": "/images/clients/sadbhava-hospital/social-01-600.webp 512w",
+        "category": "social",
+        "width": 512,
+        "height": 640
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/sadbhava-hospital/social-02-600.webp",
+        "srcset": "/images/clients/sadbhava-hospital/social-02-600.webp 512w",
+        "category": "social",
+        "width": 512,
+        "height": 614
+      },
+      {
+        "id": "social-03",
+        "src": "/images/clients/sadbhava-hospital/social-03-600.webp",
+        "srcset": "/images/clients/sadbhava-hospital/social-03-600.webp 512w",
+        "category": "social",
+        "width": 512,
+        "height": 640
+      },
+      {
+        "id": "social-04",
+        "src": "/images/clients/sadbhava-hospital/social-04-600.webp",
+        "srcset": "/images/clients/sadbhava-hospital/social-04-600.webp 512w",
+        "category": "social",
+        "width": 512,
+        "height": 640
+      }
+    ]
   },
   "bilva-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/bilva-hospital/hero-1600.webp",
+      "srcset": "/images/clients/bilva-hospital/hero-600.webp 600w, /images/clients/bilva-hospital/hero-1200.webp 1200w, /images/clients/bilva-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 1024
+    },
+    "logo": "/images/clients/bilva-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/bilva-hospital/og.jpg",
     "dominantColours": [
       "#3AA9C8",
       "#5BBD72"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/bilva-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/logo-01-600.webp 600w, /images/clients/bilva-hospital/logo-01-1200.webp 627w",
+        "category": "logo",
+        "width": 627,
+        "height": 302
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/bilva-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/hoarding-01-600.webp 600w, /images/clients/bilva-hospital/hoarding-01-1200.webp 864w",
+        "category": "hoarding",
+        "width": 864,
+        "height": 864
+      },
+      {
+        "id": "flyer-01",
+        "src": "/images/clients/bilva-hospital/flyer-01-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/flyer-01-600.webp 600w, /images/clients/bilva-hospital/flyer-01-1200.webp 874w",
+        "category": "flyer",
+        "width": 874,
+        "height": 1240
+      },
+      {
+        "id": "flyer-02",
+        "src": "/images/clients/bilva-hospital/flyer-02-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/flyer-02-600.webp 600w, /images/clients/bilva-hospital/flyer-02-1200.webp 874w",
+        "category": "flyer",
+        "width": 874,
+        "height": 1240
+      },
+      {
+        "id": "file-design-01",
+        "src": "/images/clients/bilva-hospital/file-design-01-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/file-design-01-600.webp 600w, /images/clients/bilva-hospital/file-design-01-1200.webp 1200w, /images/clients/bilva-hospital/file-design-01-1600.webp 1549w",
+        "category": "file-design",
+        "width": 1200,
+        "height": 1006
+      },
+      {
+        "id": "packaging-01",
+        "src": "/images/clients/bilva-hospital/packaging-01-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/packaging-01-600.webp 600w, /images/clients/bilva-hospital/packaging-01-1200.webp 884w",
+        "category": "packaging",
+        "width": 884,
+        "height": 1103
+      },
+      {
+        "id": "packaging-02",
+        "src": "/images/clients/bilva-hospital/packaging-02-1200.webp",
+        "srcset": "/images/clients/bilva-hospital/packaging-02-600.webp 600w, /images/clients/bilva-hospital/packaging-02-1200.webp 840w",
+        "category": "packaging",
+        "width": 840,
+        "height": 1078
+      }
+    ]
   },
   "brain-and-minds-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/brain-and-minds-hospital/hero-1600.webp",
+      "srcset": "/images/clients/brain-and-minds-hospital/hero-600.webp 600w, /images/clients/brain-and-minds-hospital/hero-1200.webp 1200w, /images/clients/brain-and-minds-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 1067
+    },
+    "logo": "/images/clients/brain-and-minds-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/brain-and-minds-hospital/og.jpg",
     "dominantColours": [
-      "#1D813E",
-      "#D54D27"
+      "#208643",
+      "#D85029"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/brain-and-minds-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/logo-01-600.webp 600w, /images/clients/brain-and-minds-hospital/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 527
+      },
+      {
+        "id": "brand-kit-01",
+        "src": "/images/clients/brain-and-minds-hospital/brand-kit-01-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/brand-kit-01-600.webp 600w, /images/clients/brain-and-minds-hospital/brand-kit-01-1200.webp 1200w, /images/clients/brain-and-minds-hospital/brand-kit-01-1600.webp 1221w",
+        "category": "brand-kit",
+        "width": 1200,
+        "height": 1345
+      },
+      {
+        "id": "brand-kit-02",
+        "src": "/images/clients/brain-and-minds-hospital/brand-kit-02-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/brand-kit-02-600.webp 600w, /images/clients/brain-and-minds-hospital/brand-kit-02-1200.webp 1200w, /images/clients/brain-and-minds-hospital/brand-kit-02-1600.webp 1221w",
+        "category": "brand-kit",
+        "width": 1200,
+        "height": 1526
+      },
+      {
+        "id": "brand-kit-03",
+        "src": "/images/clients/brain-and-minds-hospital/brand-kit-03-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/brand-kit-03-600.webp 600w, /images/clients/brain-and-minds-hospital/brand-kit-03-1200.webp 1200w, /images/clients/brain-and-minds-hospital/brand-kit-03-1600.webp 1220w",
+        "category": "brand-kit",
+        "width": 1200,
+        "height": 1437
+      },
+      {
+        "id": "file-design-01",
+        "src": "/images/clients/brain-and-minds-hospital/file-design-01-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/file-design-01-600.webp 600w, /images/clients/brain-and-minds-hospital/file-design-01-1200.webp 1200w, /images/clients/brain-and-minds-hospital/file-design-01-1600.webp 1499w",
+        "category": "file-design",
+        "width": 1200,
+        "height": 1044
+      },
+      {
+        "id": "stationery-01",
+        "src": "/images/clients/brain-and-minds-hospital/stationery-01-1200.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/stationery-01-600.webp 600w, /images/clients/brain-and-minds-hospital/stationery-01-1200.webp 1200w, /images/clients/brain-and-minds-hospital/stationery-01-1600.webp 1600w",
+        "category": "stationery",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "id": "poster-01",
+        "src": "/images/clients/brain-and-minds-hospital/poster-01-600.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/poster-01-600.webp 557w",
+        "category": "poster",
+        "width": 557,
+        "height": 784
+      },
+      {
+        "id": "poster-02",
+        "src": "/images/clients/brain-and-minds-hospital/poster-02-600.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/poster-02-600.webp 562w",
+        "category": "poster",
+        "width": 562,
+        "height": 792
+      },
+      {
+        "id": "poster-03",
+        "src": "/images/clients/brain-and-minds-hospital/poster-03-600.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/poster-03-600.webp 557w",
+        "category": "poster",
+        "width": 557,
+        "height": 784
+      },
+      {
+        "id": "poster-04",
+        "src": "/images/clients/brain-and-minds-hospital/poster-04-600.webp",
+        "srcset": "/images/clients/brain-and-minds-hospital/poster-04-600.webp 560w",
+        "category": "poster",
+        "width": 560,
+        "height": 791
+      }
+    ]
   },
   "brainix": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/brainix/hero-1600.webp",
+      "srcset": "/images/clients/brainix/hero-600.webp 600w, /images/clients/brainix/hero-1200.webp 1200w, /images/clients/brainix/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 900
+    },
+    "logo": "/images/clients/brainix/logo-01-600.webp",
     "ogImage": "/images/clients/brainix/og.jpg",
     "dominantColours": [
-      "#4B4B4C",
-      "#F72D55"
+      "#4D4D4D",
+      "#F43559"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/brainix/logo-01-1200.webp",
+        "srcset": "/images/clients/brainix/logo-01-600.webp 600w, /images/clients/brainix/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 587
+      },
+      {
+        "id": "poster-01",
+        "src": "/images/clients/brainix/poster-01-1200.webp",
+        "srcset": "/images/clients/brainix/poster-01-600.webp 600w, /images/clients/brainix/poster-01-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-02",
+        "src": "/images/clients/brainix/poster-02-1200.webp",
+        "srcset": "/images/clients/brainix/poster-02-600.webp 600w, /images/clients/brainix/poster-02-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-03",
+        "src": "/images/clients/brainix/poster-03-1200.webp",
+        "srcset": "/images/clients/brainix/poster-03-600.webp 600w, /images/clients/brainix/poster-03-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-04",
+        "src": "/images/clients/brainix/poster-04-1200.webp",
+        "srcset": "/images/clients/brainix/poster-04-600.webp 600w, /images/clients/brainix/poster-04-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-05",
+        "src": "/images/clients/brainix/poster-05-1200.webp",
+        "srcset": "/images/clients/brainix/poster-05-600.webp 600w, /images/clients/brainix/poster-05-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      }
+    ]
   },
   "kamareddy-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/kamareddy-hospital/hero-1600.webp",
+      "srcset": "/images/clients/kamareddy-hospital/hero-600.webp 600w, /images/clients/kamareddy-hospital/hero-1200.webp 1200w, /images/clients/kamareddy-hospital/hero-1600.webp 1304w",
+      "width": 1304,
+      "height": 1002
+    },
+    "logo": "/images/clients/kamareddy-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/kamareddy-hospital/og.jpg",
     "dominantColours": [
-      "#A85531",
-      "#49693D"
+      "#CA9B85",
+      "#A95836"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/kamareddy-hospital/logo-01-600.webp",
+        "srcset": "/images/clients/kamareddy-hospital/logo-01-600.webp 464w",
+        "category": "logo",
+        "width": 464,
+        "height": 262
+      },
+      {
+        "id": "brand-kit-01",
+        "src": "/images/clients/kamareddy-hospital/brand-kit-01-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/brand-kit-01-600.webp 600w, /images/clients/kamareddy-hospital/brand-kit-01-1200.webp 1200w, /images/clients/kamareddy-hospital/brand-kit-01-1600.webp 1575w",
+        "category": "brand-kit",
+        "width": 1200,
+        "height": 1012
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/kamareddy-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-01-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-01-1200.webp 800w",
+        "category": "hoarding",
+        "width": 800,
+        "height": 577
+      },
+      {
+        "id": "hoarding-02",
+        "src": "/images/clients/kamareddy-hospital/hoarding-02-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-02-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-02-1200.webp 800w",
+        "category": "hoarding",
+        "width": 800,
+        "height": 577
+      },
+      {
+        "id": "hoarding-03",
+        "src": "/images/clients/kamareddy-hospital/hoarding-03-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-03-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-03-1200.webp 800w",
+        "category": "hoarding",
+        "width": 800,
+        "height": 577
+      },
+      {
+        "id": "hoarding-04",
+        "src": "/images/clients/kamareddy-hospital/hoarding-04-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-04-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-04-1200.webp 800w",
+        "category": "hoarding",
+        "width": 800,
+        "height": 577
+      },
+      {
+        "id": "hoarding-05",
+        "src": "/images/clients/kamareddy-hospital/hoarding-05-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-05-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-05-1200.webp 800w",
+        "category": "hoarding",
+        "width": 800,
+        "height": 800
+      },
+      {
+        "id": "hoarding-06",
+        "src": "/images/clients/kamareddy-hospital/hoarding-06-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/hoarding-06-600.webp 600w, /images/clients/kamareddy-hospital/hoarding-06-1200.webp 1200w, /images/clients/kamareddy-hospital/hoarding-06-1600.webp 1592w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 253
+      },
+      {
+        "id": "poster-01",
+        "src": "/images/clients/kamareddy-hospital/poster-01-600.webp",
+        "srcset": "/images/clients/kamareddy-hospital/poster-01-600.webp 571w",
+        "category": "poster",
+        "width": 571,
+        "height": 766
+      },
+      {
+        "id": "poster-02",
+        "src": "/images/clients/kamareddy-hospital/poster-02-600.webp",
+        "srcset": "/images/clients/kamareddy-hospital/poster-02-600.webp 571w",
+        "category": "poster",
+        "width": 571,
+        "height": 763
+      },
+      {
+        "id": "poster-03",
+        "src": "/images/clients/kamareddy-hospital/poster-03-600.webp",
+        "srcset": "/images/clients/kamareddy-hospital/poster-03-600.webp 571w",
+        "category": "poster",
+        "width": 571,
+        "height": 763
+      },
+      {
+        "id": "poster-04",
+        "src": "/images/clients/kamareddy-hospital/poster-04-600.webp",
+        "srcset": "/images/clients/kamareddy-hospital/poster-04-600.webp 571w",
+        "category": "poster",
+        "width": 571,
+        "height": 766
+      },
+      {
+        "id": "packaging-01",
+        "src": "/images/clients/kamareddy-hospital/packaging-01-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/packaging-01-600.webp 600w, /images/clients/kamareddy-hospital/packaging-01-1200.webp 960w",
+        "category": "packaging",
+        "width": 960,
+        "height": 830
+      },
+      {
+        "id": "packaging-02",
+        "src": "/images/clients/kamareddy-hospital/packaging-02-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/packaging-02-600.webp 600w, /images/clients/kamareddy-hospital/packaging-02-1200.webp 960w",
+        "category": "packaging",
+        "width": 960,
+        "height": 823
+      },
+      {
+        "id": "internal-01",
+        "src": "/images/clients/kamareddy-hospital/internal-01-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/internal-01-600.webp 600w, /images/clients/kamareddy-hospital/internal-01-1200.webp 675w",
+        "category": "internal",
+        "width": 675,
+        "height": 954
+      },
+      {
+        "id": "internal-02",
+        "src": "/images/clients/kamareddy-hospital/internal-02-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/internal-02-600.webp 600w, /images/clients/kamareddy-hospital/internal-02-1200.webp 674w",
+        "category": "internal",
+        "width": 674,
+        "height": 954
+      },
+      {
+        "id": "internal-03",
+        "src": "/images/clients/kamareddy-hospital/internal-03-1200.webp",
+        "srcset": "/images/clients/kamareddy-hospital/internal-03-600.webp 600w, /images/clients/kamareddy-hospital/internal-03-1200.webp 675w",
+        "category": "internal",
+        "width": 675,
+        "height": 954
+      }
+    ]
   },
   "arka-diagnostic-and-scanning-centre": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/arka-diagnostic-and-scanning-centre/hero-1600.webp",
+      "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/hero-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/hero-1200.webp 1200w, /images/clients/arka-diagnostic-and-scanning-centre/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 793
+    },
+    "logo": "/images/clients/arka-diagnostic-and-scanning-centre/logo-01-600.webp",
     "ogImage": "/images/clients/arka-diagnostic-and-scanning-centre/og.jpg",
     "dominantColours": [
       "#57AFE2",
       "#B14198",
       "#7764AB"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/logo-01-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/logo-01-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 385
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-01-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-01-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/social-01-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-02-600.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-02-600.webp 428w",
+        "category": "social",
+        "width": 428,
+        "height": 537
+      },
+      {
+        "id": "social-03",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-03-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-03-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/social-03-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "social-04",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-04-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-04-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/social-04-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "social-05",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-05-600.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-05-600.webp 378w",
+        "category": "social",
+        "width": 378,
+        "height": 404
+      },
+      {
+        "id": "social-06",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/social-06-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/social-06-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/social-06-1200.webp 736w",
+        "category": "social",
+        "width": 736,
+        "height": 553
+      },
+      {
+        "id": "internal-01",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/internal-01-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/internal-01-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/internal-01-1200.webp 1200w, /images/clients/arka-diagnostic-and-scanning-centre/internal-01-1600.webp 1600w",
+        "category": "internal",
+        "width": 1200,
+        "height": 1035
+      },
+      {
+        "id": "internal-02",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/internal-02-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/internal-02-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/internal-02-1200.webp 1200w, /images/clients/arka-diagnostic-and-scanning-centre/internal-02-1600.webp 1254w",
+        "category": "internal",
+        "width": 1200,
+        "height": 993
+      },
+      {
+        "id": "internal-03",
+        "src": "/images/clients/arka-diagnostic-and-scanning-centre/internal-03-1200.webp",
+        "srcset": "/images/clients/arka-diagnostic-and-scanning-centre/internal-03-600.webp 600w, /images/clients/arka-diagnostic-and-scanning-centre/internal-03-1200.webp 1200w, /images/clients/arka-diagnostic-and-scanning-centre/internal-03-1600.webp 1600w",
+        "category": "internal",
+        "width": 1200,
+        "height": 883
+      }
+    ]
   },
   "gurusharan-arthritis-and-rheumatology-clinic": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/hero-1600.webp",
+      "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/hero-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/hero-1200.webp 1200w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 882
+    },
+    "logo": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/logo-01-600.webp",
     "ogImage": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/og.jpg",
-    "dominantColours": [],
-    "gallery": []
+    "dominantColours": [
+      "#0495D8",
+      "#FCF408"
+    ],
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/logo-01-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/logo-01-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 474
+      },
+      {
+        "id": "carousel-01",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-01-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-01-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-01-1200.webp 640w",
+        "category": "carousel",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "carousel-02",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-02-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-02-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-02-1200.webp 640w",
+        "category": "carousel",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "carousel-03",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-03-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-03-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-03-1200.webp 640w",
+        "category": "carousel",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "carousel-04",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-04-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-04-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-04-1200.webp 640w",
+        "category": "carousel",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "carousel-05",
+        "src": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-05-1200.webp",
+        "srcset": "/images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-05-600.webp 600w, /images/clients/gurusharan-arthritis-and-rheumatology-clinic/carousel-05-1200.webp 640w",
+        "category": "carousel",
+        "width": 640,
+        "height": 640
+      }
+    ]
   },
   "basaveshwar-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/basaveshwar-hospital/hero-1600.webp",
+      "srcset": "/images/clients/basaveshwar-hospital/hero-600.webp 600w, /images/clients/basaveshwar-hospital/hero-1200.webp 1200w, /images/clients/basaveshwar-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 738
+    },
+    "logo": "/images/clients/basaveshwar-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/basaveshwar-hospital/og.jpg",
     "dominantColours": [
-      "#458ECC",
-      "#ACD252"
+      "#458ECB",
+      "#ADD250"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/basaveshwar-hospital/logo-01-600.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/logo-01-600.webp 502w",
+        "category": "logo",
+        "width": 502,
+        "height": 523
+      },
+      {
+        "id": "hoarding-01",
+        "src": "/images/clients/basaveshwar-hospital/hoarding-01-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/hoarding-01-600.webp 600w, /images/clients/basaveshwar-hospital/hoarding-01-1200.webp 1200w, /images/clients/basaveshwar-hospital/hoarding-01-1600.webp 1600w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "hoarding-02",
+        "src": "/images/clients/basaveshwar-hospital/hoarding-02-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/hoarding-02-600.webp 600w, /images/clients/basaveshwar-hospital/hoarding-02-1200.webp 1200w, /images/clients/basaveshwar-hospital/hoarding-02-1600.webp 1600w",
+        "category": "hoarding",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "ambulance-01",
+        "src": "/images/clients/basaveshwar-hospital/ambulance-01-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/ambulance-01-600.webp 600w, /images/clients/basaveshwar-hospital/ambulance-01-1200.webp 1200w, /images/clients/basaveshwar-hospital/ambulance-01-1600.webp 1600w",
+        "category": "ambulance",
+        "width": 1200,
+        "height": 553
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/basaveshwar-hospital/social-01-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/social-01-600.webp 600w, /images/clients/basaveshwar-hospital/social-01-1200.webp 1200w, /images/clients/basaveshwar-hospital/social-01-1600.webp 1600w",
+        "category": "social",
+        "width": 1200,
+        "height": 1162
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/basaveshwar-hospital/social-02-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/social-02-600.webp 600w, /images/clients/basaveshwar-hospital/social-02-1200.webp 675w",
+        "category": "social",
+        "width": 675,
+        "height": 675
+      },
+      {
+        "id": "social-03",
+        "src": "/images/clients/basaveshwar-hospital/social-03-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/social-03-600.webp 600w, /images/clients/basaveshwar-hospital/social-03-1200.webp 800w",
+        "category": "social",
+        "width": 800,
+        "height": 800
+      },
+      {
+        "id": "standee-01",
+        "src": "/images/clients/basaveshwar-hospital/standee-01-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/standee-01-600.webp 600w, /images/clients/basaveshwar-hospital/standee-01-1200.webp 1080w",
+        "category": "standee",
+        "width": 1080,
+        "height": 2160
+      },
+      {
+        "id": "standee-02",
+        "src": "/images/clients/basaveshwar-hospital/standee-02-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/standee-02-600.webp 600w, /images/clients/basaveshwar-hospital/standee-02-1200.webp 1080w",
+        "category": "standee",
+        "width": 1080,
+        "height": 2160
+      },
+      {
+        "id": "internal-01",
+        "src": "/images/clients/basaveshwar-hospital/internal-01-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/internal-01-600.webp 600w, /images/clients/basaveshwar-hospital/internal-01-1200.webp 1200w, /images/clients/basaveshwar-hospital/internal-01-1600.webp 1600w",
+        "category": "internal",
+        "width": 1200,
+        "height": 609
+      },
+      {
+        "id": "internal-02",
+        "src": "/images/clients/basaveshwar-hospital/internal-02-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/internal-02-600.webp 600w, /images/clients/basaveshwar-hospital/internal-02-1200.webp 626w",
+        "category": "internal",
+        "width": 626,
+        "height": 881
+      },
+      {
+        "id": "internal-03",
+        "src": "/images/clients/basaveshwar-hospital/internal-03-1200.webp",
+        "srcset": "/images/clients/basaveshwar-hospital/internal-03-600.webp 600w, /images/clients/basaveshwar-hospital/internal-03-1200.webp 1013w",
+        "category": "internal",
+        "width": 1013,
+        "height": 482
+      }
+    ]
   },
   "heartcare-clinic": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/heartcare-clinic/hero-1600.webp",
+      "srcset": "/images/clients/heartcare-clinic/hero-600.webp 600w, /images/clients/heartcare-clinic/hero-1200.webp 1200w, /images/clients/heartcare-clinic/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 1029
+    },
+    "logo": "/images/clients/heartcare-clinic/logo-01-600.webp",
     "ogImage": "/images/clients/heartcare-clinic/og.jpg",
-    "dominantColours": [],
-    "gallery": []
+    "dominantColours": [
+      "#BB3995",
+      "#F36624"
+    ],
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/heartcare-clinic/logo-01-600.webp",
+        "srcset": "/images/clients/heartcare-clinic/logo-01-600.webp 482w",
+        "category": "logo",
+        "width": 482,
+        "height": 574
+      },
+      {
+        "id": "banner-01",
+        "src": "/images/clients/heartcare-clinic/banner-01-1200.webp",
+        "srcset": "/images/clients/heartcare-clinic/banner-01-600.webp 600w, /images/clients/heartcare-clinic/banner-01-1200.webp 681w",
+        "category": "banner",
+        "width": 681,
+        "height": 925
+      },
+      {
+        "id": "banner-02",
+        "src": "/images/clients/heartcare-clinic/banner-02-1200.webp",
+        "srcset": "/images/clients/heartcare-clinic/banner-02-600.webp 600w, /images/clients/heartcare-clinic/banner-02-1200.webp 1200w, /images/clients/heartcare-clinic/banner-02-1600.webp 1494w",
+        "category": "banner",
+        "width": 1200,
+        "height": 1130
+      },
+      {
+        "id": "banner-03",
+        "src": "/images/clients/heartcare-clinic/banner-03-1200.webp",
+        "srcset": "/images/clients/heartcare-clinic/banner-03-600.webp 600w, /images/clients/heartcare-clinic/banner-03-1200.webp 1200w, /images/clients/heartcare-clinic/banner-03-1600.webp 1600w",
+        "category": "banner",
+        "width": 1200,
+        "height": 225
+      },
+      {
+        "id": "banner-04",
+        "src": "/images/clients/heartcare-clinic/banner-04-1200.webp",
+        "srcset": "/images/clients/heartcare-clinic/banner-04-600.webp 600w, /images/clients/heartcare-clinic/banner-04-1200.webp 1200w",
+        "category": "banner",
+        "width": 1200,
+        "height": 450
+      }
+    ]
   },
   "janani-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/janani-hospital/hero-1600.webp",
+      "srcset": "/images/clients/janani-hospital/hero-600.webp 600w, /images/clients/janani-hospital/hero-1200.webp 1200w, /images/clients/janani-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 792
+    },
+    "logo": "/images/clients/janani-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/janani-hospital/og.jpg",
     "dominantColours": [
-      "#0496D8",
-      "#A9CF3A"
+      "#0296DA",
+      "#ACD53A"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/janani-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/janani-hospital/logo-01-600.webp 600w, /images/clients/janani-hospital/logo-01-1200.webp 960w",
+        "category": "logo",
+        "width": 960,
+        "height": 252
+      },
+      {
+        "id": "social-01",
+        "src": "/images/clients/janani-hospital/social-01-1200.webp",
+        "srcset": "/images/clients/janani-hospital/social-01-600.webp 600w, /images/clients/janani-hospital/social-01-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "social-02",
+        "src": "/images/clients/janani-hospital/social-02-1200.webp",
+        "srcset": "/images/clients/janani-hospital/social-02-600.webp 600w, /images/clients/janani-hospital/social-02-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "id": "social-03",
+        "src": "/images/clients/janani-hospital/social-03-1200.webp",
+        "srcset": "/images/clients/janani-hospital/social-03-600.webp 600w, /images/clients/janani-hospital/social-03-1200.webp 640w",
+        "category": "social",
+        "width": 640,
+        "height": 640
+      }
+    ]
   },
   "shankars-eye-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/shankars-eye-hospital/hero-1600.webp",
+      "srcset": "/images/clients/shankars-eye-hospital/hero-600.webp 600w, /images/clients/shankars-eye-hospital/hero-1200.webp 1200w, /images/clients/shankars-eye-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 689
+    },
+    "logo": "/images/clients/shankars-eye-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/shankars-eye-hospital/og.jpg",
-    "dominantColours": [],
-    "gallery": []
+    "dominantColours": [
+      "#D5ECF6",
+      "#A8A7A7"
+    ],
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/shankars-eye-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/logo-01-600.webp 600w, /images/clients/shankars-eye-hospital/logo-01-1200.webp 1200w",
+        "category": "logo",
+        "width": 1200,
+        "height": 193
+      },
+      {
+        "id": "internal-01",
+        "src": "/images/clients/shankars-eye-hospital/internal-01-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-01-600.webp 600w, /images/clients/shankars-eye-hospital/internal-01-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      },
+      {
+        "id": "internal-02",
+        "src": "/images/clients/shankars-eye-hospital/internal-02-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-02-600.webp 600w, /images/clients/shankars-eye-hospital/internal-02-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      },
+      {
+        "id": "internal-03",
+        "src": "/images/clients/shankars-eye-hospital/internal-03-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-03-600.webp 600w, /images/clients/shankars-eye-hospital/internal-03-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      },
+      {
+        "id": "internal-04",
+        "src": "/images/clients/shankars-eye-hospital/internal-04-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-04-600.webp 600w, /images/clients/shankars-eye-hospital/internal-04-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      },
+      {
+        "id": "internal-05",
+        "src": "/images/clients/shankars-eye-hospital/internal-05-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-05-600.webp 600w, /images/clients/shankars-eye-hospital/internal-05-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      },
+      {
+        "id": "internal-06",
+        "src": "/images/clients/shankars-eye-hospital/internal-06-1200.webp",
+        "srcset": "/images/clients/shankars-eye-hospital/internal-06-600.webp 600w, /images/clients/shankars-eye-hospital/internal-06-1200.webp 676w",
+        "category": "internal",
+        "width": 676,
+        "height": 900
+      }
+    ]
   },
   "atharva-chest-hospital": {
-    "hero": null,
+    "hero": {
+      "src": "/images/clients/atharva-chest-hospital/hero-1600.webp",
+      "srcset": "/images/clients/atharva-chest-hospital/hero-600.webp 600w, /images/clients/atharva-chest-hospital/hero-1200.webp 1200w, /images/clients/atharva-chest-hospital/hero-1600.webp 1600w",
+      "width": 1600,
+      "height": 900
+    },
+    "logo": "/images/clients/atharva-chest-hospital/logo-01-600.webp",
     "ogImage": "/images/clients/atharva-chest-hospital/og.jpg",
     "dominantColours": [
-      "#14B3AB",
-      "#4584B5"
+      "#14B3AA",
+      "#4684B8"
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "id": "logo-01",
+        "src": "/images/clients/atharva-chest-hospital/logo-01-1200.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/logo-01-600.webp 600w, /images/clients/atharva-chest-hospital/logo-01-1200.webp 768w",
+        "category": "logo",
+        "width": 768,
+        "height": 350
+      },
+      {
+        "id": "poster-01",
+        "src": "/images/clients/atharva-chest-hospital/poster-01-1200.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-01-600.webp 600w, /images/clients/atharva-chest-hospital/poster-01-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 967
+      },
+      {
+        "id": "poster-02",
+        "src": "/images/clients/atharva-chest-hospital/poster-02-1200.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-02-600.webp 600w, /images/clients/atharva-chest-hospital/poster-02-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-03",
+        "src": "/images/clients/atharva-chest-hospital/poster-03-1200.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-03-600.webp 600w, /images/clients/atharva-chest-hospital/poster-03-1200.webp 702w",
+        "category": "poster",
+        "width": 702,
+        "height": 993
+      },
+      {
+        "id": "poster-04",
+        "src": "/images/clients/atharva-chest-hospital/poster-04-600.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-04-600.webp 527w",
+        "category": "poster",
+        "width": 527,
+        "height": 727
+      },
+      {
+        "id": "poster-05",
+        "src": "/images/clients/atharva-chest-hospital/poster-05-600.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-05-600.webp 527w",
+        "category": "poster",
+        "width": 527,
+        "height": 744
+      },
+      {
+        "id": "poster-06",
+        "src": "/images/clients/atharva-chest-hospital/poster-06-600.webp",
+        "srcset": "/images/clients/atharva-chest-hospital/poster-06-600.webp 527w",
+        "category": "poster",
+        "width": 527,
+        "height": 744
+      }
+    ]
   }
 }
