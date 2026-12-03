@@ -7,17 +7,20 @@ export const SERVICE_SLUGS = [
 ];
 
 export const WORK_SLUGS = [
-  "shree-aaraike",
-  "sadbhava",
+  "shree-aaraike-hospital",
   "adarsh-hospital",
-  "atharva-chest-hospital",
-  "basaveshwar-hospital",
+  "sadbhava-hospital",
   "bilva-hospital",
-  "bilva-wellness",
-  "brain-and-mind",
+  "brain-and-minds-hospital",
   "brainix",
-  "janani-hospital",
   "kamareddy-hospital",
+  "arka-diagnostic-and-scanning-centre",
+  "gurusharan-arthritis-and-rheumatology-clinic",
+  "basaveshwar-hospital",
+  "heartcare-clinic",
+  "janani-hospital",
+  "shankars-eye-hospital",
+  "atharva-chest-hospital",
 ];
 
 export const FILM_SLUGS = [
@@ -43,7 +46,7 @@ export const ROUTE_ENTRIES = [
   ...WORK_SLUGS.map((slug) => ({
     path: `/work/${slug}`,
     indexable: true,
-    sourceFile: "src/data/work.ts",
+    sourceFile: "src/data/clients.ts",
   })),
   { path: "/partnerships", indexable: true, sourceFile: "src/pages/Partnerships.tsx" },
   { path: "/healthcare", indexable: false, sourceFile: "src/pages/Partnerships.tsx" },

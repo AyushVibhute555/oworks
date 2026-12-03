@@ -1,6 +1,12 @@
 import type { Service } from "@/data/services";
 import { WORK_INDEX_SEO, type Client } from "@/data/clients";
-import { ORGANIZATION_FACTS, SITE_NAME, SITE_URL, normalizeCanonicalUrl } from "@/seo/seo.config";
+import {
+  HEALTHCARE_BRANDING_KEYWORDS,
+  ORGANIZATION_FACTS,
+  SITE_NAME,
+  SITE_URL,
+  normalizeCanonicalUrl,
+} from "@/seo/seo.config";
 
 export interface BreadcrumbItem {
   name: string;
@@ -56,6 +62,7 @@ export function getWebSiteSchema() {
     name: SITE_NAME,
     alternateName: ORGANIZATION_FACTS.name,
     inLanguage: "en-IN",
+    keywords: HEALTHCARE_BRANDING_KEYWORDS.join(", "),
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -169,6 +176,7 @@ export function getWorkIndexSchema(clients: Client[]) {
         description:
           "Healthcare branding work by Oworks Marketing Tech for hospitals and clinics in Kalaburagi (Gulbarga), Bengaluru, Sindhanur and Kerala.",
         inLanguage: "en-IN",
+        keywords: HEALTHCARE_BRANDING_KEYWORDS.join(", "),
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: {
           "@type": "ItemList",

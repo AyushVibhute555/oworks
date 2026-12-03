@@ -17,6 +17,21 @@
       "source": "/blog/:path*",
       "destination": "/insights",
       "permanent": true
+    },
+    {
+      "source": "/work/shree-aaraike",
+      "destination": "/work/shree-aaraike-hospital",
+      "permanent": true
+    },
+    {
+      "source": "/work/sadbhava",
+      "destination": "/work/sadbhava-hospital",
+      "permanent": true
+    },
+    {
+      "source": "/work/brain-and-mind",
+      "destination": "/work/brain-and-minds-hospital",
+      "permanent": true
     }
   ],
   "headers": [

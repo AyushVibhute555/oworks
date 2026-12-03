@@ -1,5 +1,5 @@
 import type { Service } from "@/data/services";
-import type { CaseStudy } from "@/data/work";
+import { WORK_INDEX_SEO, type Client } from "@/data/clients";
 
 export const SITE_URL = "https://oworks.in";
 export const SITE_NAME = "Oworks";
@@ -31,6 +31,15 @@ export const ORGANIZATION_FACTS = {
   description:
     "Oworks Marketing Tech Pvt Ltd is a Bengaluru-based healthcare-first communication, branding, films, digital systems, signage and physical experience studio.",
 };
+
+export const HEALTHCARE_BRANDING_KEYWORDS = [
+  "healthcare branding agency Bengaluru",
+  "hospital branding agency Karnataka",
+  "hospital logo design",
+  "hospital hoarding design",
+  "medical stationery design",
+  "hospital social media creatives",
+] as const;
 
 export const INDEXABLE_ROBOTS = "index,follow,max-image-preview:large";
 export const NOINDEX_ROBOTS = "noindex,follow";
@@ -71,9 +80,9 @@ export function fitDescription(text: string, cta = "Explore our work."): string 
 
 export const STATIC_PAGE_SEO: Record<string, RouteSeoMeta> = {
   "/": {
-    title: "Oworks - Healthcare Communication Studio in Bengaluru",
+    title: "Oworks - Healthcare Branding Agency Bengaluru, Karnataka",
     description:
-      "Oworks works with hospitals and organisations in Bengaluru across monthly content, brand systems, films, websites and spaces. Start a project with our team.",
+      "Hospital branding agency in Bengaluru, Karnataka for hospital logo, hoarding, medical stationery design and social media creatives. Start a project.",
     path: "/",
     robots: INDEXABLE_ROBOTS,
   },
@@ -92,9 +101,8 @@ export const STATIC_PAGE_SEO: Record<string, RouteSeoMeta> = {
     robots: INDEXABLE_ROBOTS,
   },
   "/work": {
-    title: "Selected Healthcare Work & Case Studies | Oworks",
-    description:
-      "View selected hospital branding, monthly communication, clinical film and wayfinding case studies across Karnataka by Oworks Bengaluru. Explore our projects.",
+    title: WORK_INDEX_SEO.title,
+    description: WORK_INDEX_SEO.description,
     path: "/work",
     robots: INDEXABLE_ROBOTS,
   },
@@ -209,18 +217,17 @@ export function getServiceSeo(service: Service): RouteSeoMeta {
   };
 }
 
-export function getWorkSeo(study: CaseStudy): RouteSeoMeta {
-  const shortClient = study.client.length > 36 ? study.client.replace(/\s+Hospital$/i, "") : study.client;
-  const candidateTitle = `${shortClient} Case Study | Oworks`;
-  const title = candidateTitle.length <= 60 ? candidateTitle : `${shortClient} | Oworks`.slice(0, 60);
-
-  const baseDesc = `${study.client} (${study.location}): ${study.summary}`;
-  const description = fitDescription(baseDesc, "View case study.");
+export function getWorkSeo(client: Client): RouteSeoMeta {
+  const imageUrl = client.ogImage.startsWith("http")
+    ? client.ogImage
+    : `${SITE_URL}${client.ogImage}`;
 
   return {
-    title,
-    description,
-    path: `/work/${study.slug}`,
-    robots: INDEXABLE_ROBOTS,
+    title: client.seoTitle,
+    description: client.metaDescription,
+    path: `/work/${client.slug}`,
+    imageUrl,
+    imageAlt: client.heroAlt,
+    robots: client.draft ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS,
   };
 }
