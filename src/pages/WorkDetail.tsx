@@ -12,7 +12,7 @@ import {
 } from "@/data/clients";
 import { Seo } from "@/components/seo/Seo";
 import { INDEXABLE_ROBOTS, NOINDEX_ROBOTS, SITE_URL } from "@/seo/seo.config";
-import { getInnerPageSchema } from "@/seo/schema";
+import { getWorkDetailSchema } from "@/seo/schema";
 import NotFound from "@/pages/NotFound";
 
 export default function WorkDetail() {
@@ -50,11 +50,7 @@ export default function WorkDetail() {
     ? client.ogImage
     : `${SITE_URL}${client.ogImage}`;
 
-  const schema = getInnerPageSchema([
-    { name: "Home", path: "/" },
-    { name: "Work", path: "/work" },
-    { name: client.name, path: `/work/${client.slug}` },
-  ]);
+  const schema = getWorkDetailSchema(client);
 
   return (
     <Layout>

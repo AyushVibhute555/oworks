@@ -11,12 +11,9 @@ import {
 } from "@/data/clients";
 import { Seo } from "@/components/seo/Seo";
 import { INDEXABLE_ROBOTS } from "@/seo/seo.config";
-import { getInnerPageSchema } from "@/seo/schema";
+import { getWorkIndexSchema } from "@/seo/schema";
 
-const workIndexSchema = getInnerPageSchema([
-  { name: "Home", path: "/" },
-  { name: "Work", path: "/work" },
-]);
+const workIndexSchema = getWorkIndexSchema(CLIENTS);
 
 export default function Work() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");

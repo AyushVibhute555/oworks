@@ -1,5 +1,5 @@
 import type { Service } from "@/data/services";
-import type { CaseStudy } from "@/data/work";
+import { WORK_INDEX_SEO, type Client } from "@/data/clients";
 import { ORGANIZATION_FACTS, SITE_NAME, SITE_URL, normalizeCanonicalUrl } from "@/seo/seo.config";
 
 export interface BreadcrumbItem {
@@ -154,22 +154,65 @@ export function getServiceDetailSchema(service: Service) {
   );
 }
 
-export function getWorkDetailSchema(study: CaseStudy) {
+export function getWorkIndexSchema(clients: Client[]) {
   return getInnerPageSchema(
     [
       { name: "Home", path: "/" },
       { name: "Work", path: "/work" },
-      { name: study.client, path: `/work/${study.slug}` },
+    ],
+    [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/work#collection`,
+        url: `${SITE_URL}/work`,
+        name: WORK_INDEX_SEO.title,
+        description:
+          "Healthcare branding work by Oworks Marketing Tech for hospitals and clinics in Kalaburagi (Gulbarga), Bengaluru, Sindhanur and Kerala.",
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: {
+          "@type": "ItemList",
+          "@id": `${SITE_URL}/work#list`,
+          itemListOrder: "https://schema.org/ItemListOrderAscending",
+          numberOfItems: clients.length,
+          itemListElement: clients.map((client, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: client.name,
+            url: `${SITE_URL}/work/${client.slug}`,
+          })),
+        },
+      },
+    ]
+  );
+}
+
+export function getWorkDetailSchema(client: Client) {
+  const imageUrl = client.ogImage.startsWith("http")
+    ? client.ogImage
+    : `${SITE_URL}${client.ogImage}`;
+
+  return getInnerPageSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Work", path: "/work" },
+      { name: client.name, path: `/work/${client.slug}` },
     ],
     [
       {
         "@type": "CreativeWork",
-        "@id": `${SITE_URL}/work/${study.slug}#case-study`,
-        name: `${study.client} — ${study.title}`,
-        description: study.summary,
-        url: `${SITE_URL}/work/${study.slug}`,
+        "@id": `${SITE_URL}/work/${client.slug}#case-study`,
+        name: client.h1,
+        description: client.metaDescription,
+        url: `${SITE_URL}/work/${client.slug}`,
+        image: imageUrl,
         creator: { "@id": `${SITE_URL}/#organization` },
-        about: study.specialty,
+        about: {
+          "@type": "Organization",
+          name: client.name,
+        },
+        keywords: client.keywords.join(", "),
+        ...(client.mentionsKannada ? { inLanguage: ["en", "kn"] } : {}),
       },
     ]
   );
