@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactLenis, type LenisRef } from "lenis/react";
 import gsap from "gsap";
@@ -10,6 +10,8 @@ import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
 import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import { ClientCardThumbnail } from "@/components/shared/ClientCardThumbnail";
+import { FilmShowreelBox } from "@/components/shared/FilmShowreelBox";
+import { PortfolioVideoDownload } from "@/components/shared/PortfolioVideoDownload";
 import { OptimizedImage } from "@/components/shared/OptimizedImage";
 import StickyContentWrapper from "@/components/ui/sticky-content-wrapper";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
@@ -511,26 +513,19 @@ export default function Index() {
                       viewport={{ once: true }}
                       transition={{ duration: 1 }}
                     >
-                      <div className="aspect-[4/5] md:aspect-video bg-neutral-900 relative group cursor-pointer overflow-hidden border border-white/10 shadow-2xl">
-                        <OptimizedImage
-                          src="/Service/Films and Documentaries.png"
-                          alt="Films and documentaries studio camera and edit suite"
-                          loading="lazy"
-                          className="w-full h-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center bg-ink/20 group-hover:bg-ink/40 transition-colors duration-500">
-                          <PlayCircle
-                            className="w-24 h-24 text-white opacity-90 group-hover:opacity-100 transition-all group-hover:scale-110 duration-500"
-                            strokeWidth={1}
-                          />
-                        </div>
-                        <div className="absolute bottom-6 left-6 right-6 flex justify-between text-sm uppercase tracking-widest text-white/90">
-                          <span>Institutional Film</span>
-                          <span>Research & Production</span>
-                        </div>
-                      </div>
+                      <FilmShowreelBox />
                     </motion.div>
                   </div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="mt-14 md:mt-16"
+                  >
+                    <PortfolioVideoDownload variant="dark" />
+                  </motion.div>
                 </div>
               </section>
 

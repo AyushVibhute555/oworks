@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { z } from "zod";
 import { Layout } from "@/components/layout/Layout";
+import { PortfolioVideoDownload } from "@/components/shared/PortfolioVideoDownload";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
@@ -9,18 +10,7 @@ import { Seo } from "@/components/seo/Seo";
 import { NOINDEX_ROBOTS, STATIC_PAGE_SEO } from "@/seo/seo.config";
 import { getContactPageSchema } from "@/seo/schema";
 import { trackGenerateLead } from "@/lib/analytics";
-
-// Google Apps Script web app URL (ends with /exec), set in .env and your hosting env vars
-const RAW_ENQUIRY_ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined)?.trim() || "";
-const ENQUIRY_ENDPOINT = (() => {
-  if (!RAW_ENQUIRY_ENDPOINT) return "";
-  try {
-    const parsed = new URL(RAW_ENQUIRY_ENDPOINT);
-    return parsed.protocol === "https:" ? parsed.toString() : "";
-  } catch {
-    return "";
-  }
-})();
+import { getEnquiryEndpoint, submitToGoogleSheet } from "@/lib/enquiry";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(120, "Name is too long."),
@@ -108,7 +98,7 @@ export default function Contact() {
       return;
     }
 
-    if (!ENQUIRY_ENDPOINT) {
+    if (!getEnquiryEndpoint()) {
       setError("The enquiry form is not configured yet. Please email us at connect@oworks.in.");
       return;
     }
@@ -117,22 +107,9 @@ export default function Contact() {
     setError("");
 
     try {
-      const res = await fetch(ENQUIRY_ENDPOINT, {
-        method: "POST",
-        // text/plain avoids a CORS preflight request, which Apps Script cannot answer
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          ...parsed.data,
-          website: "", // spam trap verified empty
-          pageUrl: window.location.origin + window.location.pathname,
-        }),
-      });
+      const result = await submitToGoogleSheet(parsed.data);
 
-      if (!res.ok) throw new Error("Submission request failed");
-      const result = await res.json();
-      if (!result.ok) throw new Error("Submission rejected");
-
-      setReference(typeof result.reference === "string" ? result.reference : "");
+      setReference(result.reference ?? "");
       setIsSuccess(true);
       trackGenerateLead({
         enquiryType: parsed.data.enquiryType,
@@ -486,6 +463,15 @@ export default function Contact() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* Full Portfolio Video Download Gate */}
+      <section className="py-16 md:py-24 bg-white border-t border-divider">
+        <div className="container-editorial">
+          <ScrollReveal>
+            <PortfolioVideoDownload variant="light" />
+          </ScrollReveal>
         </div>
       </section>
     </Layout>
