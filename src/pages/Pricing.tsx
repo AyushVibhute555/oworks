@@ -78,7 +78,7 @@ export default function Pricing() {
                 Monthly Partnerships
               </span>
               <h2 className="text-3xl md:text-5xl font-serif text-ink leading-tight mb-4">
-                Productised monthly communication plans.
+                Healthcare monthly communication plans.
               </h2>
               <p className="text-lg text-ink-light leading-relaxed">
                 Three structured monthly retainers with defined shoot time, video and creative units, publishing coordination and clear exclusions.
