@@ -9,8 +9,9 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "Work", path: "/work" },
-  { name: "Healthcare", path: "/healthcare" },
+  { name: "Industries", path: "/industries" },
   { name: "Capabilities", path: "/services" },
+  { name: "Pricing", path: "/pricing" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },
 ];
@@ -75,7 +76,7 @@ export function Header() {
               className={cn(
                 "h-8 md:h-10 w-auto object-contain transition-all duration-300",
                 isHomeHeroTop &&
-                  "brightness-0 invert md:landscape:brightness-100 md:landscape:invert-0 lg:brightness-100 lg:invert-0"
+                "brightness-0 invert md:landscape:brightness-100 md:landscape:invert-0 lg:brightness-100 lg:invert-0"
               )}
             />
           </Link>
@@ -83,7 +84,7 @@ export function Header() {
           {/* Desktop Navigation - Absolutely Centered */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full justify-center pointer-events-none z-10"
+            className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full justify-center pointer-events-none z-10"
           >
             <motion.div
               layout
@@ -94,13 +95,13 @@ export function Header() {
           </nav>
 
           {/* Desktop Right Spacer to balance the Logo */}
-          <div className="hidden md:block w-[100px]" />
+          <div className="hidden lg:block w-[100px]" />
 
-          {/* Mobile Menu Button */}
+          {/* Mobile & Tablet Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className={cn(
-              "md:hidden p-2 -mr-2 transition-colors duration-500 relative z-20",
+              "lg:hidden p-2 -mr-2 transition-colors duration-500 relative z-20",
               isHomeHeroTop
                 ? "text-white drop-shadow-md hover:opacity-75"
                 : "text-ink hover:opacity-70"
@@ -112,7 +113,7 @@ export function Header() {
         </div>
       </motion.header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile & Tablet Menu Overlay */}
       <div
         role="dialog"
         aria-modal="true"
@@ -120,7 +121,7 @@ export function Header() {
         aria-hidden={!isMobileMenuOpen}
         {...(!isMobileMenuOpen ? ({ inert: "" } as Record<string, string>) : {})}
         className={cn(
-          "fixed inset-0 z-[100] bg-background transition-all duration-500 ease-editorial md:hidden h-dvh",
+          "fixed inset-0 z-[100] bg-background transition-all duration-500 ease-editorial lg:hidden h-dvh",
           isMobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"

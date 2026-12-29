@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://oworks.in/</loc>
-    <lastmod>2026-12-03T18:44:56+05:30</lastmod>
+    <lastmod>2026-12-04T11:13:04+05:30</lastmod>
   </url>
   <url>
     <loc>https://oworks.in/about</loc>
@@ -97,6 +97,10 @@
     <lastmod>2026-12-03T15:11:39+05:30</lastmod>
   </url>
   <url>
+    <loc>https://oworks.in/pricing</loc>
+    <lastmod>2026-12-29T08:57:33.702Z</lastmod>
+  </url>
+  <url>
     <loc>https://oworks.in/films</loc>
     <lastmod>2026-12-02T17:18:35+05:30</lastmod>
   </url>
@@ -110,6 +114,6 @@
   </url>
   <url>
     <loc>https://oworks.in/contact</loc>
-    <lastmod>2026-12-02T17:20:14+05:30</lastmod>
+    <lastmod>2026-12-04T11:13:04+05:30</lastmod>
   </url>
 </urlset>

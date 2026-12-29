@@ -1,10 +1,6 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ReactLenis, type LenisRef } from "lenis/react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 
 import { Layout } from "@/components/layout/Layout";
 import CreativeHero from "@/components/ui/creative-hero";
@@ -110,57 +106,13 @@ const serviceItems = services.map((service) => ({
 
 // ─── Page ────────────────────────────────────────────────────────────
 export default function Index() {
-  const containerRef = useRef(null);
-  const lenisRef = useRef<LenisRef>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const update = (time: number) => {
-      lenisRef.current?.lenis?.raf(time * 1000);
-    };
-
-    gsap.ticker.add(update);
-
-    const lenis = lenisRef.current?.lenis;
-    if (lenis) {
-      lenis.on("scroll", ScrollTrigger.update);
-    }
-
-    return () => {
-      gsap.ticker.remove(update);
-      lenis?.off("scroll", ScrollTrigger.update);
-    };
-  }, []);
-
   return (
     <>
       <Seo {...STATIC_PAGE_SEO["/"]} jsonLd={getHomeSchema()} />
-      <style>{`
-        html, body {
-          overflow-x: clip;
-          max-width: 100%;
-        }
-        * {
-          scrollbar-width: thin;
-        }
-      `}</style>
-
       <div className="w-full overflow-x-clip">
-        <ReactLenis
-          ref={lenisRef}
-          root
-          options={{
-            lerp: 0.05,
-            wheelMultiplier: 0.8,
-            smoothWheel: true,
-            autoRaf: false,
-            prevent: (node) => !!node.closest(".rcb-chat-window"),
-          }}
-        >
-          <Layout>
-            <div ref={containerRef} className="w-full overflow-x-clip">
-              <CreativeHero />
+        <Layout>
+          <div className="w-full overflow-x-clip">
+            <CreativeHero />
 
               {/* ─── Section 1: Hero Copy ─────────────────────────────── */}
               <section
@@ -709,8 +661,7 @@ export default function Index() {
               </section>
             </div>
           </Layout>
-        </ReactLenis>
-      </div>
+        </div>
     </>
   );
 }

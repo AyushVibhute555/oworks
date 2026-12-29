@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ScrollToTop } from "./components/shared/ScrollToTop";
+import { SmoothScrollProvider } from "./components/shared/SmoothScrollProvider";
 import { initAnalytics, setupInteractionTracking, trackPageView } from "./lib/analytics";
 import { setChatbotNavigator } from "./lib/chatbot-navigation";
 
@@ -92,9 +93,11 @@ export function RootLayout() {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <ScrollToTop />
-        <Outlet />
-        <ClientChatBot />
+        <SmoothScrollProvider>
+          <ScrollToTop />
+          <Outlet />
+          <ClientChatBot />
+        </SmoothScrollProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -49,6 +49,7 @@ export const ROUTE_ENTRIES = [
     sourceFile: "src/data/clients.ts",
   })),
   { path: "/partnerships", indexable: true, sourceFile: "src/pages/Partnerships.tsx" },
+  { path: "/pricing", indexable: true, sourceFile: "src/pages/Pricing.tsx" },
   { path: "/healthcare", indexable: false, sourceFile: "src/pages/Partnerships.tsx" },
   { path: "/films", indexable: true, sourceFile: "src/pages/Films.tsx" },
   ...FILM_SLUGS.map((slug) => ({

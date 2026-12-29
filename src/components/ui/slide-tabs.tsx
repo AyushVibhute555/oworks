@@ -91,7 +91,7 @@ const Tab = React.forwardRef<HTMLLIElement, TabProps>(
             opacity: 1,
           });
         }}
-        className="relative z-10 block cursor-pointer px-4 py-1.5 text-sm md:text-base font-medium text-white mix-blend-difference transition-colors"
+        className="relative z-10 block cursor-pointer px-2.5 lg:px-4 py-1.5 text-xs sm:text-sm lg:text-base font-medium whitespace-nowrap text-white mix-blend-difference transition-colors"
       >
         <Link to={to} className="w-full h-full block">
           {children}

@@ -88,8 +88,9 @@ export const chatbotStyles: Styles = {
 // Dynamic Chatbot Flow grounded in website content (with optional API proxy)
 export const chatbotFlow: Flow = {
     start: {
-        message: "Hello! I am the Oworks AI concierge. Ask me about our healthcare branding services, monthly hospital partnerships, our 14 client case studies, documentary films, or how to reach our team.",
+        message: "Hello! I am the Oworks AI concierge. Ask me about our plans and pricing, healthcare branding services, monthly hospital partnerships, our 14 client case studies, documentary films, or how to reach our team.",
         options: [
+            "Plans & Pricing",
             "Our Services",
             "Healthcare Clients",
             "Monthly Partnerships",

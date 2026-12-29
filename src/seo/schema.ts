@@ -1,5 +1,6 @@
 import type { Service } from "@/data/services";
 import { WORK_INDEX_SEO, type Client } from "@/data/clients";
+import { CLARITY_REVIEW, MONTHLY_PLANS, PROJECT_SERVICES } from "@/data/pricing";
 import {
   HEALTHCARE_BRANDING_KEYWORDS,
   ORGANIZATION_FACTS,
@@ -223,5 +224,55 @@ export function getWorkDetailSchema(client: Client) {
         ...(client.mentionsKannada ? { inLanguage: ["en", "kn"] } : {}),
       },
     ]
+  );
+}
+
+export function getPricingPageSchema() {
+  const offers = [
+    ...MONTHLY_PLANS.map((plan) => ({
+      "@type": "Offer",
+      name: `${plan.name} Monthly Partnership`,
+      description: `${plan.bestFor}. Includes: ${plan.included.join(", ")}.`,
+      price: plan.priceNumeric,
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing#${plan.slug}`,
+    })),
+    {
+      "@type": "Offer",
+      name: CLARITY_REVIEW.name,
+      description: CLARITY_REVIEW.summary,
+      price: CLARITY_REVIEW.priceNumeric,
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing#clarity-review`,
+    },
+    ...PROJECT_SERVICES.map((proj) => ({
+      "@type": "Offer",
+      name: proj.name,
+      description: `Defined starting scope: ${proj.definedScope.join(", ")}.`,
+      price: proj.feeNumeric,
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing#${proj.slug}`,
+    })),
+  ];
+
+  return getInnerPageSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Pricing", path: "/pricing" },
+    ],
+    [
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/pricing#offer-catalog`,
+        name: "Healthcare Marketing Plans and Pricing",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        url: `${SITE_URL}/pricing`,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Oworks Healthcare Partnerships & Pricing Scopes",
+          itemListElement: offers,
+        },
+      },
+    ],
   );
 }

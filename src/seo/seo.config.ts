@@ -113,6 +113,13 @@ export const STATIC_PAGE_SEO: Record<string, RouteSeoMeta> = {
     path: "/partnerships",
     robots: INDEXABLE_ROBOTS,
   },
+  "/pricing": {
+    title: "Healthcare Marketing Plans & Pricing | Oworks",
+    description:
+      "Compare Oworks monthly hospital partnerships (Focus, Healthcare Partner, Campaign Partner), ₹25,000 Clarity Review and project pricing scopes.",
+    path: "/pricing",
+    robots: INDEXABLE_ROBOTS,
+  },
   "/healthcare": {
     title: "Healthcare Communication Practice | Oworks",
     description:

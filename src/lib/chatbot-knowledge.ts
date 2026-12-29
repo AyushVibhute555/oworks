@@ -1,4 +1,14 @@
 import { CLIENTS, SERVICE_TAG_TAXONOMY, WORK_INDEX_SEO, type Client } from "@/data/clients";
+import {
+  CLARITY_REVIEW,
+  MONTHLY_PLANS,
+  PRICING_FAQS,
+  PRICING_PAGE_COPY,
+  PROJECT_SERVICES,
+  PURCHASING_RULES,
+  SPECIALIST_PROJECTS,
+  UNIT_DEFINITIONS,
+} from "@/data/pricing";
 import { industries } from "@/data/industries";
 import { services as primaryServices } from "@/data/services";
 import { company, services as agencyDisciplines } from "@/data/site";
@@ -129,9 +139,121 @@ function hasLocationOrOfficeIntent(normalizedQuery: string): boolean {
 }
 
 function hasPricingIntent(normalizedQuery: string): boolean {
-  return /\b(price|pricing|cost|charge|charges|fee|fees|quote|quotation|budget|investment|how much|rate|rates|package|packages|plan|plans|retainer cost)\b/.test(
+  return /\b(price|pricing|cost|costing|charge|charges|fee|fees|quote|quotation|budget|investment|how much|rate|rates|package|packages|plan|plans|retainer|retainers|tariff)\b/.test(
     normalizedQuery,
   );
+}
+
+function matchSpecificPricingItem(normalizedQuery: string): ChatMatchResult | null {
+  // Monthly plans
+  if (
+    /\b(focus plan|60000|60 000)\b/.test(normalizedQuery) ||
+    (/\bfocus\b/.test(normalizedQuery) && hasPricingIntent(normalizedQuery))
+  ) {
+    const plan = MONTHLY_PLANS[0];
+    return {
+      reply: `${plan.name} (${plan.price}/${plan.billingCycle}, excl. taxes) — "${plan.summary}" Best for: ${plan.bestFor}. Includes each month: ${plan.included.join(", ")}. ${PRICING_PAGE_COPY.priceNote}`,
+      showContactCta: true,
+      contactQueryType: "health",
+      suggestedLinks: [
+        { label: "View All Pricing", to: "/pricing#monthly-plans" },
+      ],
+    };
+  }
+
+  if (/\b(healthcare partner|85000|85 000|recommended plan|middle plan)\b/.test(normalizedQuery)) {
+    const plan = MONTHLY_PLANS[1];
+    return {
+      reply: `${plan.name} (${plan.price}/${plan.billingCycle}, excl. taxes — ${plan.badge}) — "${plan.summary}" Best for: ${plan.bestFor}. Includes each month: ${plan.included.join(", ")}. ${PRICING_PAGE_COPY.priceNote}`,
+      showContactCta: true,
+      contactQueryType: "health",
+      suggestedLinks: [
+        { label: "View All Pricing", to: "/pricing#monthly-plans" },
+      ],
+    };
+  }
+
+  if (/\b(campaign partner|120000|1 20 000)\b/.test(normalizedQuery)) {
+    const plan = MONTHLY_PLANS[2];
+    return {
+      reply: `${plan.name} (${plan.price}/${plan.billingCycle}, excl. taxes) — "${plan.summary}" Best for: ${plan.bestFor}. Includes each month: ${plan.included.join(", ")}. ${PRICING_PAGE_COPY.priceNote}`,
+      showContactCta: true,
+      contactQueryType: "health",
+      suggestedLinks: [
+        { label: "View All Pricing", to: "/pricing#monthly-plans" },
+      ],
+    };
+  }
+
+  // Clarity Review
+  if (/\b(clarity review|25000|25 000|90 day|90-day|first step|desk review)\b/.test(normalizedQuery)) {
+    return {
+      reply: `${CLARITY_REVIEW.name} — ${CLARITY_REVIEW.price} (taxes extra): ${CLARITY_REVIEW.summary} Fixed scope: ${CLARITY_REVIEW.fixedScope.join(", ")}. ${CLARITY_REVIEW.turnaround} ${CLARITY_REVIEW.exclusions}`,
+      showContactCta: true,
+      contactQueryType: "brand",
+      suggestedLinks: [
+        { label: "See Clarity Review", to: "/pricing#clarity-review" },
+      ],
+    };
+  }
+
+  // Productised starting projects
+  const projectMatchers: Array<{ pattern: RegExp; slug: string }> = [
+    { pattern: /\b(brand foundation)\b/, slug: "brand-foundation" },
+    { pattern: /\b(healthcare website|website cost|website price|website fee|website budget)\b/, slug: "healthcare-website" },
+    { pattern: /\b(hospital story film|story film|150000|1 50 000|documentary cost|documentary price|film cost|film price|video cost)\b/, slug: "hospital-story-film" },
+    { pattern: /\b(launch communication|launch cost|launch price|250000|2 50 000)\b/, slug: "launch-communication" },
+    { pattern: /\b(wayfinding review|experience review|wayfinding cost|signage cost|50000|50 000)\b/, slug: "experience-and-wayfinding-review" },
+  ];
+
+  for (const pm of projectMatchers) {
+    if (pm.pattern.test(normalizedQuery)) {
+      const proj = PROJECT_SERVICES.find((p) => p.slug === pm.slug);
+      if (proj) {
+        return {
+          reply: `${proj.name} starts at ${proj.startingFee} (excl. taxes). Defined scope: ${proj.definedScope.join(", ")}. Main exclusions: ${proj.mainExclusions.join(", ")}.${proj.note ? ` ${proj.note}` : ""}`,
+          showContactCta: true,
+          contactQueryType: proj.enquiryType,
+          suggestedLinks: [
+            { label: "View All Pricing", to: `/pricing#${proj.slug}` },
+          ],
+        };
+      }
+    }
+  }
+
+  // Unit definitions / shoot hours / revisions / inclusions FAQs
+  if (/\b(short video|designed post|four-hour|4-hour|four hour|4 hour|shoot hours|revisions|revision rounds|carry forward|unused allowance)\b/.test(normalizedQuery)) {
+    return {
+      reply: `${UNIT_DEFINITIONS.map((u) => `${u.title}: ${u.detail}`).join(" ")}`,
+      showContactCta: false,
+      suggestedLinks: [
+        { label: "View Pricing & Unit Rules", to: "/pricing" },
+      ],
+    };
+  }
+
+  if (/\b(include ads|ads included|media spend|seo included|guarantee patient|doctor time|doctors need|who owns|account ownership|travel|outside bengaluru)\b/.test(normalizedQuery)) {
+    const matchedFaq = PRICING_FAQS.find((faq) => {
+      const q = normalizeText(faq.question);
+      return (
+        (/ads|seo|media spend/.test(normalizedQuery) && q.includes("ads or seo")) ||
+        (/doctor/.test(normalizedQuery) && q.includes("doctors")) ||
+        (/guarantee/.test(normalizedQuery) && q.includes("guarantee")) ||
+        (/owns|ownership/.test(normalizedQuery) && q.includes("owns")) ||
+        (/travel|outside|international/.test(normalizedQuery) && q.includes("outside"))
+      );
+    });
+    if (matchedFaq) {
+      return {
+        reply: `${matchedFaq.question} ${matchedFaq.answer}`,
+        showContactCta: true,
+        suggestedLinks: [{ label: "View Pricing FAQs", to: "/pricing" }],
+      };
+    }
+  }
+
+  return null;
 }
 
 function hasActionBuyingCue(normalizedQuery: string): boolean {
@@ -459,14 +581,26 @@ export function matchWebsiteKnowledge(rawInput: string): ChatMatchResult {
     };
   }
 
-  // Pricing / Cost / Quote enquiries (never invent unlisted numbers)
+  // Specific Plan, Project Cost, Clarity Review, or Unit Rule match
+  const specificPricing = matchSpecificPricingItem(normalized);
+  if (specificPricing) {
+    return specificPricing;
+  }
+
+  // General Pricing / Plans overview
   if (hasPricingIntent(normalized)) {
     const queryType = inferContactType(normalized);
+    const planSummary = MONTHLY_PLANS.map(
+      (p) => `${p.name} (${p.price}/month)`,
+    ).join(", ");
+    const projectSummary = PROJECT_SERVICES.map(
+      (p) => `${p.name} (${p.startingFee})`,
+    ).join(", ");
     return {
-      reply: `We tailor scopes based on your hospital or organisation's priorities, specialty count, deliverables, and monthly or project cadence rather than fixed public rate cards. Share your requirements via our Contact page or email ${company.email} and our team will prepare a tailored proposal within two working days.`,
+      reply: `Oworks offers productised monthly healthcare partnerships — ${planSummary}; a ${CLARITY_REVIEW.price} ${CLARITY_REVIEW.name} (90-day action plan in ~10 working days); and starting project scopes: ${projectSummary}. ${PRICING_PAGE_COPY.priceNote}`,
       showContactCta: true,
-      contactQueryType: queryType,
-      suggestedLinks: [{ label: "Monthly Partnerships", to: "/partnerships" }],
+      contactQueryType: queryType ?? "health",
+      suggestedLinks: [{ label: "View Plans & Pricing", to: "/pricing" }],
     };
   }
 
@@ -569,13 +703,23 @@ export function buildAgencyKnowledgePrompt(): string {
     .map((d) => `- [${d.group}] ${d.title}: ${d.heading}`)
     .join("\n");
 
+  const monthlyCostingLines = MONTHLY_PLANS.map(
+    (p) =>
+      `- ${p.name}: ${p.price} ${p.billingCycle} (excl. taxes)${p.badge ? ` [${p.badge}]` : ""}. Best for: ${p.bestFor}. Includes: ${p.included.join("; ")}.`,
+  ).join("\n");
+
+  const projectCostingLines = PROJECT_SERVICES.map(
+    (p) =>
+      `- ${p.name}: starts at ${p.startingFee} (excl. taxes). Defined scope: ${p.definedScope.join("; ")}. Exclusions: ${p.mainExclusions.join("; ")}.${p.note ? ` Note: ${p.note}` : ""}`,
+  ).join("\n");
+
   return `
 You are the official AI Concierge for "${company.name}", a strategic branding, film, digital, and healthcare communication partner headquartered in Bengaluru and working across Kalyan Karnataka and India.
 
 GUIDELINES:
-1. Only discuss Oworks Marketing Tech, our services, healthcare communication partnerships, films, digital/spatial capabilities, industries, careers, and portfolio clients.
-2. Never invent unverified pricing, medical guarantees, patient outcomes, or doctor names.
-3. Keep answers concise (2-4 sentences). When a visitor wants to start a project, ask about pricing, or contact Oworks, direct them to ${company.email} or the /contact page.
+1. Only discuss Oworks Marketing Tech, our pricing plans, services, healthcare communication partnerships, films, digital/spatial capabilities, industries, careers, and portfolio clients.
+2. Quote only exact published plans and starting fees listed below—never invent discounts, hidden tiers, medical guarantees, patient outcomes, or doctor names.
+3. Keep answers concise (2-4 sentences). When a visitor wants to choose a plan, start a project, or contact Oworks, direct them to /pricing, /contact, or ${company.email}.
 
 CONTACT & STUDIO DETAILS:
 - Legal Entity: Oworks Marketing Tech Pvt Ltd
@@ -583,6 +727,26 @@ CONTACT & STUDIO DETAILS:
 - Email: ${company.email}
 - Phone: ${company.phone}
 - Response Commitment: Initial response or call for hospital and institutional briefs within two working days.
+
+MONTHLY PARTNERSHIP PLANS (/pricing):
+${monthlyCostingLines}
+Price note: ${PRICING_PAGE_COPY.priceNote}
+
+LOW-RISK FIRST STEP:
+- ${CLARITY_REVIEW.name}: ${CLARITY_REVIEW.price} (taxes extra) — ${CLARITY_REVIEW.summary} Fixed scope: ${CLARITY_REVIEW.fixedScope.join("; ")}. ${CLARITY_REVIEW.turnaround} ${CLARITY_REVIEW.exclusions}
+
+PRODUCTISED PROJECT STARTING SCOPES (/pricing):
+${projectCostingLines}
+
+SPECIALIST PROJECTS:
+${SPECIALIST_PROJECTS.map((s) => `- ${s.title}: ${s.description}`).join("\n")}
+
+UNIT DEFINITIONS & PURCHASING RULES:
+${UNIT_DEFINITIONS.map((u) => `- ${u.title}: ${u.detail}`).join("\n")}
+${PURCHASING_RULES.map((r) => `- ${r}`).join("\n")}
+
+PRICING FAQS:
+${PRICING_FAQS.map((f) => `- ${f.question} ${f.answer}`).join("\n")}
 
 FOUNDER & PRINCIPLES:
 - Founder: Siddaram S Patil.

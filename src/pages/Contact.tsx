@@ -53,6 +53,7 @@ export default function Contact() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const typeParam = searchParams.get("type") || searchParams.get("reason") || "";
+  const planParam = searchParams.get("plan") || "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -62,21 +63,33 @@ export default function Contact() {
   const [formData, setFormData] = useState(emptyForm);
 
   useEffect(() => {
-    if (typeParam) {
+    if (typeParam || planParam) {
       const lower = typeParam.toLowerCase();
-      if (lower.includes("health")) {
-        setFormData((prev) => ({ ...prev, enquiryType: "Healthcare communication partnership" }));
-      } else if (lower.includes("brand") || lower.includes("launch")) {
-        setFormData((prev) => ({ ...prev, enquiryType: "Brand or launch project" }));
-      } else if (lower.includes("film") || lower.includes("video") || lower.includes("doc")) {
-        setFormData((prev) => ({ ...prev, enquiryType: "Documentary or institutional film" }));
-      } else if (lower.includes("web") || lower.includes("digital")) {
-        setFormData((prev) => ({ ...prev, enquiryType: "Website or digital system" }));
-      } else if (lower.includes("space") || lower.includes("sign") || lower.includes("experience")) {
-        setFormData((prev) => ({ ...prev, enquiryType: "Interiors, signage or experience" }));
-      }
+      setFormData((prev) => {
+        let nextEnquiryType = prev.enquiryType;
+        if (lower.includes("health")) {
+          nextEnquiryType = "Healthcare communication partnership";
+        } else if (lower.includes("brand") || lower.includes("launch")) {
+          nextEnquiryType = "Brand or launch project";
+        } else if (lower.includes("film") || lower.includes("video") || lower.includes("doc")) {
+          nextEnquiryType = "Documentary or institutional film";
+        } else if (lower.includes("web") || lower.includes("digital")) {
+          nextEnquiryType = "Website or digital system";
+        } else if (lower.includes("space") || lower.includes("sign") || lower.includes("experience")) {
+          nextEnquiryType = "Interiors, signage or experience";
+        }
+        const nextDescription =
+          planParam && !prev.description
+            ? `Interested in: ${planParam}\n`
+            : prev.description;
+        return {
+          ...prev,
+          enquiryType: nextEnquiryType,
+          description: nextDescription,
+        };
+      });
     }
-  }, [typeParam]);
+  }, [typeParam, planParam]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));

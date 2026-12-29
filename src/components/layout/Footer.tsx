@@ -5,6 +5,7 @@ const navLinks = [
   { name: "Work", path: "/work" },
   { name: "Healthcare", path: "/partnerships" },
   { name: "Capabilities", path: "/services" },
+  { name: "Pricing", path: "/pricing" },
   { name: "About", path: "/about" },
   { name: "Industries", path: "/industries" },
   { name: "Careers", path: "/careers" },

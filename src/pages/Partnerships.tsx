@@ -88,13 +88,21 @@ export default function Partnerships() {
               <p className="text-xl md:text-2xl text-ink-light leading-relaxed max-w-3xl mb-10">
                 Oworks helps hospitals communicate services, expertise and public-health information across monthly content, films, websites, brand systems, signage and physical environments.
               </p>
-              <Link
-                to="/contact?type=healthcare"
-                className="btn-primary inline-flex items-center gap-2"
-              >
-                <span>Discuss your hospital</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  to="/contact?type=healthcare"
+                  className="btn-primary inline-flex items-center gap-2"
+                >
+                  <span>Discuss your hospital</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/pricing"
+                  className="btn-outline inline-flex items-center gap-2"
+                >
+                  <span>View plans &amp; pricing</span>
+                </Link>
+              </div>
             </ScrollReveal>
           </div>
         </div>

@@ -133,16 +133,20 @@
 @layer base {
   * {
     @apply border-border;
+    scrollbar-width: thin;
   }
 
   html {
     font-family: var(--font-brand);
-    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-brand);
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   /* Typography Styles — all headings use the brand font */

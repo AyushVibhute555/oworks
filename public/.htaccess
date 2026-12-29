@@ -12,6 +12,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
+  # Redirect legacy /costing path to /pricing
+  RewriteRule ^costing/?$ /pricing [R=301,L,NC]
+
   # Serve prerendered extensionless HTML files cleanly
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
