@@ -117,7 +117,7 @@ export default function Pricing() {
                     {plan.name}
                   </h3>
                   <p className="text-sm text-ink-light mb-6 leading-relaxed">
-                    &ldquo;{plan.summary}&rdquo;
+                    {plan.summary}
                   </p>
 
                   {/* Plain INR Price */}
@@ -206,7 +206,7 @@ export default function Pricing() {
                     <span className="text-sm text-ink-muted">fixed fee &middot; taxes extra</span>
                   </div>
                   <p className="text-base md:text-lg text-ink-light leading-relaxed mb-8">
-                    &ldquo;{CLARITY_REVIEW.summary}&rdquo;
+                    {CLARITY_REVIEW.summary}
                   </p>
                   <Link
                     to={`/contact?type=brand&plan=${encodeURIComponent(CLARITY_REVIEW.name)}`}

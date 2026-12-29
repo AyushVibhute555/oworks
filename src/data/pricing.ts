@@ -7,7 +7,6 @@ export interface MonthlyPartnershipPlan {
   priceNumeric: number;
   billingCycle: string;
   badge?: string;
-  summary: string;
   bestFor: string;
   included: string[];
   actionLabel: string;
@@ -75,7 +74,6 @@ export const MONTHLY_PLANS: MonthlyPartnershipPlan[] = [
     price: "₹60,000",
     priceNumeric: 60000,
     billingCycle: "month",
-    summary: "Keep one clear priority visible.",
     bestFor: "One specialty or a focused communication programme",
     included: [
       "Monthly communication plan",
@@ -95,8 +93,7 @@ export const MONTHLY_PLANS: MonthlyPartnershipPlan[] = [
     price: "₹85,000",
     priceNumeric: 85000,
     billingCycle: "month",
-    badge: "Recommended for ongoing communication",
-    summary: "Bring your hospital's communication into one plan.",
+    badge: "Recommended RETAINER",
     bestFor: "An ongoing hospital communication programme",
     included: [
       "Monthly communication plan",
@@ -116,7 +113,6 @@ export const MONTHLY_PLANS: MonthlyPartnershipPlan[] = [
     price: "₹1,20,000",
     priceNumeric: 120000,
     billingCycle: "month",
-    summary: "Build a focused campaign with a stronger content programme.",
     bestFor: "A hospital with an agreed campaign priority and more production needs",
     included: [
       "Monthly communication plan",
